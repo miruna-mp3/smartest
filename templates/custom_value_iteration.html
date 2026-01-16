@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Value Iteration Solver - Problemă personalizată</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f7; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+    .card { background: white; border: 1px solid #e0e0e0; padding: 1.5rem 2rem; margin-bottom: 1.5rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+    h1, h2, h3 { margin-top: 0; }
+    .btn { padding: 0.6rem 1.4rem; border-radius: 6px; border: 1px solid #333; cursor: pointer; font-size: 1rem; margin-right: 0.5rem; }
+    .btn-primary { background: #333; color: white; }
+    .btn-secondary { background: white; color: #333; }
+    .btn-small { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+    .btn:hover { opacity: 0.85; }
+
+    .section { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0; }
+    .section h3 { color: #555; margin-bottom: 0.5rem; }
+
+    .form-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 0.75rem; }
+    .form-row label { min-width: 140px; font-weight: bold; }
+    select, input[type="number"], input[type="text"] { padding: 0.4rem 0.6rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+    select { min-width: 100px; }
+
+    .grid-container { margin: 1rem 0; }
+    .grid-table { border-collapse: collapse; }
+    .grid-cell {
+      width: 70px;
+      height: 70px;
+      border: 1px solid #333;
+      text-align: center;
+      cursor: pointer;
+      font-size: 11px;
+      vertical-align: top;
+      padding: 4px;
+      transition: background-color 0.2s;
+    }
+    .grid-cell:hover { background: #f0f0f0; }
+    .grid-cell.wall { background: #666; color: white; }
+    .grid-cell.goal { background: #d4edda; }
+    .grid-cell.trap { background: #f8d7da; }
+    .grid-cell .icon { font-size: 22px; display: block; margin-top: 8px; }
+    .grid-cell .label { font-weight: bold; font-size: 10px; }
+    .grid-cell .reward { font-size: 9px; color: #666; }
+
+    #result_section { display: none; }
+    .back-link { display: inline-block; margin-top: 1rem; color: #333; }
+
+    .param-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; }
+    .param-item { display: flex; align-items: center; gap: 0.5rem; }
+
+    .mode-selector { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+    .mode-btn { padding: 0.5rem 1rem; border: 2px solid #ccc; border-radius: 6px; cursor: pointer; background: white; }
+    .mode-btn.active { border-color: #333; background: #f5f5f5; }
+    .mode-btn:hover { background: #f0f0f0; }
+
+    .legend { display: flex; gap: 1.5rem; flex-wrap: wrap; margin-top: 0.5rem; font-size: 0.85rem; }
+    .legend-item { display: flex; align-items: center; gap: 0.3rem; }
+    .legend-box { width: 18px; height: 18px; border: 1px solid #333; display: inline-block; }
+    .legend-box.wall { background: #666; }
+    .legend-box.goal { background: #d4edda; }
+    .legend-box.trap { background: #f8d7da; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Value Iteration Solver - MDP</h1>
+
+    <div class="card">
+      <h2>Configurează problema MDP</h2>
+
+      <!-- Grid Configuration -->
+      <div class="section">
+        <h3>1. Configurare grid</h3>
+        <div class="form-row">
+          <label>Dimensiune grid:</label>
+          <select id="grid_size" onchange="rebuildGrid()">
+            {% for size in grid_sizes %}
+            <option value="{{ size[0] }},{{ size[1] }}" {% if size == (3, 4) %}selected{% endif %}>
+              {{ size[0] }} x {{ size[1] }} ({{ size[0] * size[1] }} celule)
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <p style="margin-top: 0.75rem; margin-bottom: 0.5rem;"><strong>Selectează modul de editare:</strong></p>
+        <div class="mode-selector">
+          <button type="button" class="mode-btn active" data-mode="normal" onclick="setMode('normal')">Normal</button>
+          <button type="button" class="mode-btn" data-mode="wall" onclick="setMode('wall')">Zid</button>
+          <button type="button" class="mode-btn" data-mode="goal" onclick="setMode('goal')">Goal (+)</button>
+          <button type="button" class="mode-btn" data-mode="trap" onclick="setMode('trap')">Trap (-)</button>
+        </div>
+
+        <div class="grid-container">
+          <table class="grid-table" id="grid_table"></table>
+        </div>
+
+        <div class="legend">
+          <div class="legend-item"><span class="legend-box"></span> Normal</div>
+          <div class="legend-item"><span class="legend-box wall"></span> Zid</div>
+          <div class="legend-item"><span class="legend-box goal"></span> Goal</div>
+          <div class="legend-item"><span class="legend-box trap"></span> Trap</div>
+        </div>
+      </div>
+
+      <!-- Rewards Configuration -->
+      <div class="section">
+        <h3>2. Recompense</h3>
+        <div class="param-grid">
+          <div class="param-item">
+            <label>Recompensă Goal:</label>
+            <input type="number" id="goal_reward" value="1" step="0.1" style="width: 80px;" onchange="updateGridDisplay()">
+          </div>
+          <div class="param-item">
+            <label>Recompensă Trap:</label>
+            <input type="number" id="trap_reward" value="-1" step="0.1" style="width: 80px;" onchange="updateGridDisplay()">
+          </div>
+          <div class="param-item">
+            <label>Living Reward (R):</label>
+            <input type="number" id="living_reward" value="-0.04" step="0.01" style="width: 80px;">
+          </div>
+        </div>
+        <p style="margin-top: 0.5rem; font-size: 0.85rem; color: #666;">
+          Living reward se aplică la fiecare pas pentru stările non-terminale.
+        </p>
+      </div>
+
+      <!-- MDP Parameters -->
+      <div class="section">
+        <h3>3. Parametri MDP</h3>
+        <div class="param-grid">
+          <div class="param-item">
+            <label>Gamma (discount):</label>
+            <select id="gamma">
+              {% for g in gammas %}
+              <option value="{{ g }}" {% if g == 0.9 %}selected{% endif %}>{{ g }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="param-item">
+            <label>P(succes direcție):</label>
+            <select id="p_intended">
+              {% for p in p_values %}
+              <option value="{{ p }}" {% if p == 0.8 %}selected{% endif %}>{{ p }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="param-item">
+            <label>Număr iterații:</label>
+            <input type="number" id="num_iterations" value="3" min="1" max="100" style="width: 80px;">
+          </div>
+        </div>
+        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #f8f9fa; border-radius: 6px; border-left: 3px solid #333;">
+          <p style="margin: 0 0 0.5rem 0; font-size: 0.9rem;"><strong>Formula Bellman:</strong></p>
+          <p style="margin: 0; font-family: 'Times New Roman', serif; font-size: 1.1rem; text-align: center;">
+            U(s) ← R(s) + γ · max<sub>a</sub> Σ P(s'|s,a) · U(s')
+          </p>
+          <p style="margin: 0.5rem 0 0 0; font-size: 0.85rem; color: #666;">
+            Cu P(succes) agentul alunecă lateral cu probabilitate (1 − P)/2 pe fiecare parte.
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <button type="button" class="btn btn-primary" onclick="solveValueIteration()">Rezolvă</button>
+        <button type="button" class="btn btn-secondary" onclick="resetAll()">Resetează tot</button>
+      </div>
+    </div>
+
+    <div class="card" id="result_section">
+      <h2>Rezultat</h2>
+      <div id="result_content"></div>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="back-link">← Înapoi la meniu principal</a>
+  </div>
+
+  <script>
+    var rows = 3;
+    var cols = 4;
+    var currentMode = 'normal';
+    var gridState = {}; // key "r,c" -> { type: 'normal'|'wall'|'goal'|'trap' }
+
+    function setMode(mode) {
+      currentMode = mode;
+      document.querySelectorAll('.mode-btn').forEach(function(btn) {
+        btn.classList.toggle('active', btn.dataset.mode === mode);
+      });
+    }
+
+    function rebuildGrid() {
+      var sizeStr = document.getElementById('grid_size').value;
+      var parts = sizeStr.split(',');
+      rows = parseInt(parts[0]);
+      cols = parseInt(parts[1]);
+
+      // Reset grid state
+      gridState = {};
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          gridState[r + ',' + c] = { type: 'normal' };
+        }
+      }
+
+      // Set default goal and trap
+      if (rows >= 1 && cols >= 2) {
+        gridState['0,' + (cols - 1)] = { type: 'goal' };
+        if (rows > 1) {
+          gridState['1,' + (cols - 1)] = { type: 'trap' };
+        }
+      }
+
+      buildGridTable();
+    }
+
+    function buildGridTable() {
+      var table = document.getElementById('grid_table');
+      var html = '';
+
+      for (var r = 0; r < rows; r++) {
+        html += '<tr>';
+        for (var c = 0; c < cols; c++) {
+          var key = r + ',' + c;
+          var state = gridState[key] || { type: 'normal' };
+          var cellClass = 'grid-cell ' + state.type;
+
+          html += '<td class="' + cellClass + '" data-r="' + r + '" data-c="' + c + '" onclick="handleCellClick(' + r + ',' + c + ')">';
+          html += '<span class="label">(' + r + ',' + c + ')</span>';
+
+          if (state.type === 'wall') {
+            html += '<span class="icon">ZID</span>';
+          } else if (state.type === 'goal') {
+            html += '<span class="icon">+</span>';
+            html += '<span class="reward">R=' + document.getElementById('goal_reward').value + '</span>';
+          } else if (state.type === 'trap') {
+            html += '<span class="icon">-</span>';
+            html += '<span class="reward">R=' + document.getElementById('trap_reward').value + '</span>';
+          }
+
+          html += '</td>';
+        }
+        html += '</tr>';
+      }
+
+      table.innerHTML = html;
+    }
+
+    function handleCellClick(r, c) {
+      var key = r + ',' + c;
+      var current = gridState[key].type;
+
+      if (currentMode === 'normal') {
+        // Toggle through states: normal -> wall -> goal -> trap -> normal
+        if (current === 'normal') gridState[key].type = 'wall';
+        else if (current === 'wall') gridState[key].type = 'goal';
+        else if (current === 'goal') gridState[key].type = 'trap';
+        else gridState[key].type = 'normal';
+      } else {
+        // Set to selected mode, or toggle off if already that type
+        if (current === currentMode) {
+          gridState[key].type = 'normal';
+        } else {
+          gridState[key].type = currentMode;
+        }
+      }
+
+      buildGridTable();
+    }
+
+    function updateGridDisplay() {
+      buildGridTable();
+    }
+
+    function solveValueIteration() {
+      // Collect walls and terminals
+      var walls = [];
+      var terminals = {};
+      var hasGoal = false;
+      var hasTrap = false;
+
+      var goalReward = parseFloat(document.getElementById('goal_reward').value);
+      var trapReward = parseFloat(document.getElementById('trap_reward').value);
+
+      for (var r = 0; r < rows; r++) {
+        for (var c = 0; c < cols; c++) {
+          var key = r + ',' + c;
+          var state = gridState[key];
+
+          if (state.type === 'wall') {
+            walls.push([r, c]);
+          } else if (state.type === 'goal') {
+            terminals[key] = goalReward;
+            hasGoal = true;
+          } else if (state.type === 'trap') {
+            terminals[key] = trapReward;
+            hasTrap = true;
+          }
+        }
+      }
+
+      if (!hasGoal && !hasTrap) {
+        alert('Trebuie să ai cel puțin o stare terminală (Goal sau Trap)!');
+        return;
+      }
+
+      var data = {
+        rows: rows,
+        cols: cols,
+        gamma: parseFloat(document.getElementById('gamma').value),
+        p_intended: parseFloat(document.getElementById('p_intended').value),
+        living_reward: parseFloat(document.getElementById('living_reward').value),
+        num_iterations: parseInt(document.getElementById('num_iterations').value),
+        walls: walls,
+        terminals: terminals
+      };
+
+      fetch('/solve_value_iteration', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(result) {
+        if (result.error) {
+          alert('Eroare: ' + result.error);
+          return;
+        }
+
+        document.getElementById('result_section').style.display = 'block';
+
+        var html = '<p><strong>Politica optimă:</strong> ' + result.policy_text + '</p>';
+        html += '<p><strong>Utilități finale:</strong> ' + result.utilities_text + '</p>';
+
+        if (result.svg) {
+          html += '<hr><p><strong>Grid cu utilități și politică:</strong></p>';
+          html += '<div>' + result.svg + '</div>';
+        }
+
+        html += '<hr><p><strong>Explicație detaliată:</strong></p>';
+        html += '<div>' + result.explanation + '</div>';
+
+        document.getElementById('result_content').innerHTML = html;
+
+        // Scroll to result
+        document.getElementById('result_section').scrollIntoView({behavior: 'smooth'});
+      })
+      .catch(function(error) {
+        alert('Eroare la rezolvare: ' + error);
+      });
+    }
+
+    function resetAll() {
+      document.getElementById('grid_size').value = '3,4';
+      document.getElementById('gamma').value = '0.9';
+      document.getElementById('p_intended').value = '0.8';
+      document.getElementById('num_iterations').value = '3';
+      document.getElementById('goal_reward').value = '1';
+      document.getElementById('trap_reward').value = '-1';
+      document.getElementById('living_reward').value = '-0.04';
+
+      rebuildGrid();
+      setMode('normal');
+
+      document.getElementById('result_section').style.display = 'none';
+    }
+
+    // Initialize on page load
+    rebuildGrid();
+  </script>
+</body>
+</html>

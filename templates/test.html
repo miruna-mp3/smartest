@@ -1,0 +1,382 @@
+
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Test IA generat</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    .card { background: white; border: 1px solid #e0e0e0; padding: 1.5rem 2rem; margin-bottom: 1.5rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+    .btn { padding: 0.6rem 1.4rem; border-radius: 6px; border: 1px solid #333; cursor: pointer; font-size: 1rem; }
+    .btn-primary { background: #333; color: white; }
+    .payoff td, .payoff th { text-align: center; min-width: 60px; }
+    svg { border: 1px solid #ddd; margin-top: 0.5rem; background: #fafafa; }
+
+    /* Floating Export Button */
+    .export-btn {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .export-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5); }
+    .export-btn:active { transform: translateY(-1px); }
+    .export-btn svg { width: 20px; height: 20px; border: none; background: none; margin: 0; }
+
+    /* Print styles for selectable text PDF */
+    @media print {
+      .export-btn { display: none !important; }
+      body { background: white; }
+      .container { max-width: 100%; padding: 1rem; }
+      .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Test generat</h1>
+    <form method="post" action="{{ url_for('evaluate') }}">
+      {% for q in questions %}
+        <div class="card">
+          <h2>Întrebarea {{ loop.index }}</h2>
+          <div class="statement">
+            {{ q.statement_html | safe }}
+          </div>
+
+          {% if q.type == 'nash' %}
+            <hr>
+            <p><strong>Răspunsul tău:</strong></p>
+            <label>
+              <input type="radio" name="q{{ loop.index0 }}_nash_exists" value="yes" checked>
+              Există echilibru Nash pur
+            </label>
+            <label>
+              <input type="radio" name="q{{ loop.index0 }}_nash_exists" value="no">
+              Nu există echilibru Nash pur
+            </label>
+            <p>Dacă ai bifat că există, alege un profil de strategii:</p>
+            <label>Strategia jucătorului 1:
+              <select name="q{{ loop.index0 }}_nash_row">
+                {% for r in range(q.rows) %}
+                  <option value="{{ r }}">A{{ r + 1 }}</option>
+                {% endfor %}
+              </select>
+            </label>
+            <label>Strategia jucătorului 2:
+              <select name="q{{ loop.index0 }}_nash_col">
+                {% for c in range(q.cols) %}
+                  <option value="{{ c }}">B{{ c + 1 }}</option>
+                {% endfor %}
+              </select>
+            </label>
+
+          {% elif q.type == 'minimax' %}
+            <hr>
+            <p><strong>Răspunsul tău:</strong></p>
+            <label>Valoarea din rădăcină:
+              <input type="number" name="q{{ loop.index0 }}_minimax_root">
+            </label>
+            <label>Număr frunze evaluate:
+              <input type="number" name="q{{ loop.index0 }}_minimax_leaves">
+            </label>
+
+          {% elif q.type == 'csp' %}
+            <hr>
+            <p><strong>Răspunsul tău:</strong> Completează valorile pentru toate variabilele:</p>
+            {% for v in q.vars %}
+              <label>{{ v }} =
+                <input type="number" name="q{{ loop.index0 }}_csp_{{ v }}">
+              </label>
+            {% endfor %}
+
+          {% elif q.type == 'qlearning' %}
+            {% set question_idx = loop.index0 %}
+            <hr>
+            <p><strong>Răspunsul tău:</strong></p>
+
+            <h4 style="margin-top: 1rem;">Completează tabelul Q:</h4>
+            <p><small>Introdu valorile Q(s, a) calculate după procesarea tuturor observațiilor. Stările terminale (goal/trap) pot fi lăsate cu 0.</small></p>
+            <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; margin: 0.5rem 0;">
+              <tr style="background: #f0f0f0;">
+                <th>Stare \ Acțiune</th>
+                {% for a in q.actions %}
+                <th>{{ a }}</th>
+                {% endfor %}
+              </tr>
+              {% for s in q.states %}
+              {% set state_idx = loop.index0 %}
+              <tr>
+                <td style="background: #f5f5f5;"><strong>{{ s }}</strong>
+                  {% if s == q.goal_state %}<small>(Goal)</small>{% endif %}
+                  {% if s == q.trap_state %}<small>(Trap)</small>{% endif %}
+                </td>
+                {% for a in q.actions %}
+                {% set action_idx = loop.index0 %}
+                <td>
+                  <input type="number" step="0.01"
+                         name="q{{ question_idx }}_Q_{{ state_idx }}_{{ action_idx }}"
+                         value="0"
+                         style="width: 70px;">
+                </td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </table>
+
+            <h4 style="margin-top: 1.5rem;">Politica optimă:</h4>
+            <p><small>Pentru fiecare stare non-terminală, selectează acțiunea optimă (cea cu Q maxim).</small></p>
+            <div style="display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 0.5rem;">
+              {% for s in q.states %}
+                {% set state_idx = loop.index0 %}
+                {% if s != q.goal_state and s != q.trap_state %}
+                <div style="display: flex; align-items: center; gap: 0.5rem;">
+                  <label><strong>{{ s }}:</strong></label>
+                  <select name="q{{ question_idx }}_policy_{{ state_idx }}">
+                    {% for a in q.actions %}
+                    {% set action_idx = loop.index0 %}
+                    <option value="{{ action_idx }}">{{ a }}</option>
+                    {% endfor %}
+                    <option value="oricare">oricare</option>
+                  </select>
+                </div>
+                {% endif %}
+              {% endfor %}
+            </div>
+
+          {% elif q.type == 'value_iteration' %}
+            {% set question_idx = loop.index0 %}
+            <hr>
+            <p><strong>Răspunsul tău:</strong></p>
+
+            <h4 style="margin-top: 1rem;">Completează utilitățile finale U(s):</h4>
+            <p><small>Introdu utilitățile calculate după toate iterațiile. Stările terminale și zidurile nu necesită input.</small></p>
+            <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; margin: 0.5rem 0;">
+              <tr style="background: #f0f0f0;">
+                <th></th>
+                {% for c in range(q.cols) %}
+                <th>Col {{ c }}</th>
+                {% endfor %}
+              </tr>
+              {% for r in range(q.rows) %}
+              <tr>
+                <td style="background: #f5f5f5;"><strong>Row {{ r }}</strong></td>
+                {% for c in range(q.cols) %}
+                  {% set cell_key = r|string + "," + c|string %}
+                  {% set is_terminal = cell_key in q.terminals %}
+                  {% set is_wall = (r, c) in q.walls or [r, c] in q.walls %}
+                  <td style="text-align: center;">
+                    {% if is_wall %}
+                      <span style="color: #888;">ZID</span>
+                    {% elif is_terminal %}
+                      <span style="color: {% if q.terminals[cell_key] > 0 %}green{% else %}red{% endif %};">
+                        {{ q.terminals[cell_key] }}
+                      </span>
+                    {% else %}
+                      <input type="number" step="0.01"
+                             name="q{{ question_idx }}_U_{{ r }}_{{ c }}"
+                             value="0"
+                             style="width: 60px;">
+                    {% endif %}
+                  </td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </table>
+
+            <h4 style="margin-top: 1.5rem;">Politica optimă (acțiunea din fiecare stare):</h4>
+            <p><small>Selectează acțiunea optimă pentru fiecare stare non-terminală.</small></p>
+            <table border="1" cellpadding="6" cellspacing="0" style="border-collapse: collapse; margin: 0.5rem 0;">
+              <tr style="background: #f0f0f0;">
+                <th></th>
+                {% for c in range(q.cols) %}
+                <th>Col {{ c }}</th>
+                {% endfor %}
+              </tr>
+              {% for r in range(q.rows) %}
+              <tr>
+                <td style="background: #f5f5f5;"><strong>Row {{ r }}</strong></td>
+                {% for c in range(q.cols) %}
+                  {% set cell_key = r|string + "," + c|string %}
+                  {% set is_terminal = cell_key in q.terminals %}
+                  {% set is_wall = (r, c) in q.walls or [r, c] in q.walls %}
+                  <td style="text-align: center;">
+                    {% if is_wall %}
+                      <span style="color: #888;">-</span>
+                    {% elif is_terminal %}
+                      <span style="color: #888;">-</span>
+                    {% else %}
+                      <select name="q{{ question_idx }}_policy_{{ r }}_{{ c }}">
+                        <option value="N">↑ N</option>
+                        <option value="S">↓ S</option>
+                        <option value="E">→ E</option>
+                        <option value="W">← W</option>
+                      </select>
+                    {% endif %}
+                  </td>
+                {% endfor %}
+              </tr>
+              {% endfor %}
+            </table>
+
+          {% elif q.type == 'arc_consistency' %}
+            {% set question_idx = loop.index0 %}
+            <hr>
+            <p><strong>Răspunsul tău:</strong></p>
+
+            <h4 style="margin-top: 1rem;">Domeniile finale după aplicarea AC-3:</h4>
+            <p><small>Introdu valorile rămase în fiecare domeniu, separate prin virgulă.</small></p>
+
+            {% for var in q.variables %}
+              <div style="margin-bottom: 0.5rem;">
+                <label>D({{ var }}) = {
+                  <input type="text"
+                         name="q{{ question_idx }}_domain_{{ var }}"
+                         placeholder="ex: 1, 3"
+                         style="width: 150px;">
+                }</label>
+              </div>
+            {% endfor %}
+
+            <h4 style="margin-top: 1.5rem;">Consistență:</h4>
+            <label>
+              <input type="radio" name="q{{ question_idx }}_consistent" value="yes" checked>
+              Problema este CONSISTENTĂ (niciun domeniu vid)
+            </label>
+            <label>
+              <input type="radio" name="q{{ question_idx }}_consistent" value="no">
+              Problema este INCONSISTENTĂ (cel puțin un domeniu vid)
+            </label>
+
+          {% elif q.type == 'bayesian_network' %}
+            {% set question_idx = loop.index0 %}
+            <hr>
+            <p><strong>Răspunsul tău:</strong></p>
+
+            <div style="margin: 1rem 0; padding: 1rem; background: #f8f9fa; border-radius: 6px;">
+              <h4 style="margin-top: 0;">Calculează probabilitatea:</h4>
+              <p style="font-family: 'Times New Roman', serif; font-size: 1.2em;">
+                {{ q.query_formatted }}
+              </p>
+
+              <div style="margin-top: 1rem;">
+                <label><strong>Probabilitate calculată:</strong></label>
+                <input type="number"
+                       name="q{{ question_idx }}_probability"
+                       step="0.0001"
+                       min="0"
+                       max="1"
+                       placeholder="ex: 0.4523"
+                       style="width: 150px; padding: 0.5rem; font-size: 1rem;"
+                       required>
+              </div>
+
+              <p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">
+                Introdu probabilitatea ca număr zecimal între 0 și 1 (ex: 0.75) cu cel puțin {{ q.precision }} zecimale.
+              </p>
+            </div>
+
+            <details style="margin-top: 1rem;">
+              <summary style="cursor: pointer; color: #555;">Spațiu pentru calcule (opțional)</summary>
+              <textarea name="q{{ question_idx }}_work" rows="6"
+                        style="width: 100%; margin-top: 0.5rem; padding: 0.5rem; font-family: monospace;"
+                        placeholder="Poți scrie aici pașii de calcul..."></textarea>
+            </details>
+          {% endif %}
+        </div>
+      {% endfor %}
+      <div style="text-align:center;">
+        <button type="submit" class="btn btn-primary">Evaluează răspunsurile</button>
+      </div>
+    </form>
+  </div>
+
+  <!-- Floating Export Button -->
+  <button class="export-btn" onclick="exportToPDF()" title="Exportă în PDF">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+    </svg>
+    Export PDF
+  </button>
+
+  <script>
+    async function exportToPDF() {
+      const btn = document.querySelector('.export-btn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span>Se exportă...</span>';
+      btn.style.opacity = '0.7';
+      btn.style.pointerEvents = 'none';
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const element = document.querySelector('.container');
+
+        // Ascunde butonul temporar
+        btn.style.display = 'none';
+
+        const canvas = await html2canvas(element, {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          backgroundColor: '#ffffff'
+        });
+
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const pdf = new jsPDF('p', 'mm', 'a4');
+
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const imgWidth = canvas.width;
+        const imgHeight = canvas.height;
+        const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+        const imgX = (pdfWidth - imgWidth * ratio) / 2;
+        const imgY = 10;
+
+        // Calculează dacă are nevoie de mai multe pagini
+        const scaledHeight = imgHeight * ratio;
+        let heightLeft = scaledHeight;
+        let position = imgY;
+
+        pdf.addImage(imgData, 'JPEG', imgX, position, imgWidth * ratio, scaledHeight);
+        heightLeft -= pdfHeight;
+
+        while (heightLeft > 0) {
+          position = heightLeft - scaledHeight + imgY;
+          pdf.addPage();
+          pdf.addImage(imgData, 'JPEG', imgX, position, imgWidth * ratio, scaledHeight);
+          heightLeft -= pdfHeight;
+        }
+
+        const now = new Date();
+        const filename = `Test_IA_${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}-${String(now.getMinutes()).padStart(2,'0')}.pdf`;
+
+        pdf.save(filename);
+
+      } catch (err) {
+        console.error('Export error:', err);
+        alert('Eroare la export: ' + err.message);
+      }
+
+      btn.style.display = 'flex';
+      btn.innerHTML = originalText;
+      btn.style.opacity = '1';
+      btn.style.pointerEvents = 'auto';
+    }
+  </script>
+</body>
+</html>

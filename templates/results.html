@@ -1,0 +1,140 @@
+
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Rezultate test IA</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    .card { background: white; border: 1px solid #e0e0e0; padding: 1.5rem 2rem; margin-bottom: 1.5rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+    .score { font-weight: bold; }
+    .btn { padding: 0.6rem 1.4rem; border-radius: 6px; border: 1px solid #333; cursor: pointer; font-size: 1rem; }
+    .btn-primary { background: #333; color: white; text-decoration: none; }
+    svg { border: 1px solid #ddd; margin-top: 0.5rem; background: #fafafa; }
+
+    /* Floating Export Button */
+    .export-btn {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .export-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5); }
+    .export-btn:active { transform: translateY(-1px); }
+    .export-btn svg { width: 20px; height: 20px; border: none; background: none; margin: 0; }
+
+    @media print {
+      .export-btn, .btn-primary { display: none !important; }
+      body { background: white; }
+      .container { max-width: 100%; padding: 1rem; }
+      .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Rezultate evaluare</h1>
+    {% for res in evaluated %}
+      <div class="card">
+        <h2>Întrebarea {{ loop.index }}</h2>
+        <div class="statement">
+          {{ res.statement_html | safe }}
+        </div>
+        <p><strong>Răspunsul tău:</strong> {{ res.user_summary }}</p>
+        <p class="score">Scor: {{ res.score }}%</p>
+        <p><strong>Răspuns corect:</strong> {{ res.solution_text }}</p>
+        <p><strong>Explicație:</strong><br>{{ res.solution_explanation | safe }}</p>
+      </div>
+    {% endfor %}
+    <div style="text-align:center;">
+      <a href="{{ url_for('index') }}" class="btn btn-primary">Generează un test nou</a>
+    </div>
+  </div>
+
+  <!-- Floating Export Button -->
+  <button class="export-btn" onclick="exportToPDF()" title="Exportă în PDF">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+    </svg>
+    Export PDF
+  </button>
+
+  <script>
+    async function exportToPDF() {
+      const btn = document.querySelector('.export-btn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span>Se exportă...</span>';
+      btn.style.opacity = '0.7';
+      btn.style.pointerEvents = 'none';
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const element = document.querySelector('.container');
+
+        btn.style.display = 'none';
+
+        const canvas = await html2canvas(element, {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          backgroundColor: '#ffffff'
+        });
+
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const pdf = new jsPDF('p', 'mm', 'a4');
+
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const imgWidth = canvas.width;
+        const imgHeight = canvas.height;
+        const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+        const imgX = (pdfWidth - imgWidth * ratio) / 2;
+
+        const scaledHeight = imgHeight * ratio;
+        let heightLeft = scaledHeight;
+        let position = 5;
+
+        pdf.addImage(imgData, 'JPEG', imgX, position, imgWidth * ratio, scaledHeight);
+        heightLeft -= pdfHeight;
+
+        while (heightLeft > 0) {
+          position = heightLeft - scaledHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, 'JPEG', imgX, position, imgWidth * ratio, scaledHeight);
+          heightLeft -= pdfHeight;
+        }
+
+        const now = new Date();
+        const filename = `Rezultate_IA_${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}-${String(now.getMinutes()).padStart(2,'0')}.pdf`;
+
+        pdf.save(filename);
+
+      } catch (err) {
+        console.error('Export error:', err);
+        alert('Eroare la export: ' + err.message);
+      }
+
+      btn.style.display = 'flex';
+      btn.innerHTML = originalText;
+      btn.style.opacity = '1';
+      btn.style.pointerEvents = 'auto';
+    }
+  </script>
+</body>
+</html>

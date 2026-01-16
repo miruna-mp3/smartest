@@ -1,0 +1,535 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Rețele Bayesiene - Problemă personalizată</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f7; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+    .card { background: white; border: 1px solid #e0e0e0; padding: 1.5rem 2rem; margin-bottom: 1.5rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+    h1, h2, h3 { margin-top: 0; }
+    .btn { padding: 0.6rem 1.4rem; border-radius: 6px; border: 1px solid #333; cursor: pointer; font-size: 1rem; margin-right: 0.5rem; }
+    .btn-primary { background: #333; color: white; }
+    .btn-secondary { background: white; color: #333; }
+    .btn-small { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+    .btn:hover { opacity: 0.85; }
+
+    .section { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0; }
+    .section h3 { color: #555; margin-bottom: 0.5rem; }
+
+    .form-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 0.75rem; }
+    .form-row label { min-width: 150px; font-weight: bold; }
+    select, input[type="number"], input[type="text"] { padding: 0.4rem 0.6rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+    select { min-width: 200px; }
+
+    #result_section { display: none; }
+    .back-link { display: inline-block; margin-top: 1rem; color: #333; }
+
+    .svg-container { margin: 1rem 0; }
+    .svg-container svg { border: 1px solid #ddd; background: #fafafa; border-radius: 4px; }
+
+    .formula-box {
+      padding: 0.75rem;
+      background: #f8f9fa;
+      border-radius: 6px;
+      border-left: 3px solid #333;
+      margin: 0.5rem 0;
+    }
+    .formula-box p { margin: 0; }
+
+    .hint { font-size: 0.85rem; color: #666; margin-top: 0.25rem; }
+
+    /* CPT Tables */
+    .cpt-container { display: flex; flex-wrap: wrap; gap: 1rem; margin: 1rem 0; }
+    .cpt-table-wrapper { background: #f9f9f9; padding: 0.75rem; border-radius: 6px; border: 1px solid #e0e0e0; }
+    .cpt-table-wrapper h4 { margin: 0 0 0.5rem 0; font-size: 0.95rem; }
+    .cpt { border-collapse: collapse; font-size: 0.85rem; }
+    .cpt th, .cpt td { border: 1px solid #ddd; padding: 4px 8px; text-align: center; }
+    .cpt th { background: #f0f0f0; }
+    .cpt input { width: 60px; text-align: center; }
+
+    /* Evidence checkboxes */
+    .evidence-item { display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: #f9f9f9; border-radius: 4px; margin-bottom: 0.5rem; }
+    .evidence-item label { min-width: auto; }
+    .evidence-item input[type="checkbox"] { width: 18px; height: 18px; }
+    .evidence-item select { min-width: 80px; }
+
+    /* Query preview */
+    .query-preview {
+      font-family: 'Times New Roman', serif;
+      font-size: 1.2em;
+      padding: 1rem;
+      background: #fff3cd;
+      border-radius: 6px;
+      text-align: center;
+      margin: 1rem 0;
+    }
+
+    /* Network info */
+    .network-info { display: flex; gap: 2rem; flex-wrap: wrap; }
+    .network-svg { flex: 0 0 auto; }
+    .network-details { flex: 1; min-width: 300px; }
+
+    /* Result styling */
+    .result-probability {
+      font-size: 1.5em;
+      font-weight: bold;
+      color: #28a745;
+      text-align: center;
+      padding: 1rem;
+      background: #d4edda;
+      border-radius: 8px;
+      margin: 1rem 0;
+    }
+
+    /* Explanation styling */
+    .explanation { margin-top: 1rem; }
+    .explanation .step { margin-bottom: 1rem; padding: 0.75rem; background: #f8f9fa; border-radius: 6px; }
+    .explanation h4 { margin: 0 0 0.5rem 0; color: #333; }
+    .explanation .result { background: #d4edda; }
+    .explanation .final-answer { font-size: 1.1em; color: #28a745; }
+    .calc-table { border-collapse: collapse; margin: 0.5rem 0; font-size: 0.85rem; }
+    .calc-table th, .calc-table td { border: 1px solid #ddd; padding: 4px 6px; text-align: center; }
+    .calc-table th { background: #f0f0f0; }
+    .calc-table tfoot { background: #e9ecef; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Rețele Bayesiene - Solver</h1>
+
+    <div class="card">
+      <h2>Configurează problema</h2>
+
+      <!-- Network Selection -->
+      <div class="section">
+        <h3>1. Alege rețeaua bayesiană</h3>
+        <div class="form-row">
+          <label for="network_select">Rețea:</label>
+          <select id="network_select" onchange="loadNetwork()">
+            <option value="weather">🌧️ Weather (Sprinkler Problem)</option>
+            <option value="alarm">🚨 Alarm (Burglar Problem)</option>
+            <option value="medical">🏥 Medical (Diagnostic)</option>
+            <option value="traffic">🚗 Traffic (Întârziere)</option>
+            <option value="student">📚 Student (Note)</option>
+            <option value="spam">📧 Spam (Email Filter)</option>
+          </select>
+          <button type="button" class="btn btn-small" onclick="randomizeCPTs()">🎲 Randomizează CPT-uri</button>
+        </div>
+
+        <div class="network-info">
+          <div class="network-svg">
+            <div id="network_svg_container"></div>
+          </div>
+          <div class="network-details">
+            <p id="network_description"></p>
+            <p><strong>Noduri:</strong> <span id="network_nodes"></span></p>
+            <p><strong>Arce:</strong> <span id="network_edges"></span></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- CPT Tables -->
+      <div class="section">
+        <h3>2. Tabelele CPT (Conditional Probability Tables)</h3>
+        <p class="hint">Poți edita probabilitățile. Valorile trebuie să fie între 0 și 1.</p>
+        <div id="cpt_container" class="cpt-container"></div>
+      </div>
+
+      <!-- Query Builder -->
+      <div class="section">
+        <h3>3. Construiește query-ul</h3>
+
+        <div class="form-row">
+          <label for="query_var">Variabila query:</label>
+          <select id="query_var" onchange="updateQueryPreview()"></select>
+          <label style="min-width: auto;">Valoare:</label>
+          <select id="query_val" onchange="updateQueryPreview()">
+            <option value="true">True (T)</option>
+            <option value="false">False (F)</option>
+          </select>
+        </div>
+
+        <h4 style="margin-top: 1rem;">Evidență (opțional):</h4>
+        <p class="hint">Selectează variabilele observate și valorile lor.</p>
+        <div id="evidence_container"></div>
+
+        <div class="query-preview">
+          <span id="query_preview_text">P(Query)</span>
+        </div>
+      </div>
+
+      <!-- Formula -->
+      <div class="section">
+        <h3>4. Formula de inferență</h3>
+        <div class="formula-box">
+          <p><strong>Inferență prin enumerare:</strong></p>
+          <p style="font-family: 'Times New Roman', serif; font-size: 1.1em;">
+            P(Q | E) = α · Σ<sub>h</sub> P(Q, E, h)
+          </p>
+          <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+            unde α = 1/P(E) este constanta de normalizare și h sunt variabilele ascunse
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <button type="button" class="btn btn-primary" onclick="solveBayesian()">Calculează probabilitatea</button>
+        <button type="button" class="btn btn-secondary" onclick="resetAll()">Resetează tot</button>
+      </div>
+    </div>
+
+    <div class="card" id="result_section">
+      <h2>Rezultat</h2>
+      <div id="result_content"></div>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="back-link">← Înapoi la meniu principal</a>
+  </div>
+
+  <script>
+    // Network data passed from Flask
+    var NETWORKS = {{ networks | tojson | safe }};
+
+    var currentNetwork = null;
+    var currentCPTs = {};
+
+    function loadNetwork() {
+      var networkKey = document.getElementById('network_select').value;
+      currentNetwork = NETWORKS[networkKey];
+      currentNetwork.key = networkKey;
+
+      // Update description
+      document.getElementById('network_description').textContent = currentNetwork.stories[0];
+      document.getElementById('network_nodes').textContent = currentNetwork.nodes.join(', ');
+
+      var edgesText = currentNetwork.edges.map(function(e) {
+        return e[0] + ' → ' + e[1];
+      }).join(', ');
+      document.getElementById('network_edges').textContent = edgesText;
+
+      // Generate SVG
+      generateNetworkSVG();
+
+      // Generate CPT tables
+      generateCPTTables();
+
+      // Update query options
+      updateQueryOptions();
+
+      // Update evidence options
+      updateEvidenceOptions();
+
+      // Update query preview
+      updateQueryPreview();
+    }
+
+    function generateNetworkSVG() {
+      var positions = {
+        'weather': {
+          'Cloudy': [200, 50], 'Sprinkler': [100, 150],
+          'Rain': [300, 150], 'WetGrass': [200, 250]
+        },
+        'alarm': {
+          'Burglary': [100, 50], 'Earthquake': [300, 50],
+          'Alarm': [200, 150], 'JohnCalls': [100, 250], 'MaryCalls': [300, 250]
+        },
+        'medical': {
+          'Flu': [100, 50], 'Cold': [300, 50],
+          'Fever': [50, 150], 'Cough': [200, 150], 'Fatigue': [350, 150]
+        },
+        'traffic': {
+          'Accident': [100, 50], 'RushHour': [300, 50],
+          'Traffic': [200, 130], 'LateWakeup': [350, 130], 'Late': [275, 220]
+        },
+        'student': {
+          'Intelligence': [50, 50], 'StudyHard': [200, 50], 'ExamDifficulty': [350, 50],
+          'Grade': [200, 150], 'Recommendation': [200, 250]
+        },
+        'spam': {
+          'Spam': [200, 50],
+          'FreeWord': [50, 150], 'WinnerWord': [150, 150],
+          'HasLink': [250, 150], 'KnownSender': [350, 150]
+        }
+      };
+
+      var pos = positions[currentNetwork.key] || {};
+      var width = 420, height = 300;
+
+      var svg = '<svg width="' + width + '" height="' + height + '" viewBox="0 0 ' + width + ' ' + height + '">';
+      svg += '<defs><marker id="arrowhead" markerWidth="10" markerHeight="7" refX="9" refY="3.5" orient="auto">';
+      svg += '<polygon points="0 0, 10 3.5, 0 7" fill="#666"/></marker></defs>';
+
+      // Edges
+      currentNetwork.edges.forEach(function(edge) {
+        var src = edge[0], dst = edge[1];
+        if (pos[src] && pos[dst]) {
+          var x1 = pos[src][0], y1 = pos[src][1];
+          var x2 = pos[dst][0], y2 = pos[dst][1];
+
+          var dx = x2 - x1, dy = y2 - y1;
+          var dist = Math.sqrt(dx*dx + dy*dy);
+          if (dist > 0) {
+            var x1a = x1 + (dx/dist) * 40;
+            var y1a = y1 + (dy/dist) * 20;
+            var x2a = x2 - (dx/dist) * 40;
+            var y2a = y2 - (dy/dist) * 20;
+
+            svg += '<line x1="' + x1a + '" y1="' + y1a + '" x2="' + x2a + '" y2="' + y2a + '" ';
+            svg += 'stroke="#666" stroke-width="2" marker-end="url(#arrowhead)"/>';
+          }
+        }
+      });
+
+      // Nodes
+      currentNetwork.nodes.forEach(function(node) {
+        if (pos[node]) {
+          var x = pos[node][0], y = pos[node][1];
+          svg += '<ellipse cx="' + x + '" cy="' + y + '" rx="40" ry="20" fill="#fff" stroke="#333" stroke-width="2"/>';
+          svg += '<text x="' + x + '" y="' + (y+5) + '" text-anchor="middle" font-size="11" font-family="Arial">' + node + '</text>';
+        }
+      });
+
+      svg += '</svg>';
+      document.getElementById('network_svg_container').innerHTML = svg;
+    }
+
+    function getParents(node) {
+      var parents = [];
+      currentNetwork.edges.forEach(function(edge) {
+        if (edge[1] === node) {
+          parents.push(edge[0]);
+        }
+      });
+      return parents;
+    }
+
+    function generateCPTTables() {
+      var container = document.getElementById('cpt_container');
+      container.innerHTML = '';
+      currentCPTs = {};
+
+      currentNetwork.nodes.forEach(function(node) {
+        var parents = getParents(node);
+        var wrapper = document.createElement('div');
+        wrapper.className = 'cpt-table-wrapper';
+
+        var title = '<h4>P(' + node;
+        if (parents.length > 0) {
+          title += ' | ' + parents.join(', ');
+        }
+        title += ')</h4>';
+        wrapper.innerHTML = title;
+
+        var table = document.createElement('table');
+        table.className = 'cpt';
+
+        currentCPTs[node] = {};
+
+        if (parents.length === 0) {
+          // Root node
+          var prob = getRandomInRange(currentNetwork.cpt_ranges[node].base);
+          currentCPTs[node]['()'] = prob;
+
+          table.innerHTML = '<tr><th>P(' + node + '=T)</th></tr>' +
+                           '<tr><td><input type="number" step="0.001" min="0" max="1" value="' + prob.toFixed(3) + '" ' +
+                           'onchange="updateCPT(\'' + node + '\', \'()\', this.value)"></td></tr>';
+
+        } else if (parents.length === 1) {
+          var ranges = currentNetwork.cpt_ranges[node];
+          var pT = getRandomInRange(ranges.given_true);
+          var pF = getRandomInRange(ranges.given_false);
+
+          currentCPTs[node]['(True,)'] = pT;
+          currentCPTs[node]['(False,)'] = pF;
+
+          table.innerHTML = '<tr><th>' + parents[0] + '</th><th>P(' + node + '=T)</th></tr>' +
+                           '<tr><td>T</td><td><input type="number" step="0.001" min="0" max="1" value="' + pT.toFixed(3) + '" ' +
+                           'onchange="updateCPT(\'' + node + '\', \'(True,)\', this.value)"></td></tr>' +
+                           '<tr><td>F</td><td><input type="number" step="0.001" min="0" max="1" value="' + pF.toFixed(3) + '" ' +
+                           'onchange="updateCPT(\'' + node + '\', \'(False,)\', this.value)"></td></tr>';
+
+        } else if (parents.length === 2) {
+          var ranges = currentNetwork.cpt_ranges[node];
+          var pTT = getRandomInRange(ranges.TT);
+          var pTF = getRandomInRange(ranges.TF);
+          var pFT = getRandomInRange(ranges.FT);
+          var pFF = getRandomInRange(ranges.FF);
+
+          currentCPTs[node]['(True, True)'] = pTT;
+          currentCPTs[node]['(True, False)'] = pTF;
+          currentCPTs[node]['(False, True)'] = pFT;
+          currentCPTs[node]['(False, False)'] = pFF;
+
+          table.innerHTML = '<tr><th>' + parents[0] + '</th><th>' + parents[1] + '</th><th>P(' + node + '=T)</th></tr>' +
+                           '<tr><td>T</td><td>T</td><td><input type="number" step="0.001" min="0" max="1" value="' + pTT.toFixed(3) + '" onchange="updateCPT(\'' + node + '\', \'(True, True)\', this.value)"></td></tr>' +
+                           '<tr><td>T</td><td>F</td><td><input type="number" step="0.001" min="0" max="1" value="' + pTF.toFixed(3) + '" onchange="updateCPT(\'' + node + '\', \'(True, False)\', this.value)"></td></tr>' +
+                           '<tr><td>F</td><td>T</td><td><input type="number" step="0.001" min="0" max="1" value="' + pFT.toFixed(3) + '" onchange="updateCPT(\'' + node + '\', \'(False, True)\', this.value)"></td></tr>' +
+                           '<tr><td>F</td><td>F</td><td><input type="number" step="0.001" min="0" max="1" value="' + pFF.toFixed(3) + '" onchange="updateCPT(\'' + node + '\', \'(False, False)\', this.value)"></td></tr>';
+
+        } else if (parents.length === 3) {
+          var ranges = currentNetwork.cpt_ranges[node];
+          var combos = ['TTT', 'TTF', 'TFT', 'TFF', 'FTT', 'FTF', 'FFT', 'FFF'];
+          var keys = ['(True, True, True)', '(True, True, False)', '(True, False, True)', '(True, False, False)',
+                     '(False, True, True)', '(False, True, False)', '(False, False, True)', '(False, False, False)'];
+
+          var header = '<tr><th>' + parents.join('</th><th>') + '</th><th>P(' + node + '=T)</th></tr>';
+          var rows = '';
+
+          combos.forEach(function(combo, idx) {
+            var prob = getRandomInRange(ranges[combo]);
+            currentCPTs[node][keys[idx]] = prob;
+
+            var vals = combo.split('').map(function(c) { return c === 'T' ? 'T' : 'F'; });
+            rows += '<tr><td>' + vals.join('</td><td>') + '</td>';
+            rows += '<td><input type="number" step="0.001" min="0" max="1" value="' + prob.toFixed(3) + '" ';
+            rows += 'onchange="updateCPT(\'' + node + '\', \'' + keys[idx] + '\', this.value)"></td></tr>';
+          });
+
+          table.innerHTML = header + rows;
+        }
+
+        wrapper.appendChild(table);
+        container.appendChild(wrapper);
+      });
+    }
+
+    function getRandomInRange(range) {
+      return range[0] + Math.random() * (range[1] - range[0]);
+    }
+
+    function updateCPT(node, key, value) {
+      currentCPTs[node][key] = parseFloat(value);
+    }
+
+    function randomizeCPTs() {
+      generateCPTTables();
+      updateQueryPreview();
+    }
+
+    function updateQueryOptions() {
+      var select = document.getElementById('query_var');
+      select.innerHTML = '';
+      currentNetwork.nodes.forEach(function(node) {
+        var opt = document.createElement('option');
+        opt.value = node;
+        opt.textContent = node;
+        select.appendChild(opt);
+      });
+    }
+
+    function updateEvidenceOptions() {
+      var container = document.getElementById('evidence_container');
+      container.innerHTML = '';
+
+      currentNetwork.nodes.forEach(function(node) {
+        var div = document.createElement('div');
+        div.className = 'evidence-item';
+
+        div.innerHTML = '<input type="checkbox" id="ev_check_' + node + '" onchange="updateQueryPreview()">' +
+                       '<label for="ev_check_' + node + '">' + node + ' = </label>' +
+                       '<select id="ev_val_' + node + '" onchange="updateQueryPreview()">' +
+                       '<option value="true">True</option>' +
+                       '<option value="false">False</option>' +
+                       '</select>';
+
+        container.appendChild(div);
+      });
+    }
+
+    function getEvidence() {
+      var evidence = {};
+      currentNetwork.nodes.forEach(function(node) {
+        var checkbox = document.getElementById('ev_check_' + node);
+        if (checkbox && checkbox.checked) {
+          var valSelect = document.getElementById('ev_val_' + node);
+          evidence[node] = valSelect.value === 'true';
+        }
+      });
+      return evidence;
+    }
+
+    function updateQueryPreview() {
+      var queryVar = document.getElementById('query_var').value;
+      var queryVal = document.getElementById('query_val').value === 'true' ? 'T' : 'F';
+      var evidence = getEvidence();
+
+      var text = 'P(' + queryVar + ' = ' + queryVal;
+
+      var evParts = [];
+      for (var v in evidence) {
+        evParts.push(v + ' = ' + (evidence[v] ? 'T' : 'F'));
+      }
+
+      if (evParts.length > 0) {
+        text += ' | ' + evParts.join(', ');
+      }
+
+      text += ')';
+
+      document.getElementById('query_preview_text').textContent = text;
+    }
+
+    function solveBayesian() {
+      var queryVar = document.getElementById('query_var').value;
+      var queryVal = document.getElementById('query_val').value === 'true';
+      var evidence = getEvidence();
+
+      // Check that query var is not in evidence
+      if (evidence[queryVar] !== undefined) {
+        alert('Variabila query nu poate fi în evidență!');
+        return;
+      }
+
+      var data = {
+        network_key: currentNetwork.key,
+        cpts: currentCPTs,
+        query_var: queryVar,
+        query_val: queryVal,
+        evidence: evidence
+      };
+
+      fetch('/solve_bayesian', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(result) {
+        if (result.error) {
+          alert('Eroare: ' + result.error);
+          return;
+        }
+
+        document.getElementById('result_section').style.display = 'block';
+
+        var queryText = document.getElementById('query_preview_text').textContent;
+        var html = '<div class="result-probability">' + queryText + ' = ' + result.probability.toFixed(4) + '</div>';
+
+        if (result.svg) {
+          html += '<h3>Rețeaua cu query și evidență evidențiate:</h3>';
+          html += '<div class="svg-container">' + result.svg + '</div>';
+        }
+
+        html += '<h3>Explicație detaliată:</h3>';
+        html += '<div class="explanation">' + result.explanation + '</div>';
+
+        document.getElementById('result_content').innerHTML = html;
+        document.getElementById('result_section').scrollIntoView({behavior: 'smooth'});
+      })
+      .catch(function(error) {
+        alert('Eroare la rezolvare: ' + error);
+      });
+    }
+
+    function resetAll() {
+      document.getElementById('network_select').value = 'weather';
+      loadNetwork();
+      document.getElementById('result_section').style.display = 'none';
+    }
+
+    // Initialize on page load
+    loadNetwork();
+  </script>
+</body>
+</html>

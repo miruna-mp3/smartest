@@ -1,0 +1,496 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Q-Learning Solver - Problemă personalizată</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f7; }
+    .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+    .card { background: white; border: 1px solid #e0e0e0; padding: 1.5rem 2rem; margin-bottom: 1.5rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+    h1, h2, h3 { margin-top: 0; }
+    .btn { padding: 0.6rem 1.4rem; border-radius: 6px; border: 1px solid #333; cursor: pointer; font-size: 1rem; margin-right: 0.5rem; }
+    .btn-primary { background: #333; color: white; }
+    .btn-secondary { background: white; color: #333; }
+    .btn-small { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+    .btn-danger { background: #dc3545; color: white; border-color: #dc3545; }
+    .btn:hover { opacity: 0.85; }
+
+    .section { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0; }
+    .section h3 { color: #555; margin-bottom: 0.5rem; }
+
+    .form-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 0.75rem; }
+    .form-row label { min-width: 120px; font-weight: bold; }
+    select, input[type="number"], input[type="text"] { padding: 0.4rem 0.6rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+    select { min-width: 100px; }
+
+    .grid-preview { margin: 1rem 0; }
+    .grid-preview svg { border: 1px solid #ddd; background: #fafafa; border-radius: 4px; }
+
+    .obs-table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; }
+    .obs-table th, .obs-table td { border: 1px solid #ddd; padding: 0.5rem; text-align: center; }
+    .obs-table th { background: #f0f0f0; }
+    .obs-table input, .obs-table select { width: 100%; box-sizing: border-box; }
+
+    #result_section { display: none; }
+    .back-link { display: inline-block; margin-top: 1rem; color: #333; }
+    .empty-msg { color: #888; font-style: italic; }
+
+    .param-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1rem; }
+    .param-item { display: flex; align-items: center; gap: 0.5rem; }
+
+    .reward-config { display: flex; flex-wrap: wrap; gap: 1.5rem; margin-top: 0.5rem; }
+    .reward-item { display: flex; align-items: center; gap: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Q-Learning Solver - Problemă personalizată</h1>
+
+    <div class="card">
+      <h2>Configurează problema Q-Learning</h2>
+
+      <!-- Grid Configuration -->
+      <div class="section">
+        <h3>1. Configurare grid</h3>
+        <div class="form-row">
+          <label>Dimensiune grid:</label>
+          <select id="grid_size" onchange="updateGrid()">
+            {% for size in grid_sizes %}
+            <option value="{{ size[0] }},{{ size[1] }}" {% if size == (2, 3) %}selected{% endif %}>
+              {{ size[0] }} x {{ size[1] }} ({{ size[0] * size[1] }} stări)
+            </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-row">
+          <label>Stil denumire:</label>
+          <select id="naming_style" onchange="updateGrid()">
+            <option value="letters" selected>Litere (A, B, C, ...)</option>
+            <option value="indexed">Indexate (S0, S1, S2, ...)</option>
+            <option value="coordinates">Coordonate ((0,0), (0,1), ...)</option>
+          </select>
+        </div>
+        <div class="grid-preview" id="grid_preview"></div>
+      </div>
+
+      <!-- Special States -->
+      <div class="section">
+        <h3>2. Stări speciale</h3>
+        <div class="form-row">
+          <label>Stare goal:</label>
+          <select id="goal_state" onchange="updateGridPreview()"></select>
+          <label style="margin-left: 1rem;">Recompensă goal:</label>
+          <input type="number" id="goal_reward" value="10" style="width: 80px;" onchange="updateGridPreview()">
+        </div>
+        <div class="form-row">
+          <label>Stare trap:</label>
+          <select id="trap_state" onchange="updateGridPreview()"></select>
+          <label style="margin-left: 1rem;">Recompensă trap:</label>
+          <input type="number" id="trap_reward" value="-10" style="width: 80px;" onchange="updateGridPreview()">
+        </div>
+        <div class="form-row">
+          <label>Recompensă pas normal:</label>
+          <input type="number" id="step_reward" value="0" style="width: 80px;">
+        </div>
+      </div>
+
+      <!-- Parameters -->
+      <div class="section">
+        <h3>3. Parametri Q-Learning</h3>
+        <div class="param-grid">
+          <div class="param-item">
+            <label>α (learning rate):</label>
+            <select id="alpha">
+              {% for a in alphas %}
+              <option value="{{ a }}" {% if a == 0.1 %}selected{% endif %}>{{ a }}</option>
+              {% endfor %}
+            </select>
+          </div>
+          <div class="param-item">
+            <label>γ (discount factor):</label>
+            <select id="gamma">
+              {% for g in gammas %}
+              <option value="{{ g }}" {% if g == 0.9 %}selected{% endif %}>{{ g }}</option>
+              {% endfor %}
+            </select>
+          </div>
+        </div>
+        <div style="margin-top: 0.75rem; padding: 0.75rem; background: #f8f9fa; border-radius: 6px; border-left: 3px solid #333;">
+          <p style="margin: 0 0 0.5rem 0; font-size: 0.9rem;"><strong>Formula Q-learning:</strong></p>
+          <p style="margin: 0; font-family: 'Times New Roman', serif; font-size: 1.1rem; text-align: center;">
+            Q(s,a) ← Q(s,a) + α[R + γ · max<sub>a'</sub> Q(s',a') − Q(s,a)]
+          </p>
+        </div>
+      </div>
+
+      <!-- Observations -->
+      <div class="section">
+        <h3>4. Observații (experiența agentului)</h3>
+        <p>Adaugă observațiile pe care agentul le-a experimentat:</p>
+        <table class="obs-table" id="obs_table">
+          <thead>
+            <tr>
+              <th style="width: 40px;">#</th>
+              <th>Stare (s)</th>
+              <th>Actiune (a)</th>
+              <th>Stare următoare (s')</th>
+              <th>Recompensă(R)</th>
+              <th style="width: 60px;">Șterge</th>
+            </tr>
+          </thead>
+          <tbody id="obs_tbody">
+          </tbody>
+        </table>
+        <div style="margin-top: 0.75rem;">
+          <button type="button" class="btn btn-secondary btn-small" onclick="addObservation()">+ Adaugă observație</button>
+          <button type="button" class="btn btn-secondary btn-small" onclick="addRandomObservation()">+ Observație aleatoare</button>
+          <button type="button" class="btn btn-small" style="background: #f8d7da; border-color: #f5c6cb; color: #721c24;" onclick="clearObservations()">Șterge toate</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <button type="button" class="btn btn-primary" onclick="solveQLearning()">Rezolvă</button>
+        <button type="button" class="btn btn-secondary" onclick="resetAll()">Resetează tot</button>
+      </div>
+    </div>
+
+    <div class="card" id="result_section">
+      <h2>Rezultat</h2>
+      <div id="result_content"></div>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="back-link">← Înapoi la meniu principal</a>
+  </div>
+
+  <script>
+    var states = [];
+    var observations = [];
+    var rows = 2;
+    var cols = 3;
+    var actions = ['N', 'S', 'E', 'W'];
+    var actionNames = {'N': 'Nord', 'S': 'Sud', 'E': 'Est', 'W': 'Vest'};
+
+    function getStateNames(rows, cols, style) {
+      var total = rows * cols;
+      var names = [];
+      if (style === 'letters') {
+        for (var i = 0; i < total; i++) {
+          names.push(String.fromCharCode(65 + i));
+        }
+      } else if (style === 'indexed') {
+        for (var i = 0; i < total; i++) {
+          names.push('S' + i);
+        }
+      } else {
+        for (var r = 0; r < rows; r++) {
+          for (var c = 0; c < cols; c++) {
+            names.push('(' + r + ',' + c + ')');
+          }
+        }
+      }
+      return names;
+    }
+
+    function updateGrid() {
+      var sizeStr = document.getElementById('grid_size').value;
+      var parts = sizeStr.split(',');
+      rows = parseInt(parts[0]);
+      cols = parseInt(parts[1]);
+
+      var style = document.getElementById('naming_style').value;
+      states = getStateNames(rows, cols, style);
+
+      // Update state selects
+      updateStateSelects();
+      updateGridPreview();
+      updateObservationSelects();
+    }
+
+    function updateStateSelects() {
+      var goalSelect = document.getElementById('goal_state');
+      var trapSelect = document.getElementById('trap_state');
+
+      var currentGoal = goalSelect.value;
+      var currentTrap = trapSelect.value;
+
+      var options = '';
+      states.forEach(function(s) {
+        options += '<option value="' + s + '">' + s + '</option>';
+      });
+
+      goalSelect.innerHTML = options;
+      trapSelect.innerHTML = options;
+
+      // Set defaults
+      if (states.indexOf(currentGoal) !== -1) {
+        goalSelect.value = currentGoal;
+      } else {
+        goalSelect.value = states[states.length - 1] || '';
+      }
+
+      if (states.indexOf(currentTrap) !== -1) {
+        trapSelect.value = currentTrap;
+      } else {
+        trapSelect.value = states[states.length - 2] || states[0] || '';
+      }
+
+      // Ensure goal != trap
+      if (goalSelect.value === trapSelect.value && states.length > 1) {
+        trapSelect.value = states[0] !== goalSelect.value ? states[0] : states[1];
+      }
+    }
+
+    function updateGridPreview() {
+      var goalState = document.getElementById('goal_state').value;
+      var trapState = document.getElementById('trap_state').value;
+      var goalReward = document.getElementById('goal_reward').value;
+      var trapReward = document.getElementById('trap_reward').value;
+
+      var cellSize = 70;
+      var padding = 15;
+      var width = cols * cellSize + 2 * padding;
+      var height = rows * cellSize + 2 * padding;
+
+      var svg = '<svg width="' + width + '" height="' + height + '" xmlns="http://www.w3.org/2000/svg">';
+      svg += '<style>text { font-family: Arial, sans-serif; font-size: 11px; } .state-name { font-weight: bold; }</style>';
+
+      for (var idx = 0; idx < states.length; idx++) {
+        var r = Math.floor(idx / cols);
+        var c = idx % cols;
+        var x = padding + c * cellSize;
+        var y = padding + r * cellSize;
+        var state = states[idx];
+
+        var fill = '#ffffff';
+        var icon = '';
+        if (state === goalState) {
+          fill = '#d4edda';
+          icon = '⭐';
+        } else if (state === trapState) {
+          fill = '#f8d7da';
+          icon = '💀';
+        }
+
+        svg += '<rect x="' + x + '" y="' + y + '" width="' + cellSize + '" height="' + cellSize + '" fill="' + fill + '" stroke="#333" stroke-width="1"/>';
+        svg += '<text x="' + (x + 5) + '" y="' + (y + 14) + '" class="state-name">' + state + '</text>';
+
+        if (icon) {
+          svg += '<text x="' + (x + cellSize/2) + '" y="' + (y + cellSize/2 + 8) + '" text-anchor="middle" style="font-size: 20px;">' + icon + '</text>';
+        }
+      }
+
+      svg += '</svg>';
+      svg += '<p style="margin-top: 0.5rem; font-size: 0.85rem; color: #666;">⭐ Goal (R=' + goalReward + ') | 💀 Trap (R=' + trapReward + ')</p>';
+
+      document.getElementById('grid_preview').innerHTML = svg;
+    }
+
+    function updateObservationSelects() {
+      var rows = document.querySelectorAll('#obs_tbody tr');
+      rows.forEach(function(row) {
+        var stateSelect = row.querySelector('.obs-state');
+        var nextStateSelect = row.querySelector('.obs-next-state');
+
+        if (stateSelect && nextStateSelect) {
+          var currentState = stateSelect.value;
+          var currentNextState = nextStateSelect.value;
+
+          var options = '';
+          states.forEach(function(s) {
+            options += '<option value="' + s + '">' + s + '</option>';
+          });
+
+          stateSelect.innerHTML = options;
+          nextStateSelect.innerHTML = options;
+
+          if (states.indexOf(currentState) !== -1) {
+            stateSelect.value = currentState;
+          }
+          if (states.indexOf(currentNextState) !== -1) {
+            nextStateSelect.value = currentNextState;
+          }
+        }
+      });
+    }
+
+    function addObservation() {
+      var tbody = document.getElementById('obs_tbody');
+      var idx = tbody.children.length;
+
+      var stateOptions = '';
+      states.forEach(function(s) {
+        stateOptions += '<option value="' + s + '">' + s + '</option>';
+      });
+
+      var actionOptions = '';
+      actions.forEach(function(a) {
+        actionOptions += '<option value="' + a + '">' + a + ' (' + actionNames[a] + ')</option>';
+      });
+
+      var row = document.createElement('tr');
+      row.innerHTML =
+        '<td>' + (idx + 1) + '</td>' +
+        '<td><select class="obs-state">' + stateOptions + '</select></td>' +
+        '<td><select class="obs-action">' + actionOptions + '</select></td>' +
+        '<td><select class="obs-next-state">' + stateOptions + '</select></td>' +
+        '<td><input type="number" class="obs-reward" value="0" style="width: 60px;"></td>' +
+        '<td><button type="button" class="btn btn-small btn-danger" onclick="removeObservation(this)">×</button></td>';
+
+      tbody.appendChild(row);
+      renumberObservations();
+    }
+
+    function addRandomObservation() {
+      if (states.length < 2) {
+        alert('Configurează grid-ul mai întâi!');
+        return;
+      }
+
+      var goalState = document.getElementById('goal_state').value;
+      var trapState = document.getElementById('trap_state').value;
+      var goalReward = parseInt(document.getElementById('goal_reward').value);
+      var trapReward = parseInt(document.getElementById('trap_reward').value);
+      var stepReward = parseInt(document.getElementById('step_reward').value);
+
+      // Pick random non-terminal state
+      var nonTerminal = states.filter(function(s) { return s !== goalState && s !== trapState; });
+      if (nonTerminal.length === 0) nonTerminal = states;
+
+      var state = nonTerminal[Math.floor(Math.random() * nonTerminal.length)];
+      var action = actions[Math.floor(Math.random() * actions.length)];
+
+      // Calculate next state based on grid
+      var stateIdx = states.indexOf(state);
+      var r = Math.floor(stateIdx / cols);
+      var c = stateIdx % cols;
+
+      if (action === 'N') r = Math.max(0, r - 1);
+      else if (action === 'S') r = Math.min(rows - 1, r + 1);
+      else if (action === 'E') c = Math.min(cols - 1, c + 1);
+      else if (action === 'W') c = Math.max(0, c - 1);
+
+      var nextStateIdx = r * cols + c;
+      var nextState = states[nextStateIdx];
+
+      // Determine reward
+      var reward = stepReward;
+      if (nextState === goalState) reward = goalReward;
+      else if (nextState === trapState) reward = trapReward;
+
+      // Add observation
+      addObservation();
+      var tbody = document.getElementById('obs_tbody');
+      var lastRow = tbody.lastElementChild;
+
+      lastRow.querySelector('.obs-state').value = state;
+      lastRow.querySelector('.obs-action').value = action;
+      lastRow.querySelector('.obs-next-state').value = nextState;
+      lastRow.querySelector('.obs-reward').value = reward;
+    }
+
+    function removeObservation(btn) {
+      btn.closest('tr').remove();
+      renumberObservations();
+    }
+
+    function clearObservations() {
+      document.getElementById('obs_tbody').innerHTML = '';
+    }
+
+    function renumberObservations() {
+      var rows = document.querySelectorAll('#obs_tbody tr');
+      rows.forEach(function(row, idx) {
+        row.cells[0].textContent = idx + 1;
+      });
+    }
+
+    function getObservations() {
+      var obs = [];
+      var rows = document.querySelectorAll('#obs_tbody tr');
+      rows.forEach(function(row) {
+        obs.push({
+          state: row.querySelector('.obs-state').value,
+          action: row.querySelector('.obs-action').value,
+          next_state: row.querySelector('.obs-next-state').value,
+          reward: parseInt(row.querySelector('.obs-reward').value)
+        });
+      });
+      return obs;
+    }
+
+    function solveQLearning() {
+      var obs = getObservations();
+
+      if (obs.length === 0) {
+        alert('Adaugă cel puțin o observație!');
+        return;
+      }
+
+      var data = {
+        rows: rows,
+        cols: cols,
+        states: states,
+        observations: obs,
+        alpha: parseFloat(document.getElementById('alpha').value),
+        gamma: parseFloat(document.getElementById('gamma').value),
+        goal_state: document.getElementById('goal_state').value,
+        trap_state: document.getElementById('trap_state').value,
+        goal_reward: parseInt(document.getElementById('goal_reward').value),
+        trap_reward: parseInt(document.getElementById('trap_reward').value),
+        step_reward: parseInt(document.getElementById('step_reward').value)
+      };
+
+      fetch('/solve_qlearning', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(result) {
+        if (result.error) {
+          alert('Eroare: ' + result.error);
+          return;
+        }
+
+        document.getElementById('result_section').style.display = 'block';
+
+        var html = '<p><strong>Politica optimă:</strong> ' + result.policy_text + '</p>';
+
+        if (result.svg) {
+          html += '<hr><p><strong>Grid cu politică:</strong></p>';
+          html += '<div>' + result.svg + '</div>';
+        }
+
+        html += '<hr><p><strong>Explicație detaliată:</strong></p>';
+        html += '<div>' + result.explanation + '</div>';
+
+        document.getElementById('result_content').innerHTML = html;
+
+        // Scroll to result
+        document.getElementById('result_section').scrollIntoView({behavior: 'smooth'});
+      })
+      .catch(function(error) {
+        alert('Eroare la rezolvare: ' + error);
+      });
+    }
+
+    function resetAll() {
+      document.getElementById('grid_size').value = '2,3';
+      document.getElementById('naming_style').value = 'letters';
+      document.getElementById('alpha').value = '0.1';
+      document.getElementById('gamma').value = '0.9';
+      document.getElementById('goal_reward').value = '10';
+      document.getElementById('trap_reward').value = '-10';
+      document.getElementById('step_reward').value = '0';
+
+      clearObservations();
+      updateGrid();
+
+      document.getElementById('result_section').style.display = 'none';
+    }
+
+    // Initialize on page load
+    updateGrid();
+  </script>
+</body>
+</html>

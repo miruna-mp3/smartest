@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Minimax Alpha-Beta - Problemă personalizată</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    .card { background: white; border: 1px solid #e0e0e0; padding: 1.5rem 2rem; margin-bottom: 1.5rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+    h1, h2 { margin-top: 0; }
+    .btn { padding: 0.6rem 1.4rem; border-radius: 6px; border: 1px solid #333; cursor: pointer; font-size: 1rem; margin-right: 0.5rem; }
+    .btn-primary { background: #333; color: white; }
+    .btn-secondary { background: white; color: #333; }
+    .btn:hover { opacity: 0.85; }
+    label { display: block; margin: 0.3rem 0; }
+    select, input[type="number"] { padding: 0.4rem 0.6rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+    .form-row { display: flex; gap: 1rem; align-items: center; margin-bottom: 1rem; flex-wrap: wrap; }
+    .leaf-inputs { display: flex; flex-wrap: wrap; gap: 1rem; margin-top: 1rem; }
+    .leaf-group { background: #f9f9f9; padding: 1rem; border-radius: 8px; border: 1px solid #e0e0e0; }
+    .leaf-group span { display: block; font-weight: bold; margin-bottom: 0.5rem; color: #555; }
+    .leaf-input { width: 60px; margin-left: 0.3rem; }
+    #result_section { display: none; }
+    #tree_preview { margin-top: 1rem; }
+    svg { border: 1px solid #ddd; margin-top: 0.5rem; background: #fafafa; }
+    .back-link { display: inline-block; margin-top: 1rem; color: #333; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Minimax Alpha-Beta - Problemă personalizată</h1>
+
+    <div class="card">
+      <h2>Configurare arbore</h2>
+      <p>Construiți propriul arbore de joc specificând adâncimea și valorile frunzelor.</p>
+
+      <div class="form-row">
+        <label>Adâncimea arborelui:
+          <select id="tree_depth" onchange="updateTreeInputs()">
+            <option value="2" selected>2 (MAX → MIN → frunze) - 4 frunze</option>
+            <option value="3">3 (MAX → MIN → MAX → frunze) - 8 frunze</option>
+          </select>
+        </label>
+      </div>
+
+      <div id="tree_inputs_container"></div>
+
+      <div id="tree_preview"></div>
+
+      <div style="margin-top: 1.5rem;">
+        <button type="button" class="btn btn-primary" onclick="solveMinimax()">Rezolvă cu Alpha-Beta</button>
+        <button type="button" class="btn btn-secondary" onclick="previewTree()">Previzualizează arborele</button>
+      </div>
+    </div>
+
+    <div class="card" id="result_section">
+      <h2>Rezultat</h2>
+      <div id="result_content"></div>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="back-link">&larr; Înapoi la meniu principal</a>
+  </div>
+
+  <script>
+    function updateTreeInputs() {
+      const depth = parseInt(document.getElementById('tree_depth').value);
+      let html = '';
+
+      if (depth === 2) {
+        html = '<p><strong>Introduceți valorile pentru cele 4 frunze:</strong></p>' +
+          '<div class="leaf-inputs">' +
+          '<div class="leaf-group">' +
+          '<span>Subarbore stâng (MIN):</span>' +
+          '<label>Frunza 1: <input type="number" id="leaf_0" value="0" class="leaf-input"></label>' +
+          '<label>Frunza 2: <input type="number" id="leaf_1" value="0" class="leaf-input"></label>' +
+          '</div>' +
+          '<div class="leaf-group">' +
+          '<span>Subarbore drept (MIN):</span>' +
+          '<label>Frunza 3: <input type="number" id="leaf_2" value="0" class="leaf-input"></label>' +
+          '<label>Frunza 4: <input type="number" id="leaf_3" value="0" class="leaf-input"></label>' +
+          '</div>' +
+          '</div>';
+      } else {
+        html = '<p><strong>Introduceți valorile pentru cele 8 frunze:</strong></p>' +
+          '<div class="leaf-inputs">' +
+          '<div class="leaf-group">' +
+          '<span>Subarbore stâng - MAX #1:</span>' +
+          '<label>Frunza 1: <input type="number" id="leaf_0" value="0" class="leaf-input"></label>' +
+          '<label>Frunza 2: <input type="number" id="leaf_1" value="0" class="leaf-input"></label>' +
+          '</div>' +
+          '<div class="leaf-group">' +
+          '<span>Subarbore stâng - MAX #2:</span>' +
+          '<label>Frunza 3: <input type="number" id="leaf_2" value="0" class="leaf-input"></label>' +
+          '<label>Frunza 4: <input type="number" id="leaf_3" value="0" class="leaf-input"></label>' +
+          '</div>' +
+          '<div class="leaf-group">' +
+          '<span>Subarbore drept - MAX #1:</span>' +
+          '<label>Frunza 5: <input type="number" id="leaf_4" value="0" class="leaf-input"></label>' +
+          '<label>Frunza 6: <input type="number" id="leaf_5" value="0" class="leaf-input"></label>' +
+          '</div>' +
+          '<div class="leaf-group">' +
+          '<span>Subarbore drept - MAX #2:</span>' +
+          '<label>Frunza 7: <input type="number" id="leaf_6" value="0" class="leaf-input"></label>' +
+          '<label>Frunza 8: <input type="number" id="leaf_7" value="0" class="leaf-input"></label>' +
+          '</div>' +
+          '</div>';
+      }
+
+      document.getElementById('tree_inputs_container').innerHTML = html;
+      document.getElementById('result_section').style.display = 'none';
+      document.getElementById('tree_preview').innerHTML = '';
+    }
+
+    function getLeafValues() {
+      const depth = parseInt(document.getElementById('tree_depth').value);
+      const numLeaves = depth === 2 ? 4 : 8;
+      let leaves = [];
+      for (let i = 0; i < numLeaves; i++) {
+        leaves.push(parseInt(document.getElementById('leaf_' + i).value) || 0);
+      }
+      return leaves;
+    }
+
+    function previewTree() {
+      const depth = parseInt(document.getElementById('tree_depth').value);
+      const leaves = getLeafValues();
+
+      fetch('/preview_minimax', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({depth: depth, leaves: leaves})
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(data) {
+        document.getElementById('tree_preview').innerHTML = data.svg;
+      })
+      .catch(function(error) {
+        alert('Eroare la previzualizare: ' + error);
+      });
+    }
+
+    function solveMinimax() {
+      const depth = parseInt(document.getElementById('tree_depth').value);
+      const leaves = getLeafValues();
+
+      fetch('/solve_minimax', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({depth: depth, leaves: leaves})
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(data) {
+        document.getElementById('result_section').style.display = 'block';
+        document.getElementById('result_content').innerHTML =
+          '<p><strong>Soluție:</strong> ' + data.solution_text + '</p>' +
+          '<hr>' +
+          '<p><strong>Arborele de joc:</strong></p>' +
+          '<div>' + data.svg + '</div>' +
+          '<hr>' +
+          '<p><strong>Explicație detaliată:</strong></p>' +
+          '<div>' + data.explanation + '</div>';
+      })
+      .catch(function(error) {
+        alert('Eroare la rezolvare: ' + error);
+      });
+    }
+
+    // Initialize on page load
+    updateTreeInputs();
+  </script>
+</body>
+</html>

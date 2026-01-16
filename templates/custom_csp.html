@@ -1,0 +1,447 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>CSP Solver - Problemă personalizată</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+    .card { background: white; border: 1px solid #e0e0e0; padding: 1.5rem 2rem; margin-bottom: 1.5rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+    h1, h2, h3 { margin-top: 0; }
+    .btn { padding: 0.6rem 1.4rem; border-radius: 6px; border: 1px solid #333; cursor: pointer; font-size: 1rem; margin-right: 0.5rem; }
+    .btn-primary { background: #333; color: white; }
+    .btn-secondary { background: white; color: #333; }
+    .btn-small { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+    .btn:hover { opacity: 0.85; }
+
+    .csp-section { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0; }
+    .csp-section h3 { color: #555; margin-bottom: 0.5rem; }
+
+    .variable-chips { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.5rem 0; }
+    .variable-chip { background: #333; color: white; padding: 0.4rem 0.8rem; border-radius: 20px; display: inline-flex; align-items: center; gap: 0.5rem; }
+    .chip-remove { background: rgba(255,255,255,0.3); border: none; color: white; width: 18px; height: 18px; border-radius: 50%; cursor: pointer; font-size: 12px; line-height: 1; }
+    .chip-remove:hover { background: rgba(255,255,255,0.5); }
+
+    .text-input, .domain-input { padding: 0.4rem 0.6rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+    .domain-input { width: 150px; }
+
+    .domains-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 0.75rem; margin-top: 0.5rem; }
+    .domain-item { display: flex; align-items: center; gap: 0.5rem; }
+    .domain-item label { min-width: 30px; font-weight: bold; }
+
+    .constraint-builder { display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: center; margin-top: 0.5rem; }
+    .constraint-select { padding: 0.4rem 0.6rem; border: 1px solid #ccc; border-radius: 4px; min-width: 100px; }
+
+    .constraint-list { list-style: none; padding: 0; margin: 0.5rem 0; }
+    .constraint-item { background: #f5f5f5; padding: 0.5rem 0.75rem; border-radius: 4px; margin-bottom: 0.5rem; display: flex; justify-content: space-between; align-items: center; }
+
+    #result_section { display: none; }
+    svg { border: 1px solid #ddd; margin-top: 0.5rem; background: #fafafa; }
+    .back-link { display: inline-block; margin-top: 1rem; color: #333; }
+    .empty-msg { color: #888; font-style: italic; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>CSP Solver - Problemă personalizată</h1>
+
+    <div class="card">
+      <h2>Definește problema CSP</h2>
+
+      <!-- Text Parser Section -->
+      <div class="csp-section">
+        <h3>Sau descrie problema în text</h3>
+        <p>Scrie descrierea problemei CSP în limbaj natural și apasă "Parsează":</p>
+        <textarea id="csp_text_input" rows="5" style="width: 100%; padding: 0.5rem; border: 1px solid #ccc; border-radius: 4px; font-family: inherit; font-size: 0.95rem; resize: vertical;"
+          placeholder="Exemplu:
+Variabilele X, Y și Z au domeniul {1, 2, 3}.
+X trebuie să fie diferit de Y.
+Y < Z.
+X + Y = 4."></textarea>
+        <div style="margin-top: 0.5rem;">
+          <button type="button" class="btn btn-secondary" onclick="parseCSPText()">Parsează textul</button>
+        </div>
+        <div id="parse_feedback" style="margin-top: 0.5rem;"></div>
+      </div>
+
+      <div style="text-align: center; margin: 1rem 0; color: #888;">— sau completează manual —</div>
+
+      <!-- Variables Section -->
+      <div class="csp-section">
+        <h3>1. Variabile</h3>
+        <p>Adăugați variabilele problemei:</p>
+        <div id="variables_container">
+          <p class="empty-msg">Nu există variabile adăugate.</p>
+        </div>
+        <div style="margin-top: 0.75rem;">
+          <input type="text" id="new_var_name" placeholder="Numele variabilei (ex: X, Y)" class="text-input" style="width: 180px;">
+          <button type="button" class="btn btn-secondary btn-small" onclick="addVariable()">+ Adaugă variabilă</button>
+        </div>
+      </div>
+
+      <!-- Domains Section -->
+      <div class="csp-section">
+        <h3>2. Domenii</h3>
+        <p>Specificați domeniul (valorile posibile) pentru fiecare variabilă:</p>
+        <div id="domains_container">
+          <p class="empty-msg">Adăugați variabile mai întâi.</p>
+        </div>
+      </div>
+
+      <!-- Constraints Section -->
+      <div class="csp-section">
+        <h3>3. Constrângeri</h3>
+        <p>Adăugați constrângerile dintre variabile:</p>
+        <div id="constraints_container">
+          <p class="empty-msg">Nu există constrângeri adăugate.</p>
+        </div>
+        <div class="constraint-builder">
+          <select id="constraint_var1" class="constraint-select">
+            <option value="">Variabila 1</option>
+          </select>
+          <select id="constraint_relation" class="constraint-select">
+            <option value="!=">≠ (diferit)</option>
+            <option value="<">&lt; (mai mic)</option>
+            <option value=">">&gt; (mai mare)</option>
+            <option value="<=">≤ (mai mic sau egal)</option>
+            <option value=">=">≥ (mai mare sau egal)</option>
+            <option value="==">= (egal)</option>
+          </select>
+          <select id="constraint_var2" class="constraint-select">
+            <option value="">Variabila 2</option>
+          </select>
+          <button type="button" class="btn btn-secondary btn-small" onclick="addConstraint()">+ Adaugă constrângere</button>
+        </div>
+        <div style="margin-top: 0.5rem;">
+          <button type="button" class="btn btn-secondary btn-small" onclick="addAllDiffConstraint()">+ Adaugă AllDiff (toate diferite)</button>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <button type="button" class="btn btn-primary" onclick="solveCSP()">Rezolvă CSP</button>
+        <button type="button" class="btn btn-secondary" onclick="resetAll()">Resetează tot</button>
+      </div>
+    </div>
+
+    <div class="card" id="result_section">
+      <h2>Rezultat</h2>
+      <div id="result_content"></div>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="back-link">&larr; Înapoi la meniu principal</a>
+  </div>
+
+  <script>
+    var variables = [];
+    var constraints = [];
+
+    function addVariable() {
+      var nameInput = document.getElementById('new_var_name');
+      var name = nameInput.value.trim().toUpperCase();
+
+      if (!name) {
+        alert('Introduceți un nume pentru variabilă!');
+        return;
+      }
+
+      if (variables.indexOf(name) !== -1) {
+        alert('Această variabilă există deja!');
+        return;
+      }
+
+      if (!/^[A-Z][A-Z0-9]*$/i.test(name)) {
+        alert('Numele variabilei trebuie să înceapă cu o literă!');
+        return;
+      }
+
+      variables.push(name);
+      nameInput.value = '';
+      updateVariablesDisplay();
+      updateDomainsDisplay();
+      updateConstraintSelects();
+      document.getElementById('result_section').style.display = 'none';
+    }
+
+    function removeVariable(name) {
+      variables = variables.filter(function(v) { return v !== name; });
+      constraints = constraints.filter(function(c) { return c.vars.indexOf(name) === -1; });
+      updateVariablesDisplay();
+      updateDomainsDisplay();
+      updateConstraintSelects();
+      updateConstraintsDisplay();
+    }
+
+    function updateVariablesDisplay() {
+      var container = document.getElementById('variables_container');
+      if (variables.length === 0) {
+        container.innerHTML = '<p class="empty-msg">Nu există variabile adăugate.</p>';
+        updateDomainsDisplay();
+        return;
+      }
+
+      var html = '<div class="variable-chips">';
+      variables.forEach(function(v) {
+        html += '<span class="variable-chip">' + v +
+          '<button type="button" onclick="removeVariable(\'' + v + '\')" class="chip-remove">×</button>' +
+          '</span>';
+      });
+      html += '</div>';
+      container.innerHTML = html;
+      updateDomainsDisplay();
+    }
+
+    function updateDomainsDisplay() {
+      var container = document.getElementById('domains_container');
+      if (variables.length === 0) {
+        container.innerHTML = '<p class="empty-msg">Adăugați variabile mai întâi.</p>';
+        return;
+      }
+
+      var html = '<div class="domains-grid">';
+      variables.forEach(function(v) {
+        var existingInput = document.getElementById('domain_' + v);
+        var existingValue = existingInput ? existingInput.value : '1, 2, 3';
+        html += '<div class="domain-item">' +
+          '<label>' + v + ':</label>' +
+          '<input type="text" id="domain_' + v + '" value="' + existingValue + '" placeholder="ex: 1, 2, 3" class="domain-input">' +
+          '</div>';
+      });
+      html += '</div>';
+      container.innerHTML = html;
+    }
+
+    function updateConstraintSelects() {
+      var var1Select = document.getElementById('constraint_var1');
+      var var2Select = document.getElementById('constraint_var2');
+
+      var options = '<option value="">Selectează</option>';
+      variables.forEach(function(v) {
+        options += '<option value="' + v + '">' + v + '</option>';
+      });
+
+      var1Select.innerHTML = options;
+      var2Select.innerHTML = options;
+    }
+
+    function addConstraint() {
+      var var1 = document.getElementById('constraint_var1').value;
+      var relation = document.getElementById('constraint_relation').value;
+      var var2 = document.getElementById('constraint_var2').value;
+
+      if (!var1 || !var2) {
+        alert('Selectați ambele variabile!');
+        return;
+      }
+
+      if (var1 === var2) {
+        alert('Variabilele trebuie să fie diferite!');
+        return;
+      }
+
+      var constraintStr = var1 + ' ' + relation + ' ' + var2;
+      var exists = constraints.some(function(c) { return c.text === constraintStr; });
+      if (exists) {
+        alert('Această constrângere există deja!');
+        return;
+      }
+
+      constraints.push({
+        type: 'binary',
+        vars: [var1, var2],
+        relation: relation,
+        text: constraintStr
+      });
+
+      updateConstraintsDisplay();
+      document.getElementById('result_section').style.display = 'none';
+    }
+
+    function addAllDiffConstraint() {
+      if (variables.length < 2) {
+        alert('Trebuie să existe cel puțin 2 variabile pentru AllDiff!');
+        return;
+      }
+
+      var exists = constraints.some(function(c) { return c.type === 'alldiff'; });
+      if (exists) {
+        alert('Constrângerea AllDiff există deja!');
+        return;
+      }
+
+      var constraintStr = 'AllDiff(' + variables.join(', ') + ')';
+      constraints.push({
+        type: 'alldiff',
+        vars: variables.slice(),
+        text: constraintStr
+      });
+
+      updateConstraintsDisplay();
+      document.getElementById('result_section').style.display = 'none';
+    }
+
+    function removeConstraint(index) {
+      constraints.splice(index, 1);
+      updateConstraintsDisplay();
+    }
+
+    function updateConstraintsDisplay() {
+      var container = document.getElementById('constraints_container');
+      if (constraints.length === 0) {
+        container.innerHTML = '<p class="empty-msg">Nu există constrângeri adăugate.</p>';
+        return;
+      }
+
+      var html = '<ul class="constraint-list">';
+      constraints.forEach(function(c, index) {
+        html += '<li class="constraint-item">' +
+          '<span>' + c.text + '</span>' +
+          '<button type="button" onclick="removeConstraint(' + index + ')" class="chip-remove" style="background:#ddd;color:#333;">×</button>' +
+          '</li>';
+      });
+      html += '</ul>';
+      container.innerHTML = html;
+    }
+
+    function getDomains() {
+      var domains = {};
+      variables.forEach(function(v) {
+        var input = document.getElementById('domain_' + v);
+        if (input) {
+          var values = input.value.split(',').map(function(x) { return x.trim(); }).filter(function(x) { return x !== ''; });
+          domains[v] = values.map(function(x) { return isNaN(x) ? x : parseInt(x); });
+        }
+      });
+      return domains;
+    }
+
+    function solveCSP() {
+      if (variables.length === 0) {
+        alert('Adăugați cel puțin o variabilă!');
+        return;
+      }
+
+      if (constraints.length === 0) {
+        alert('Adăugați cel puțin o constrângere!');
+        return;
+      }
+
+      var domains = getDomains();
+
+      for (var i = 0; i < variables.length; i++) {
+        var v = variables[i];
+        if (!domains[v] || domains[v].length === 0) {
+          alert('Domeniul pentru variabila ' + v + ' este gol!');
+          return;
+        }
+      }
+
+      fetch('/solve_csp', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({
+          variables: variables,
+          domains: domains,
+          constraints: constraints
+        })
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(data) {
+        document.getElementById('result_section').style.display = 'block';
+        var resultHtml = '<p><strong>Soluție:</strong> ' + data.solution_text + '</p>';
+        if (data.svg) {
+          resultHtml += '<hr><p><strong>Arborele de căutare:</strong></p><div>' + data.svg + '</div>';
+        }
+        resultHtml += '<hr><p><strong>Explicație:</strong></p><div>' + data.explanation + '</div>';
+        document.getElementById('result_content').innerHTML = resultHtml;
+      })
+      .catch(function(error) {
+        alert('Eroare la rezolvare: ' + error);
+      });
+    }
+
+    function resetAll() {
+      variables = [];
+      constraints = [];
+      updateVariablesDisplay();
+      updateDomainsDisplay();
+      updateConstraintSelects();
+      updateConstraintsDisplay();
+      document.getElementById('result_section').style.display = 'none';
+      document.getElementById('csp_text_input').value = '';
+      document.getElementById('parse_feedback').innerHTML = '';
+    }
+
+    function parseCSPText() {
+      var text = document.getElementById('csp_text_input').value;
+
+      if (!text.trim()) {
+        document.getElementById('parse_feedback').innerHTML =
+          '<p style="color: #c00;">Introdu o descriere a problemei CSP.</p>';
+        return;
+      }
+
+      document.getElementById('parse_feedback').innerHTML =
+        '<p style="color: #666;">Se parsează...</p>';
+
+      fetch('/parse_csp', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify({text: text})
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(data) {
+        if (data.error) {
+          document.getElementById('parse_feedback').innerHTML =
+            '<p style="color: #c00;"><strong>Eroare:</strong> ' + data.error + '</p>';
+          return;
+        }
+
+        // Resetează și populează cu datele parsate
+        variables = data.variables;
+        constraints = data.constraints;
+
+        // Actualizează afișarea variabilelor
+        updateVariablesDisplay();
+
+        // Actualizează domeniile - trebuie să așteptăm ca inputurile să fie create
+        setTimeout(function() {
+          for (var v in data.domains) {
+            var input = document.getElementById('domain_' + v);
+            if (input) {
+              input.value = data.domains[v];
+            }
+          }
+        }, 50);
+
+        // Actualizează constrângerile și selecturile
+        updateConstraintSelects();
+        updateConstraintsDisplay();
+
+        // Ascunde rezultatul anterior
+        document.getElementById('result_section').style.display = 'none';
+
+        // Afișează feedback
+        var feedbackHtml = '<p style="color: #080;"><strong>✓ Parsat cu succes:</strong> ' +
+          data.variables.length + ' variabile, ' +
+          data.constraints.length + ' constrângeri</p>';
+
+        if (data.warnings && data.warnings.length > 0) {
+          feedbackHtml += '<p style="color: #960;"><strong>Atenție:</strong> ' +
+            data.warnings.join('<br>') + '</p>';
+        }
+
+        document.getElementById('parse_feedback').innerHTML = feedbackHtml;
+      })
+      .catch(function(error) {
+        document.getElementById('parse_feedback').innerHTML =
+          '<p style="color: #c00;"><strong>Eroare:</strong> ' + error + '</p>';
+      });
+    }
+
+    // Initialize displays
+    updateVariablesDisplay();
+    updateDomainsDisplay();
+    updateConstraintsDisplay();
+  </script>
+</body>
+</html>

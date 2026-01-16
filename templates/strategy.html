@@ -1,0 +1,651 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Alege Strategia Optimă</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f7; }
+    .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+
+    .header { text-align: center; margin-bottom: 2rem; }
+    .header h1 { margin-bottom: 0.5rem; color: #333; }
+    .header p { color: #666; }
+
+    .card { background: white; border: 1px solid #e0e0e0; padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+
+    .problem-selector { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; justify-content: center; }
+    .problem-btn {
+      padding: 0.7rem 1.2rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      background: white;
+      cursor: pointer;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .problem-btn:hover { border-color: #667eea; background: #f8f9ff; }
+    .problem-btn.active {
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border-color: transparent;
+    }
+    .problem-btn .icon { font-size: 1.2rem; }
+
+    .btn { padding: 0.7rem 1.5rem; border-radius: 6px; border: none; cursor: pointer; font-size: 1rem; font-weight: bold; transition: all 0.2s; }
+    .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+    .btn-success { background: #28a745; color: white; }
+    .btn-secondary { background: #6c757d; color: white; }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .problem-box {
+      background: linear-gradient(135deg, #f8f9ff 0%, #f0f4ff 100%);
+      padding: 1.5rem;
+      border-radius: 10px;
+      margin: 1.5rem 0;
+      border-left: 4px solid #667eea;
+    }
+    .problem-box h3 { margin: 0 0 0.5rem 0; color: #667eea; }
+    .problem-box .description { font-size: 1.1rem; margin-bottom: 1rem; color: #333; }
+    .params-box {
+      display: flex;
+      gap: 1rem;
+      flex-wrap: wrap;
+      padding: 0.75rem;
+      background: white;
+      border-radius: 6px;
+    }
+    .param {
+      background: #667eea;
+      color: white;
+      padding: 0.3rem 0.8rem;
+      border-radius: 20px;
+      font-size: 0.9rem;
+    }
+
+    .answer-section { margin-top: 1.5rem; }
+    .answer-section label { display: block; font-weight: bold; margin-bottom: 0.5rem; color: #333; }
+    .answer-input {
+      width: 100%;
+      padding: 0.75rem;
+      border: 2px solid #e0e0e0;
+      border-radius: 8px;
+      font-size: 1rem;
+      transition: border-color 0.2s;
+    }
+    .answer-input:focus { outline: none; border-color: #667eea; }
+
+    .buttons-row { display: flex; gap: 1rem; margin-top: 1rem; }
+
+    .hint-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      background: #f9f9f9;
+      border-radius: 8px;
+      border: 1px solid #e0e0e0;
+    }
+    .hint-box summary {
+      cursor: pointer;
+      color: #667eea;
+      font-weight: bold;
+    }
+    .hint-box summary:hover { text-decoration: underline; }
+    .strategies-list {
+      margin-top: 0.75rem;
+      columns: 2;
+      column-gap: 2rem;
+    }
+    .strategies-list .strategy-item {
+      padding: 0.25rem 0;
+      font-size: 0.9rem;
+    }
+
+    .result-box {
+      padding: 1.25rem;
+      border-radius: 10px;
+      margin-top: 1.5rem;
+    }
+    .result-box.correct {
+      background: #d4edda;
+      border: 2px solid #28a745;
+    }
+    .result-box.wrong {
+      background: #f8d7da;
+      border: 2px solid #dc3545;
+    }
+    .result-box .feedback {
+      font-size: 1.1rem;
+      font-weight: bold;
+      margin-bottom: 0.75rem;
+    }
+    .result-box.correct .feedback { color: #155724; }
+    .result-box.wrong .feedback { color: #721c24; }
+    .result-box .explanation {
+      padding: 1rem;
+      background: rgba(255,255,255,0.7);
+      border-radius: 6px;
+      margin-top: 0.75rem;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .stats-box {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      padding: 1rem;
+      background: #f9f9f9;
+      border-radius: 8px;
+      margin-top: 1.5rem;
+    }
+    .stat { text-align: center; }
+    .stat .value { font-size: 1.5rem; font-weight: bold; color: #667eea; }
+    .stat .label { font-size: 0.85rem; color: #666; }
+
+    .back-link { display: inline-block; margin-bottom: 1rem; color: #667eea; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    .hidden { display: none !important; }
+
+    .loading { text-align: center; padding: 2rem; color: #666; }
+    .spinner {
+      display: inline-block;
+      width: 30px;
+      height: 30px;
+      border: 3px solid #f3f3f3;
+      border-top: 3px solid #667eea;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+    }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    @media (max-width: 600px) {
+      .problem-selector { flex-direction: column; }
+      .problem-btn { justify-content: center; }
+      .strategies-list { columns: 1; }
+      .buttons-row { flex-direction: column; }
+      .stats-box { flex-direction: column; gap: 1rem; }
+    }
+
+    /* Floating Export Button */
+    .export-btn {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .export-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5);
+    }
+    .export-btn:active { transform: translateY(-1px); }
+    .export-btn svg { width: 20px; height: 20px; border: none; background: none; margin: 0; }
+    @media print {
+      .export-btn, .problem-selector, .btn, .stats-box, .header p { display: none !important; }
+      body { background: white; }
+      .container { max-width: 100%; padding: 1rem; }
+      .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">&larr; Înapoi la pagina principală</a>
+
+    <div class="header">
+      <h1>🎯 Alege Strategia Optimă</h1>
+      <p>Pentru problema dată, care este <strong>cea mai potrivită strategie</strong> de rezolvare?</p>
+    </div>
+
+    <div class="card">
+      <h3 style="margin-top: 0; margin-bottom: 1rem; text-align: center;">Selectează tipul problemei:</h3>
+
+      <div class="problem-selector">
+        <button class="problem-btn active" data-type="">
+          <span class="icon">🎲</span> Random
+        </button>
+        <button class="problem-btn" data-type="n_queens">
+          <span class="icon">♛</span> N-Queens
+        </button>
+        <button class="problem-btn" data-type="hanoi">
+          <span class="icon">🗼</span> Hanoi
+        </button>
+        <button class="problem-btn" data-type="graph_coloring">
+          <span class="icon">🎨</span> Graph Coloring
+        </button>
+        <button class="problem-btn" data-type="knights_tour">
+          <span class="icon">♞</span> Knight's Tour
+        </button>
+      </div>
+
+      <!-- Parametri custom pentru fiecare tip de problemă -->
+      <div id="custom-params" class="hidden" style="margin: 1.5rem 0; padding: 1rem; background: #f8f9ff; border-radius: 8px; border: 1px solid #e0e0e0;">
+        <h4 style="margin: 0 0 1rem 0; color: #667eea;">⚙️ Parametri personalizați:</h4>
+
+        <!-- N-Queens params -->
+        <div id="params-n_queens" class="param-group hidden">
+          <label style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="min-width: 120px;">N (dimensiune tablă):</span>
+            <input type="number" id="param-nqueens-n" min="4" max="1000" value="8"
+                   style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; width: 100px;">
+            <span style="color: #666; font-size: 0.85rem;">(4-1000, prag: 15)</span>
+          </label>
+        </div>
+
+        <!-- Hanoi params -->
+        <div id="params-hanoi" class="param-group hidden">
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="min-width: 80px;">Discuri (n):</span>
+              <input type="number" id="param-hanoi-n" min="1" max="50" value="5"
+                     style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; width: 80px;">
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="min-width: 60px;">Tije (k):</span>
+              <input type="number" id="param-hanoi-k" min="3" max="10" value="3"
+                     style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; width: 80px;">
+              <span style="color: #666; font-size: 0.85rem;">(3=recursiv, 4+=Frame-Stewart)</span>
+            </label>
+          </div>
+        </div>
+
+        <!-- Graph Coloring params -->
+        <div id="params-graph_coloring" class="param-group hidden">
+          <div style="display: flex; flex-wrap: wrap; gap: 1rem;">
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="min-width: 70px;">Noduri:</span>
+              <input type="number" id="param-graph-nodes" min="3" max="100" value="10"
+                     style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; width: 80px;">
+              <span style="color: #666; font-size: 0.85rem;">(prag: 20)</span>
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="min-width: 60px;">Muchii:</span>
+              <input type="number" id="param-graph-edges" min="2" max="4950" value="20"
+                     style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; width: 80px;">
+            </label>
+            <label style="display: flex; align-items: center; gap: 0.5rem;">
+              <span style="min-width: 60px;">Culori:</span>
+              <input type="number" id="param-graph-k" min="2" max="10" value="3"
+                     style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; width: 80px;">
+            </label>
+          </div>
+        </div>
+
+        <!-- Knight's Tour params -->
+        <div id="params-knights_tour" class="param-group hidden">
+          <label style="display: flex; align-items: center; gap: 0.5rem;">
+            <span style="min-width: 120px;">N (dimensiune tablă):</span>
+            <input type="number" id="param-knight-n" min="5" max="50" value="8"
+                   style="padding: 0.5rem; border: 1px solid #ddd; border-radius: 4px; width: 100px;">
+            <span style="color: #666; font-size: 0.85rem;">(5-50, prag: 5)</span>
+          </label>
+        </div>
+      </div>
+
+      <div style="text-align: center;">
+        <button id="btn-generate" class="btn btn-primary" style="padding: 0.9rem 2.5rem; font-size: 1.1rem;">
+          Generează Problemă 🎲
+        </button>
+      </div>
+    </div>
+
+    <!-- Afișare problemă -->
+    <div id="problem-section" class="card hidden">
+      <div class="problem-box">
+        <h3 id="problem-name"></h3>
+        <p class="description" id="problem-desc"></p>
+        <div class="params-box" id="problem-params"></div>
+      </div>
+
+      <div class="answer-section">
+        <label for="strategy-answer">Scrie strategia optimă:</label>
+        <input type="text" id="strategy-answer" class="answer-input"
+               placeholder="Ex: Backtracking + Forward Checking, Min-Conflicts, Warnsdorff...">
+
+        <div class="buttons-row">
+          <button id="btn-check" class="btn btn-success" style="flex: 1;">
+            Verifică ✓
+          </button>
+          <button id="btn-show-answer" class="btn btn-secondary">
+            Arată răspuns
+          </button>
+        </div>
+
+        <details class="hint-box">
+          <summary>💡 Vezi strategiile disponibile</summary>
+          <div id="strategies-list" class="strategies-list"></div>
+        </details>
+      </div>
+
+      <!-- Rezultat -->
+      <div id="result-box" class="result-box hidden">
+        <div class="feedback" id="result-feedback"></div>
+        <div class="explanation" id="result-explanation"></div>
+      </div>
+    </div>
+
+    <!-- Statistici -->
+    <div class="stats-box">
+      <div class="stat">
+        <div class="value" id="stat-correct">0</div>
+        <div class="label">Corecte</div>
+      </div>
+      <div class="stat">
+        <div class="value" id="stat-total">0</div>
+        <div class="label">Total</div>
+      </div>
+      <div class="stat">
+        <div class="value" id="stat-accuracy">0%</div>
+        <div class="label">Acuratețe</div>
+      </div>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Se încarcă...</p>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let selectedProblem = "";
+
+    // Selectare tip problemă
+    document.querySelectorAll('.problem-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.problem-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        selectedProblem = btn.dataset.type;
+
+        // Afișează/ascunde parametrii custom
+        const customParams = document.getElementById('custom-params');
+        const paramGroups = document.querySelectorAll('.param-group');
+
+        // Ascunde toate grupurile de parametri
+        paramGroups.forEach(g => g.classList.add('hidden'));
+
+        if (selectedProblem) {
+          // Afișează secțiunea de parametri și grupul specific
+          customParams.classList.remove('hidden');
+          const specificGroup = document.getElementById('params-' + selectedProblem);
+          if (specificGroup) {
+            specificGroup.classList.remove('hidden');
+          }
+        } else {
+          // Random - ascunde toată secțiunea de parametri
+          customParams.classList.add('hidden');
+        }
+      });
+    });
+
+    // Colectează parametrii custom
+    function getCustomParams() {
+      if (!selectedProblem) return null;
+
+      const params = {};
+      if (selectedProblem === 'n_queens') {
+        params.n = parseInt(document.getElementById('param-nqueens-n').value) || 8;
+      } else if (selectedProblem === 'hanoi') {
+        params.n = parseInt(document.getElementById('param-hanoi-n').value) || 5;
+        params.k = parseInt(document.getElementById('param-hanoi-k').value) || 3;
+      } else if (selectedProblem === 'graph_coloring') {
+        params.nodes = parseInt(document.getElementById('param-graph-nodes').value) || 10;
+        params.edges = parseInt(document.getElementById('param-graph-edges').value) || 20;
+        params.k = parseInt(document.getElementById('param-graph-k').value) || 3;
+      } else if (selectedProblem === 'knights_tour') {
+        params.n = parseInt(document.getElementById('param-knight-n').value) || 8;
+      }
+      return params;
+    }
+
+    // Generează problemă
+    document.getElementById('btn-generate').addEventListener('click', async () => {
+      const body = {};
+      if (selectedProblem) {
+        body.problem_type = selectedProblem;
+        body.custom_params = getCustomParams();
+      }
+
+      showLoading(true);
+      try {
+        const res = await fetch('/strategy/generate', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body)
+        });
+        const data = await res.json();
+
+        if (data.error) throw new Error(data.error);
+
+        // Afișează problema
+        document.getElementById('problem-name').textContent = data.problem_name;
+        document.getElementById('problem-desc').textContent = data.description;
+
+        // Parametri
+        const paramsDiv = document.getElementById('problem-params');
+        paramsDiv.innerHTML = Object.entries(data.params)
+          .filter(([k, v]) => k !== 'density')  // Exclude density (e pentru intern)
+          .map(([k, v]) => `<span class="param">${formatParamName(k)}: <strong>${v}</strong></span>`)
+          .join('');
+
+        // Arată secțiunea și resetează
+        document.getElementById('problem-section').classList.remove('hidden');
+        document.getElementById('result-box').classList.add('hidden');
+        document.getElementById('strategy-answer').value = '';
+        document.getElementById('strategy-answer').focus();
+
+      } catch (e) {
+        alert('Eroare: ' + e.message);
+      }
+      showLoading(false);
+    });
+
+    // Verifică răspuns
+    document.getElementById('btn-check').addEventListener('click', async () => {
+      const answer = document.getElementById('strategy-answer').value.trim();
+      if (!answer) {
+        alert('Scrie o strategie!');
+        return;
+      }
+
+      showLoading(true);
+      try {
+        const res = await fetch('/strategy/check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ answer })
+        });
+        const data = await res.json();
+
+        if (data.error) throw new Error(data.error);
+
+        // Afișează rezultat
+        const resultBox = document.getElementById('result-box');
+        resultBox.classList.remove('hidden', 'correct', 'wrong');
+        resultBox.classList.add(data.is_correct ? 'correct' : 'wrong');
+
+        document.getElementById('result-feedback').textContent =
+          (data.is_correct ? '✅ ' : '❌ ') + data.feedback;
+
+        let explanationHtml = `<strong>Explicație:</strong> ${data.explanation}`;
+        if (data.hint) {
+          explanationHtml += `<br><br><em>${data.hint}</em>`;
+        }
+        document.getElementById('result-explanation').innerHTML = explanationHtml;
+
+        // Actualizează statistici
+        updateStats();
+
+      } catch (e) {
+        alert('Eroare: ' + e.message);
+      }
+      showLoading(false);
+    });
+
+    // Enter pentru verificare
+    document.getElementById('strategy-answer').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('btn-check').click();
+      }
+    });
+
+    // Arată răspuns
+    document.getElementById('btn-show-answer').addEventListener('click', async () => {
+      showLoading(true);
+      try {
+        const res = await fetch('/strategy/answer');
+        const data = await res.json();
+
+        if (data.error) throw new Error(data.error);
+
+        const resultBox = document.getElementById('result-box');
+        resultBox.classList.remove('hidden', 'correct', 'wrong');
+        resultBox.classList.add('wrong');  // Galben/neutru
+
+        document.getElementById('result-feedback').textContent =
+          `📖 Răspunsul corect: ${data.correct_strategy}`;
+        document.getElementById('result-explanation').innerHTML =
+          `<strong>Explicație:</strong> ${data.explanation}`;
+
+      } catch (e) {
+        alert('Eroare: ' + e.message);
+      }
+      showLoading(false);
+    });
+
+    // Încarcă lista de strategii
+    async function loadStrategies() {
+      try {
+        const res = await fetch('/strategy/list');
+        const data = await res.json();
+
+        document.getElementById('strategies-list').innerHTML =
+          data.strategies.map(s => `<div class="strategy-item">• ${s.name}</div>`).join('');
+      } catch (e) {
+        console.error('Eroare încărcare strategii:', e);
+      }
+    }
+
+    // Actualizează statistici
+    async function updateStats() {
+      try {
+        const res = await fetch('/strategy/stats');
+        const data = await res.json();
+
+        document.getElementById('stat-correct').textContent = data.correct;
+        document.getElementById('stat-total').textContent = data.total;
+        document.getElementById('stat-accuracy').textContent = data.accuracy + '%';
+      } catch (e) {
+        console.error('Eroare statistici:', e);
+      }
+    }
+
+    // Helpers
+    function showLoading(show) {
+      document.getElementById('loading').classList.toggle('hidden', !show);
+    }
+
+    function formatParamName(name) {
+      const names = {
+        'n': 'N',
+        'k': 'Culori/Tije',
+        'nodes': 'Noduri',
+        'edges': 'Muchii'
+      };
+      return names[name] || name;
+    }
+
+    // Init
+    loadStrategies();
+    updateStats();
+
+    // Export PDF
+    async function exportToPDF() {
+      const btn = document.querySelector('.export-btn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span>Se exportă...</span>';
+      btn.style.opacity = '0.7';
+      btn.style.pointerEvents = 'none';
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const element = document.querySelector('.container');
+
+        btn.style.display = 'none';
+
+        const canvas = await html2canvas(element, {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          backgroundColor: '#ffffff'
+        });
+
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const pdf = new jsPDF('p', 'mm', 'a4');
+
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const imgWidth = canvas.width;
+        const imgHeight = canvas.height;
+        const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+        const imgX = (pdfWidth - imgWidth * ratio) / 2;
+
+        const scaledHeight = imgHeight * ratio;
+        let heightLeft = scaledHeight;
+        let position = 5;
+
+        pdf.addImage(imgData, 'JPEG', imgX, position, imgWidth * ratio, scaledHeight);
+        heightLeft -= pdfHeight;
+
+        while (heightLeft > 0) {
+          position = heightLeft - scaledHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, 'JPEG', imgX, position, imgWidth * ratio, scaledHeight);
+          heightLeft -= pdfHeight;
+        }
+
+        const now = new Date();
+        const filename = `Strategie_IA_${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}-${String(now.getMinutes()).padStart(2,'0')}.pdf`;
+
+        pdf.save(filename);
+
+      } catch (err) {
+        console.error('Export error:', err);
+        alert('Eroare la export: ' + err.message);
+      }
+
+      btn.style.display = 'flex';
+      btn.innerHTML = originalText;
+      btn.style.opacity = '1';
+      btn.style.pointerEvents = 'auto';
+    }
+  </script>
+
+  <!-- Floating Export Button -->
+  <button class="export-btn" onclick="exportToPDF()" title="Exportă în PDF">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+    </svg>
+    Export PDF
+  </button>
+</body>
+</html>

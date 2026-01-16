@@ -1,0 +1,916 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Quiz Teorie IA</title>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f7; }
+    .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+
+    .header { text-align: center; margin-bottom: 2rem; }
+    .header h1 { margin-bottom: 0.5rem; }
+    .header p { color: #666; }
+
+    .tabs { display: flex; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .tab { flex: 1; padding: 1rem; text-align: center; border: 2px solid #e0e0e0; border-radius: 8px; cursor: pointer; background: white; font-weight: bold; transition: all 0.2s; }
+    .tab:hover { border-color: #667eea; }
+    .tab.active { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; border-color: transparent; }
+
+    .card { background: white; border: 1px solid #e0e0e0; padding: 1.5rem; margin-bottom: 1.5rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+
+    .filters { display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; }
+    .filter-group { flex: 1; min-width: 150px; }
+    .filter-group label { display: block; font-weight: bold; margin-bottom: 0.3rem; font-size: 0.9rem; }
+    .filter-group select { width: 100%; padding: 0.5rem; border: 1px solid #ddd; border-radius: 6px; }
+
+    .btn { padding: 0.7rem 1.5rem; border-radius: 6px; border: none; cursor: pointer; font-size: 1rem; font-weight: bold; }
+    .btn-primary { background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); color: white; }
+    .btn-secondary { background: #f0f0f0; color: #333; }
+    .btn:hover { opacity: 0.9; transform: translateY(-1px); }
+    .btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+    .question-box { background: #f9f9f9; padding: 1.5rem; border-radius: 8px; margin-bottom: 1rem; }
+    .question-box .meta { font-size: 0.85rem; color: #666; margin-bottom: 0.5rem; }
+    .question-box .question { font-size: 1.1rem; font-weight: bold; color: #333; }
+
+    .answer-input { width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem; min-height: 100px; resize: vertical; }
+    .answer-input:focus { outline: none; border-color: #667eea; }
+
+    .result { padding: 1rem; border-radius: 8px; margin-top: 1rem; }
+    .result.correct { background: #d4edda; border: 1px solid #28a745; }
+    .result.partial { background: #fff3cd; border: 1px solid #ffc107; }
+    .result.wrong { background: #f8d7da; border: 1px solid #dc3545; }
+
+    .answer-display { background: #e8f4fd; padding: 1rem; border-radius: 8px; margin-top: 1rem; border-left: 4px solid #667eea; }
+    .answer-display h4 { margin: 0 0 0.5rem 0; color: #667eea; }
+
+    .concepts { margin-top: 0.5rem; }
+    .concept { display: inline-block; padding: 0.2rem 0.5rem; margin: 0.2rem; border-radius: 4px; font-size: 0.85rem; }
+    .concept.matched { background: #d4edda; color: #155724; }
+    .concept.missing { background: #f8d7da; color: #721c24; }
+
+    .score-bar { height: 10px; background: #e0e0e0; border-radius: 5px; margin-top: 0.5rem; overflow: hidden; box-shadow: inset 0 1px 3px rgba(0,0,0,0.1); }
+    .score-fill { height: 100%; transition: width 0.5s ease-out; }
+    .score-fill.high { background: linear-gradient(90deg, #28a745, #20c997); }
+    .score-fill.medium { background: linear-gradient(90deg, #ffc107, #fd7e14); }
+    .score-fill.low { background: linear-gradient(90deg, #dc3545, #e83e8c); }
+
+    .hidden { display: none !important; }
+
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; text-align: center; }
+    .stat-box { background: #f9f9f9; padding: 1rem; border-radius: 8px; transition: transform 0.2s, box-shadow 0.2s; }
+    .stat-box:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+    .stat-box .value { font-size: 2rem; font-weight: bold; color: #667eea; }
+    .stat-box .label { font-size: 0.85rem; color: #666; }
+
+    /* Animații și efecte */
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+    @keyframes shake { 0%, 100% { transform: translateX(0); } 25% { transform: translateX(-5px); } 75% { transform: translateX(5px); } }
+
+    .result-box { animation: fadeIn 0.3s ease-out; }
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.6; cursor: not-allowed; }
+
+    /* Feedback vizual pentru răspunsuri */
+    .correct-feedback { animation: pulse 0.5s ease-out; background: linear-gradient(135deg, #d4edda, #c3e6cb) !important; }
+    .wrong-feedback { animation: shake 0.5s ease-out; background: linear-gradient(135deg, #f8d7da, #f5c6cb) !important; }
+
+    /* Îmbunătățiri pentru întrebări */
+    .question-box { position: relative; }
+    .question-box::before { content: '❓'; position: absolute; top: -10px; left: -10px; font-size: 1.5rem; opacity: 0.3; }
+
+    /* Badge pentru dificultate */
+    .difficulty-badge { padding: 0.2rem 0.6rem; border-radius: 12px; font-size: 0.75rem; font-weight: bold; text-transform: uppercase; }
+    .difficulty-badge.usor { background: #d4edda; color: #155724; }
+    .difficulty-badge.mediu { background: #fff3cd; color: #856404; }
+    .difficulty-badge.greu { background: #f8d7da; color: #721c24; }
+    .difficulty-badge.review { background: #cce5ff; color: #004085; }
+
+    .back-link { display: inline-block; margin-bottom: 1rem; color: #667eea; text-decoration: none; }
+    .back-link:hover { text-decoration: underline; }
+
+    .ask-input { width: 100%; padding: 1rem; border: 2px solid #e0e0e0; border-radius: 8px; font-size: 1rem; }
+    .ask-input:focus { outline: none; border-color: #667eea; }
+
+    .loading { text-align: center; padding: 2rem; color: #666; }
+    .spinner { display: inline-block; width: 30px; height: 30px; border: 3px solid #f3f3f3; border-top: 3px solid #667eea; border-radius: 50%; animation: spin 1s linear infinite; }
+    @keyframes spin { 0% { transform: rotate(0deg); } 100% { transform: rotate(360deg); } }
+
+    /* Floating Export Button */
+    .export-btn {
+      position: fixed;
+      right: 30px;
+      bottom: 30px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+      border: none;
+      padding: 15px 25px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: 600;
+      box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+      transition: all 0.3s ease;
+      z-index: 1000;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .export-btn:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(102, 126, 234, 0.5); }
+    .export-btn:active { transform: translateY(-1px); }
+    .export-btn svg { width: 20px; height: 20px; }
+
+    /* Print styles for copy-paste PDF */
+    @media print {
+      .export-btn, .tabs, .filters, .btn, .header p, nav { display: none !important; }
+      body { background: white; }
+      .container { max-width: 100%; padding: 1rem; }
+      .card { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+      .question-box, .answer-display, .result { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <a href="/" class="back-link">&larr; Înapoi la pagina principală</a>
+
+    <div class="header">
+      <h1>Quiz Teorie IA</h1>
+      <p>Testează-ți cunoștințele despre Inteligență Artificială</p>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <div class="tab active" data-mode="quiz">Quiz</div>
+      <div class="tab" data-mode="learn">Învață</div>
+      <div class="tab" data-mode="ask">Întreabă</div>
+      <div class="tab" data-mode="review">📋 Istoric</div>
+    </div>
+
+    <!-- Quiz Mode -->
+    <div id="mode-quiz" class="mode-content">
+      <div class="card">
+        <div class="filters">
+          <div class="filter-group">
+            <label>Curs</label>
+            <select id="filter-course">
+              <option value="">Toate cursurile</option>
+            </select>
+          </div>
+          <div class="filter-group">
+            <label>Dificultate</label>
+            <select id="filter-difficulty">
+              <option value="">Toate</option>
+              <option value="usor">Ușor</option>
+              <option value="mediu">Mediu</option>
+              <option value="greu">Greu</option>
+            </select>
+          </div>
+        </div>
+        <button id="btn-new-question" class="btn btn-primary" style="width: 100%;">
+          Generează întrebare
+        </button>
+      </div>
+
+      <div id="quiz-content" class="hidden">
+        <div class="card">
+          <div class="question-box">
+            <div class="meta">
+              <span id="q-difficulty"></span> |
+              <span id="q-type"></span> |
+              <span id="q-topic"></span>
+            </div>
+            <div class="question" id="q-text"></div>
+          </div>
+
+          <textarea id="user-answer" class="answer-input" placeholder="Scrie răspunsul tău aici..."></textarea>
+
+          <div style="display: flex; gap: 1rem; margin-top: 1rem; flex-wrap: wrap;">
+            <button id="btn-check" class="btn btn-primary" style="flex: 2;">
+              Verifică răspuns
+            </button>
+            <button id="btn-hint" class="btn" style="flex: 1; background: #17a2b8; color: white;">
+              💡 Hint
+            </button>
+            <button id="btn-show-answer" class="btn btn-secondary" style="flex: 1;">
+              Arată răspuns
+            </button>
+          </div>
+
+          <div id="result-box" class="hidden"></div>
+          <div id="answer-box" class="hidden"></div>
+        </div>
+      </div>
+
+      <!-- Session Stats -->
+      <div id="session-stats" class="card hidden">
+        <h3>Statistici sesiune</h3>
+        <div class="stats">
+          <div class="stat-box">
+            <div class="value" id="stat-total">0</div>
+            <div class="label">Întrebări</div>
+          </div>
+          <div class="stat-box">
+            <div class="value" id="stat-correct">0</div>
+            <div class="label">Corecte</div>
+          </div>
+          <div class="stat-box">
+            <div class="value" id="stat-score">0%</div>
+            <div class="label">Scor mediu</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Learn Mode -->
+    <div id="mode-learn" class="mode-content hidden">
+      <div class="card">
+        <p>În modul Learn, primești întrebarea și vezi direct răspunsul corect pentru studiu.</p>
+        <div class="filters">
+          <div class="filter-group">
+            <label>Curs</label>
+            <select id="learn-filter-course">
+              <option value="">Toate cursurile</option>
+            </select>
+          </div>
+        </div>
+        <button id="btn-learn-question" class="btn btn-primary" style="width: 100%;">
+          Următoarea întrebare
+        </button>
+      </div>
+
+      <div id="learn-content" class="hidden">
+        <div class="card">
+          <div class="question-box">
+            <div class="meta">
+              <span id="learn-difficulty"></span> |
+              <span id="learn-type"></span>
+            </div>
+            <div class="question" id="learn-question"></div>
+          </div>
+
+          <div class="answer-display">
+            <h4>Răspuns:</h4>
+            <div id="learn-answer"></div>
+            <div class="concepts" id="learn-concepts"></div>
+          </div>
+
+          <p id="learn-source" style="font-size: 0.85rem; color: #666; margin-top: 1rem;"></p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Ask Mode -->
+    <div id="mode-ask" class="mode-content hidden">
+      <div class="card">
+        <p>Întreabă!</p>
+        <input type="text" id="ask-input" class="ask-input" placeholder="Ex: Ce este reinforcement learning?">
+        <button id="btn-ask" class="btn btn-primary" style="width: 100%; margin-top: 1rem;">
+          Caută răspuns
+        </button>
+      </div>
+
+      <div id="ask-result" class="hidden">
+        <div class="card">
+          <div id="ask-found">
+            <div class="answer-display">
+              <h4>Răspuns:</h4>
+              <div id="ask-answer"></div>
+              <div class="concepts" id="ask-concepts"></div>
+            </div>
+
+            <p id="ask-source" style="font-size: 0.85rem; color: #666; margin-top: 1rem;"></p>
+          </div>
+
+          <div id="ask-not-found" class="hidden">
+            <p style="text-align: center; color: #666;">
+              Nu am găsit o întrebare similară. Încearcă să reformulezi căutarea.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Review Mode (Istoric) -->
+    <div id="mode-review" class="mode-content hidden">
+      <div class="card">
+        <h3 style="margin: 0 0 1rem 0;">📋 Istoricul sesiunii</h3>
+
+        <div id="review-stats" style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 1.5rem;">
+          <div class="stat-box">
+            <div class="value" id="review-total">0</div>
+            <div class="label">Total</div>
+          </div>
+          <div class="stat-box" style="background: #d4edda;">
+            <div class="value" id="review-correct">0</div>
+            <div class="label">Corecte</div>
+          </div>
+          <div class="stat-box" style="background: #f8d7da;">
+            <div class="value" id="review-wrong">0</div>
+            <div class="label">Greșite</div>
+          </div>
+          <div class="stat-box" style="background: #e8f4fd;">
+            <div class="value" id="review-avg">0%</div>
+            <div class="label">Medie</div>
+          </div>
+        </div>
+
+        <div id="review-list" style="max-height: 400px; overflow-y: auto;">
+          <p style="text-align: center; color: #666;">
+            Nu ai răspuns la nicio întrebare încă. Începe quiz-ul!
+          </p>
+        </div>
+
+        <div style="margin-top: 1rem; display: flex; gap: 1rem;">
+          <button id="btn-reset-session" class="btn" style="flex: 1; background: #dc3545; color: white;">
+            🔄 Resetează sesiunea
+          </button>
+          <button id="btn-export-results" class="btn btn-secondary" style="flex: 1;">
+            📥 Exportă rezultate
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <div id="loading" class="loading hidden">
+      <div class="spinner"></div>
+      <p>Se încarcă...</p>
+    </div>
+  </div>
+
+  <script>
+    // State
+    let currentQuestion = null;
+    let answeredIds = [];
+    let wrongAnswers = [];  // Pentru spaced repetition
+    let hintLevel = 0;      // Nivelul hint-ului curent (0-3)
+    let sessionStats = { total: 0, correct: 0, totalScore: 0 };
+    let answeredHistory = [];  // Istoric complet pentru review
+
+    // Elements
+    const tabs = document.querySelectorAll('.tab');
+    const modeContents = document.querySelectorAll('.mode-content');
+
+    // Tab switching
+    tabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        const mode = tab.dataset.mode;
+        tabs.forEach(t => t.classList.remove('active'));
+        tab.classList.add('active');
+        modeContents.forEach(c => c.classList.add('hidden'));
+        document.getElementById('mode-' + mode).classList.remove('hidden');
+      });
+    });
+
+    // Load courses for filters
+    async function loadCourses() {
+      try {
+        const resp = await fetch('/theory/courses');
+        const data = await resp.json();
+
+        const selects = ['filter-course', 'learn-filter-course'];
+        selects.forEach(id => {
+          const select = document.getElementById(id);
+          data.courses.forEach(c => {
+            const opt = document.createElement('option');
+            opt.value = c.id;
+            opt.textContent = c.name;
+            select.appendChild(opt);
+          });
+        });
+      } catch (e) {
+        console.error('Error loading courses:', e);
+      }
+    }
+
+    // Quiz Mode
+    document.getElementById('btn-new-question').addEventListener('click', async () => {
+      const course = document.getElementById('filter-course').value;
+      const difficulty = document.getElementById('filter-difficulty').value;
+
+      showLoading(true);
+      try {
+        let q;
+
+        // Spaced repetition: 30% șansă să primești o întrebare greșită anterior
+        const shouldRepeatWrong = wrongAnswers.length > 0 && Math.random() < 0.3;
+
+        if (shouldRepeatWrong) {
+          // Alege o întrebare greșită random
+          const wrongId = wrongAnswers[Math.floor(Math.random() * wrongAnswers.length)];
+          const resp = await fetch('/theory/answer?id=' + wrongId);
+          const data = await resp.json();
+          if (!data.error) {
+            q = {
+              id: data.id,
+              question: data.question,
+              type: 'repetition',
+              difficulty: 'review',
+              topic: '🔄 Repetare'
+            };
+            // Scoate din lista de greșite după ce a fost afișată
+            wrongAnswers = wrongAnswers.filter(id => id !== wrongId);
+          }
+        }
+
+        // Dacă nu avem întrebare de repetat, ia una nouă
+        if (!q) {
+          const resp = await fetch('/theory/random', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ course, difficulty, exclude: answeredIds })
+          });
+          q = await resp.json();
+        }
+
+        if (q.error) throw new Error(q.error);
+
+        currentQuestion = q;
+        document.getElementById('q-text').textContent = q.question;
+        document.getElementById('q-difficulty').textContent = q.difficulty || 'mediu';
+        document.getElementById('q-type').textContent = q.type || 'definition';
+        document.getElementById('q-topic').textContent = q.topic || '';
+
+        // Reset hint pentru noua întrebare
+        hintLevel = 0;
+        const hintBtn = document.getElementById('btn-hint');
+        hintBtn.disabled = false;
+        hintBtn.textContent = '💡 Hint';
+        const hintBox = document.getElementById('hint-box');
+        if (hintBox) hintBox.classList.add('hidden');
+
+        document.getElementById('user-answer').value = '';
+        document.getElementById('result-box').classList.add('hidden');
+        document.getElementById('answer-box').classList.add('hidden');
+        document.getElementById('quiz-content').classList.remove('hidden');
+        document.getElementById('session-stats').classList.remove('hidden');
+
+      } catch (e) {
+        alert('Eroare: ' + e.message);
+      }
+      showLoading(false);
+    });
+
+    document.getElementById('btn-check').addEventListener('click', async () => {
+      if (!currentQuestion) return;
+
+      const answer = document.getElementById('user-answer').value.trim();
+      if (!answer) {
+        alert('Scrie un răspuns!');
+        return;
+      }
+
+      showLoading(true);
+      try {
+        const resp = await fetch('/theory/check', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ question_id: currentQuestion.id, answer })
+        });
+        const result = await resp.json();
+
+        if (result.error) throw new Error(result.error);
+
+        // Update stats
+        sessionStats.total++;
+        sessionStats.totalScore += result.score;
+        if (result.is_correct) sessionStats.correct++;
+        answeredIds.push(currentQuestion.id);
+        updateStats();
+
+        // Show result
+        const resultBox = document.getElementById('result-box');
+        resultBox.classList.remove('hidden', 'correct', 'partial', 'wrong', 'correct-feedback', 'wrong-feedback');
+
+        let cssClass = 'wrong';
+        let animClass = 'wrong-feedback';
+        if (result.is_correct) {
+          cssClass = 'correct';
+          animClass = 'correct-feedback';
+        }
+        else if (result.is_partial) cssClass = 'partial';
+        resultBox.classList.add(cssClass, animClass, 'result-box');
+
+        let conceptsHtml = '';
+        if (result.matched.length > 0) {
+          conceptsHtml += '<div class="concepts">Concepte găsite: ' +
+            result.matched.map(c => `<span class="concept matched">${c}</span>`).join(' ') + '</div>';
+        }
+        if (result.missing.length > 0) {
+          conceptsHtml += '<div class="concepts">Concepte lipsă: ' +
+            result.missing.map(c => `<span class="concept missing">${c}</span>`).join(' ') + '</div>';
+        }
+
+        const semanticPercent = Math.round((result.semantic_score || 0) * 100);
+        const conceptPercent = Math.round((result.concept_score || 0) * 100);
+
+        // Arată răspunsul corect dacă scorul e mic
+        let correctAnswerHtml = '';
+        if (result.correct_answer) {
+          correctAnswerHtml = `
+            <div style="margin-top: 1rem; padding: 1rem; background: #e8f4fd; border-radius: 8px; border-left: 4px solid #2196f3;">
+              <strong style="color: #1565c0;">📚 Răspunsul corect:</strong>
+              <p style="margin: 0.5rem 0 0 0; color: #333;">${result.correct_answer}</p>
+              ${result.source ? `<p style="font-size: 0.8rem; color: #666; margin-top: 0.5rem;">Sursa: ${result.source}</p>` : ''}
+            </div>
+          `;
+        }
+
+        // Generează breakdown detaliat per concept
+        let conceptDetailsHtml = '';
+        if (result.concept_details && Object.keys(result.concept_details).length > 0) {
+          const detailsItems = Object.entries(result.concept_details).map(([concept, sim]) => {
+            const percent = Math.round(sim * 100);
+            const color = sim >= 0.6 ? '#28a745' : sim >= 0.4 ? '#ffc107' : '#dc3545';
+            return `<span style="display: inline-block; margin: 0.2rem; padding: 0.2rem 0.5rem; background: ${color}20; border-left: 3px solid ${color}; border-radius: 0 4px 4px 0; font-size: 0.8rem;">
+              ${concept}: <strong>${percent}%</strong>
+            </span>`;
+          }).join('');
+          conceptDetailsHtml = `<div style="margin-top: 0.5rem;">${detailsItems}</div>`;
+        }
+
+        const keywordBonus = Math.round((result.keyword_bonus || 0) * 100);
+
+        resultBox.innerHTML = `
+          <strong>${result.feedback}</strong>
+          <div class="score-bar">
+            <div class="score-fill ${result.score >= 0.7 ? 'high' : result.score >= 0.4 ? 'medium' : 'low'}"
+                 style="width: ${result.score * 100}%"></div>
+          </div>
+          <p style="margin: 0.5rem 0 0 0; font-size: 0.9rem;">
+            <strong>Scor final: ${Math.round(result.score * 100)}%</strong>
+          </p>
+          <div style="margin: 0.5rem 0; padding: 0.5rem; background: #f8f9fa; border-radius: 4px; font-size: 0.85rem;">
+            <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 0.5rem;">
+              <span>Semantic global: <strong>${semanticPercent}%</strong></span>
+              <span>Media concepte: <strong>${conceptPercent}%</strong></span>
+              <span>Bonus keywords: <strong>+${keywordBonus}%</strong></span>
+            </div>
+          </div>
+          ${conceptDetailsHtml}
+          ${conceptsHtml}
+          ${correctAnswerHtml}
+        `;
+
+        // Salvează pentru spaced repetition (întrebările greșite se repetă)
+        if (result.score < 0.7) {
+          wrongAnswers.push(currentQuestion.id);
+        }
+
+        // Salvează în istoric
+        answeredHistory.push({
+          id: currentQuestion.id,
+          question: currentQuestion.question,
+          userAnswer: answer,
+          score: result.score,
+          isCorrect: result.is_correct,
+          semanticScore: result.semantic_score,
+          correctAnswer: result.correct_answer || null,
+          timestamp: new Date().toLocaleTimeString()
+        });
+
+      } catch (e) {
+        alert('Eroare: ' + e.message);
+      }
+      showLoading(false);
+    });
+
+    // Hint button
+    document.getElementById('btn-hint').addEventListener('click', async () => {
+      if (!currentQuestion) return;
+
+      hintLevel = Math.min(hintLevel + 1, 3);
+
+      try {
+        const resp = await fetch(`/theory/hint?id=${currentQuestion.id}&level=${hintLevel}`);
+        const data = await resp.json();
+
+        if (data.error) throw new Error(data.error);
+
+        const hintBox = document.getElementById('hint-box') || createHintBox();
+        hintBox.classList.remove('hidden');
+        hintBox.innerHTML = `
+          <div style="padding: 0.8rem; background: #fff3cd; border-radius: 8px; border-left: 4px solid #ffc107;">
+            <strong style="color: #856404;">💡 Hint ${data.level}/${data.max_level}:</strong>
+            <p style="margin: 0.3rem 0 0 0; color: #856404;">${data.hint}</p>
+          </div>
+        `;
+
+        // Dezactivează butonul dacă am ajuns la hint maxim
+        if (hintLevel >= 3) {
+          document.getElementById('btn-hint').disabled = true;
+          document.getElementById('btn-hint').textContent = '💡 Max hints';
+        }
+      } catch (e) {
+        alert('Eroare: ' + e.message);
+      }
+    });
+
+    function createHintBox() {
+      const box = document.createElement('div');
+      box.id = 'hint-box';
+      box.style.marginTop = '1rem';
+      document.querySelector('#mode-quiz .card').appendChild(box);
+      return box;
+    }
+
+    document.getElementById('btn-show-answer').addEventListener('click', async () => {
+      if (!currentQuestion) return;
+
+      showLoading(true);
+      try {
+        const resp = await fetch('/theory/answer?id=' + currentQuestion.id);
+        const data = await resp.json();
+
+        if (data.error) throw new Error(data.error);
+
+        const answerBox = document.getElementById('answer-box');
+        answerBox.classList.remove('hidden');
+
+        let conceptsHtml = '';
+        if (data.key_concepts && data.key_concepts.length > 0) {
+          conceptsHtml = '<div class="concepts" style="margin-top: 0.5rem;">Concepte cheie: ' +
+            data.key_concepts.map(c => `<span class="concept matched">${c}</span>`).join(' ') + '</div>';
+        }
+
+        answerBox.innerHTML = `
+          <div class="answer-display">
+            <h4>Răspunsul corect:</h4>
+            <div>${data.answer}</div>
+            ${conceptsHtml}
+            ${data.source ? `<p style="font-size: 0.85rem; color: #666; margin-top: 0.5rem;">Sursa: ${data.source}</p>` : ''}
+          </div>
+        `;
+
+      } catch (e) {
+        alert('Eroare: ' + e.message);
+      }
+      showLoading(false);
+    });
+
+    // Learn Mode
+    document.getElementById('btn-learn-question').addEventListener('click', async () => {
+      const course = document.getElementById('learn-filter-course').value;
+
+      showLoading(true);
+      try {
+        const resp = await fetch('/theory/random', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ course })
+        });
+        const q = await resp.json();
+
+        if (q.error) throw new Error(q.error);
+
+        // Get full answer
+        const answerResp = await fetch('/theory/answer?id=' + q.id);
+        const answerData = await answerResp.json();
+
+        document.getElementById('learn-question').textContent = q.question;
+        document.getElementById('learn-difficulty').textContent = q.difficulty || 'mediu';
+        document.getElementById('learn-type').textContent = q.type || 'definition';
+        document.getElementById('learn-answer').textContent = answerData.answer;
+
+        const conceptsEl = document.getElementById('learn-concepts');
+        if (answerData.key_concepts && answerData.key_concepts.length > 0) {
+          conceptsEl.innerHTML = 'Concepte cheie: ' +
+            answerData.key_concepts.map(c => `<span class="concept matched">${c}</span>`).join(' ');
+        } else {
+          conceptsEl.innerHTML = '';
+        }
+
+        document.getElementById('learn-source').textContent = answerData.source ? 'Sursa: ' + answerData.source : '';
+        document.getElementById('learn-content').classList.remove('hidden');
+
+      } catch (e) {
+        alert('Eroare: ' + e.message);
+      }
+      showLoading(false);
+    });
+
+    // Ask Mode
+    document.getElementById('btn-ask').addEventListener('click', async () => {
+      const query = document.getElementById('ask-input').value.trim();
+      if (!query) {
+        alert('Scrie o întrebare!');
+        return;
+      }
+
+      showLoading(true);
+      try {
+        const resp = await fetch('/theory/ask', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ query })
+        });
+        const data = await resp.json();
+
+        if (data.error) throw new Error(data.error);
+
+        document.getElementById('ask-result').classList.remove('hidden');
+
+        if (data.found) {
+          document.getElementById('ask-found').classList.remove('hidden');
+          document.getElementById('ask-not-found').classList.add('hidden');
+
+          document.getElementById('ask-answer').textContent = data.answer;
+
+          const conceptsEl = document.getElementById('ask-concepts');
+          if (data.key_concepts && data.key_concepts.length > 0) {
+            conceptsEl.innerHTML = 'Concepte cheie: ' +
+              data.key_concepts.map(c => `<span class="concept matched">${c}</span>`).join(' ');
+          } else {
+            conceptsEl.innerHTML = '';
+          }
+
+          document.getElementById('ask-source').textContent = data.source ? 'Sursa: ' + data.source : '';
+        } else {
+          document.getElementById('ask-found').classList.add('hidden');
+          document.getElementById('ask-not-found').classList.remove('hidden');
+        }
+
+      } catch (e) {
+        alert('Eroare: ' + e.message);
+      }
+      showLoading(false);
+    });
+
+    // Enter key for ask
+    document.getElementById('ask-input').addEventListener('keypress', (e) => {
+      if (e.key === 'Enter') {
+        document.getElementById('btn-ask').click();
+      }
+    });
+
+    // Helpers
+    function showLoading(show) {
+      document.getElementById('loading').classList.toggle('hidden', !show);
+    }
+
+    function updateStats() {
+      document.getElementById('stat-total').textContent = sessionStats.total;
+      document.getElementById('stat-correct').textContent = sessionStats.correct;
+      const avgScore = sessionStats.total > 0 ? Math.round(sessionStats.totalScore / sessionStats.total * 100) : 0;
+      document.getElementById('stat-score').textContent = avgScore + '%';
+    }
+
+    // Review Mode - Update when tab is clicked
+    function updateReviewMode() {
+      const total = answeredHistory.length;
+      const correct = answeredHistory.filter(h => h.isCorrect).length;
+      const wrong = total - correct;
+      const avg = total > 0 ? Math.round(answeredHistory.reduce((sum, h) => sum + h.score, 0) / total * 100) : 0;
+
+      document.getElementById('review-total').textContent = total;
+      document.getElementById('review-correct').textContent = correct;
+      document.getElementById('review-wrong').textContent = wrong;
+      document.getElementById('review-avg').textContent = avg + '%';
+
+      const listEl = document.getElementById('review-list');
+
+      if (total === 0) {
+        listEl.innerHTML = '<p style="text-align: center; color: #666;">Nu ai răspuns la nicio întrebare încă. Începe quiz-ul!</p>';
+        return;
+      }
+
+      listEl.innerHTML = answeredHistory.map((h, i) => `
+        <div style="padding: 1rem; margin-bottom: 0.5rem; background: ${h.isCorrect ? '#d4edda' : '#f8d7da'}; border-radius: 8px; border-left: 4px solid ${h.isCorrect ? '#28a745' : '#dc3545'};">
+          <div style="display: flex; justify-content: space-between; align-items: center;">
+            <strong style="color: ${h.isCorrect ? '#155724' : '#721c24'};">#${i + 1} - ${Math.round(h.score * 100)}%</strong>
+            <span style="font-size: 0.8rem; color: #666;">${h.timestamp}</span>
+          </div>
+          <p style="margin: 0.5rem 0; font-size: 0.9rem;"><strong>Î:</strong> ${h.question.substring(0, 100)}${h.question.length > 100 ? '...' : ''}</p>
+          <p style="margin: 0; font-size: 0.85rem; color: #555;"><strong>R:</strong> ${h.userAnswer.substring(0, 80)}${h.userAnswer.length > 80 ? '...' : ''}</p>
+          ${!h.isCorrect && h.correctAnswer ? `<p style="margin: 0.5rem 0 0 0; font-size: 0.8rem; color: #1565c0;"><strong>✓:</strong> ${h.correctAnswer.substring(0, 100)}...</p>` : ''}
+        </div>
+      `).reverse().join('');
+    }
+
+    // Update review when switching to review tab
+    tabs.forEach(tab => {
+      const originalClick = tab.onclick;
+      tab.addEventListener('click', () => {
+        if (tab.dataset.mode === 'review') {
+          updateReviewMode();
+        }
+      });
+    });
+
+    // Reset session button
+    document.getElementById('btn-reset-session').addEventListener('click', () => {
+      if (!confirm('Sigur vrei să resetezi sesiunea? Tot progresul va fi șters.')) return;
+
+      answeredIds = [];
+      wrongAnswers = [];
+      answeredHistory = [];
+      sessionStats = { total: 0, correct: 0, totalScore: 0 };
+      updateStats();
+      updateReviewMode();
+      alert('Sesiunea a fost resetată!');
+    });
+
+    // Export results button
+    document.getElementById('btn-export-results').addEventListener('click', () => {
+      if (answeredHistory.length === 0) {
+        alert('Nu ai răspunsuri de exportat.');
+        return;
+      }
+
+      const data = {
+        date: new Date().toLocaleDateString(),
+        stats: {
+          total: answeredHistory.length,
+          correct: answeredHistory.filter(h => h.isCorrect).length,
+          avgScore: Math.round(answeredHistory.reduce((sum, h) => sum + h.score, 0) / answeredHistory.length * 100)
+        },
+        questions: answeredHistory
+      };
+
+      const blob = new Blob([JSON.stringify(data, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `quiz-results-${new Date().toISOString().split('T')[0]}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+    });
+
+    // Init
+    loadCourses();
+
+    // Export PDF
+    async function exportToPDF() {
+      const btn = document.querySelector('.export-btn');
+      const originalText = btn.innerHTML;
+      btn.innerHTML = '<span>Se exportă...</span>';
+      btn.style.opacity = '0.7';
+      btn.style.pointerEvents = 'none';
+
+      try {
+        const { jsPDF } = window.jspdf;
+        const element = document.querySelector('.container');
+
+        btn.style.display = 'none';
+
+        const canvas = await html2canvas(element, {
+          scale: 2,
+          useCORS: true,
+          logging: false,
+          backgroundColor: '#ffffff'
+        });
+
+        const imgData = canvas.toDataURL('image/jpeg', 0.95);
+        const pdf = new jsPDF('p', 'mm', 'a4');
+
+        const pdfWidth = pdf.internal.pageSize.getWidth();
+        const pdfHeight = pdf.internal.pageSize.getHeight();
+        const imgWidth = canvas.width;
+        const imgHeight = canvas.height;
+        const ratio = Math.min(pdfWidth / imgWidth, pdfHeight / imgHeight);
+        const imgX = (pdfWidth - imgWidth * ratio) / 2;
+
+        const scaledHeight = imgHeight * ratio;
+        let heightLeft = scaledHeight;
+        let position = 5;
+
+        pdf.addImage(imgData, 'JPEG', imgX, position, imgWidth * ratio, scaledHeight);
+        heightLeft -= pdfHeight;
+
+        while (heightLeft > 0) {
+          position = heightLeft - scaledHeight;
+          pdf.addPage();
+          pdf.addImage(imgData, 'JPEG', imgX, position, imgWidth * ratio, scaledHeight);
+          heightLeft -= pdfHeight;
+        }
+
+        const now = new Date();
+        const filename = `Teorie_IA_${now.getFullYear()}-${String(now.getMonth()+1).padStart(2,'0')}-${String(now.getDate()).padStart(2,'0')}_${String(now.getHours()).padStart(2,'0')}-${String(now.getMinutes()).padStart(2,'0')}.pdf`;
+
+        pdf.save(filename);
+
+      } catch (err) {
+        console.error('Export error:', err);
+        alert('Eroare la export: ' + err.message);
+      }
+
+      btn.style.display = 'flex';
+      btn.innerHTML = originalText;
+      btn.style.opacity = '1';
+      btn.style.pointerEvents = 'auto';
+    }
+  </script>
+
+  <!-- Floating Export Button -->
+  <button class="export-btn" onclick="exportToPDF()" title="Exportă în PDF (text selectabil)">
+    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
+    </svg>
+    Export PDF
+  </button>
+</body>
+</html>

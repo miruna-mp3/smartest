@@ -1,0 +1,4694 @@
+{
+  "metadata": {
+    "version": "2.0",
+    "description": "Bancă de întrebări pentru matching semantic cu Sentence Transformer",
+    "usage": {
+      "question_display": "Forma frumoasă pentru afișare către user",
+      "question_variations": "Forme normalizate/variate pentru matching cu inputul userului",
+      "answer_display": "Răspunsul complet formatat frumos pentru afișare",
+      "answer_normalized": "Forma normalizată pentru verificare semantică a răspunsului userului",
+      "key_concepts": "Concepte obligatorii în răspunsul corect",
+      "wrong_indicators": "Termeni care indică răspuns greșit/confuzie"
+    },
+    "total_questions": 57,
+    "difficulty_distribution": {
+      "usor": 0,
+      "mediu": 33,
+      "greu": 24
+    }
+  },
+  "courses": [
+    {
+      "course_id": "IA_1_Introduction",
+      "course_name": "Introducere în Inteligența Artificială",
+      "topics": [
+        "Definiția IA",
+        "Testul Turing",
+        "Tipuri de AI",
+        "Agenți inteligenți"
+      ],
+      "questions": [
+        {
+          "id": "intro_001",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "testul turing",
+          "question_display": "Ce este testul Turing?",
+          "question_variations": [
+            "ce este testul turing",
+            "ce e testul turing",
+            "explica testul turing",
+            "descrie testul turing",
+            "ce reprezinta testul turing",
+            "ce inseamna testul turing",
+            "turing test ce este",
+            "defineste testul turing",
+            "in ce consta testul turing",
+            "ce verifica testul turing",
+            "cum functioneaza testul turing",
+            "testul turing ce este"
+          ],
+          "answer_display": "Testul Turing, propus de Alan Turing în 1950, este o metodă de evaluare a inteligenței artificiale. În acest test, un evaluator uman conversează prin text cu două entități: un om și o mașină. Dacă evaluatorul nu poate distinge în mod constant care este mașina, aceasta este considerată inteligentă. Testul verifică capacitatea mașinii de a imita comportamentul uman în conversație.",
+          "answer_normalized": "testul turing propus de alan turing in 1950 este o metoda de evaluare a inteligentei artificiale in acest test un evaluator uman converseaza prin text cu doua entitati un om si o masina daca evaluatorul nu poate distinge in mod constant care este masina aceasta este considerata inteligenta testul verifica capacitatea masinii de a imita comportamentul uman in conversatie",
+          "key_concepts": [
+            "evaluator",
+            "conversatie",
+            "om",
+            "masina",
+            "distinge",
+            "imitatie",
+            "comportament uman"
+          ],
+          "alternative_terms": {
+            "evaluator": [
+              "cel care evalueaza",
+              "evaluatorii",
+              "evaluatorul",
+              "examinator",
+              "judecator",
+              "judecatorii",
+              "persoana",
+              "tester"
+            ],
+            "conversatie": [
+              "chat",
+              "comunicare",
+              "conversatieul",
+              "conversatii",
+              "convorbire",
+              "dialog",
+              "dialogul",
+              "discutie",
+              "interactiune",
+              "schimb de mesaje"
+            ],
+            "masina": [
+              "ai",
+              "algoritm",
+              "automat",
+              "calculatoare",
+              "calculator",
+              "computer",
+              "masinaa",
+              "masini",
+              "program",
+              "robot",
+              "sistem",
+              "sistemul"
+            ],
+            "distinge": [
+              "deosebeste",
+              "deosebi",
+              "diferentia",
+              "diferentiaza",
+              "discrimina",
+              "distingeul",
+              "distingi",
+              "identifica",
+              "recunoaste",
+              "separa"
+            ],
+            "om": [
+              "fiinta",
+              "fiinta umana",
+              "individ",
+              "oameni",
+              "oamenii",
+              "omul",
+              "persoana",
+              "uman",
+              "umana",
+              "umani"
+            ],
+            "imitatie": [
+              "copiaza",
+              "copiere",
+              "imita",
+              "imitand",
+              "imitare",
+              "imitarea",
+              "imitatia",
+              "imitatieul",
+              "imitatii",
+              "imiteaza",
+              "mimarea",
+              "mimeaza",
+              "replica",
+              "replicare",
+              "reproduce",
+              "reproducere",
+              "simulare",
+              "simuleaza"
+            ],
+            "comportament uman": [
+              "actiune umana",
+              "ca un om",
+              "comportament umanul",
+              "comportament-uman",
+              "comportament_uman",
+              "comportamentuman",
+              "comportare umana",
+              "precum omul",
+              "uman"
+            ]
+          },
+          "wrong_indicators": [
+            "vizual",
+            "imagine",
+            "robot fizic",
+            "voce",
+            "sunet",
+            "miscare"
+          ],
+          "source": "Curs 1, Examen 30_01_23",
+          "key_concepts_display": [
+            "evaluator",
+            "conversație",
+            "om",
+            "mașină",
+            "distinge",
+            "imitație",
+            "comportament uman"
+          ]
+        },
+        {
+          "id": "intro_002",
+          "type": "explanation",
+          "difficulty": "greu",
+          "topic": "testul turing",
+          "question_display": "De ce trecerea testului Turing nu mai este suficientă pentru a demonstra Inteligența Artificială?",
+          "question_variations": [
+            "de ce testul turing nu mai e suficient",
+            "limitarile testului turing",
+            "de ce nu e destul testul turing",
+            "probleme cu testul turing",
+            "critici testul turing",
+            "de ce testul turing nu demonstreaza ia",
+            "insuficienta testul turing",
+            "de ce nu mai e relevant testul turing",
+            "de ce trecerea testului turing nu mai este suficienta pentru a demonstra inteligenta artificiala",
+            "care e motivul trecerea testului turing nu mai este suficienta pentru a demonstra inteligenta artificiala",
+            "explica de ce trecerea testului turing nu mai este suficienta pentru a demonstra inteligenta artificiala",
+            "motivul trecerea testului turing nu mai este suficienta pentru a demonstra inteligenta artificiala"
+          ],
+          "answer_display": "Testul Turing nu mai este suficient deoarece: (1) măsoară doar capacitatea de imitație, nu inteligența reală; (2) un sistem poate trece testul prin trucuri și șabloane fără înțelegere reală; (3) nu evaluează raționamentul, creativitatea sau conștiința; (4) modelele de limbaj moderne (LLM) pot genera răspunsuri convingătoare fără a 'înțelege' cu adevărat; (5) testul se concentrează pe comportament uman, dar IA poate fi inteligentă în moduri diferite de om.",
+          "answer_normalized": "testul turing nu mai este suficient deoarece 1 masoara doar capacitatea de imitatie nu inteligenta reala 2 un sistem poate trece testul prin trucuri si sabloane fara intelegere reala 3 nu evalueaza rationamentul creativitatea sau constiinta 4 modelele de limbaj moderne llm pot genera raspunsuri convingatoare fara a intelege cu adevarat 5 testul se concentreaza pe comportament uman dar ia poate fi inteligenta in moduri diferite de om",
+          "key_concepts": [
+            "imitatie",
+            "intelegere",
+            "rationament",
+            "trucuri",
+            "comportament",
+            "llm"
+          ],
+          "alternative_terms": {
+            "imitatie": [
+              "copiaza",
+              "copiere",
+              "imita",
+              "imitand",
+              "imitare",
+              "imitarea",
+              "imitatia",
+              "imitatieul",
+              "imitatii",
+              "imiteaza",
+              "mimarea",
+              "mimeaza",
+              "replica",
+              "replicare",
+              "reproduce",
+              "reproducere",
+              "simulare",
+              "simuleaza"
+            ],
+            "intelegere": [
+              "comprehensie",
+              "comprehensiune",
+              "constientizare",
+              "cunoastere",
+              "intelegand",
+              "intelege",
+              "intelegerea",
+              "intelegereul",
+              "intelegeri",
+              "intelegi",
+              "intelegut",
+              "inteles",
+              "pricepe",
+              "pricepere",
+              "sesizare",
+              "sesizeaza"
+            ],
+            "rationament": [
+              "deductie",
+              "deductiv",
+              "gandire",
+              "gandire logica",
+              "inferenta",
+              "logic",
+              "logica",
+              "rational",
+              "rationala",
+              "rationamente",
+              "rationamentul",
+              "rationand",
+              "rationeaza",
+              "ratiune"
+            ],
+            "trucuri": [
+              "artificii",
+              "pattern-uri",
+              "sabloane",
+              "scheme",
+              "stratageme",
+              "tehnici superficiale",
+              "trucur",
+              "trucuriul"
+            ],
+            "comportament": [
+              "actiune",
+              "actiuni",
+              "comporta",
+              "comportamental",
+              "comportamentul",
+              "comportandu-se",
+              "comportare",
+              "conduita",
+              "mod de actiune",
+              "purtare",
+              "raspuns",
+              "reactie"
+            ],
+            "llm": [
+              "chatgpt",
+              "gpt",
+              "language model",
+              "large language model",
+              "llm-uri",
+              "llmul",
+              "model de limbaj",
+              "model lingvistic",
+              "modele de limbaj",
+              "transformer"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Examen 30_01_23_A Q1",
+          "key_concepts_display": [
+            "imitație",
+            "înțelegere",
+            "raționament",
+            "trucuri",
+            "comportament",
+            "LLM"
+          ]
+        },
+        {
+          "id": "intro_003",
+          "type": "application",
+          "difficulty": "greu",
+          "topic": "tipuri de ai",
+          "question_display": "Care este tipul de Inteligență Artificială potrivit pentru un program de șah?",
+          "question_variations": [
+            "ce tip de ai pentru sah",
+            "ce fel de inteligenta artificiala pentru sah",
+            "ai pentru joc de sah",
+            "tip ia program sah",
+            "ce tip ai joaca sah",
+            "inteligenta artificiala sah ce tip",
+            "care este tipul de inteligenta artificiala potrivit pentru un program de sah",
+            "care e tipul de inteligenta artificiala potrivit pentru un program de sah",
+            "tipul de inteligenta artificiala potrivit pentru un program de sah care este",
+            "spune tipul de inteligenta artificiala potrivit pentru un program de sah",
+            "care este tipul de"
+          ],
+          "answer_display": "Pentru un program de șah este potrivită o IA de tip 2 (se comportă rațional), nu de tip 1 (se comportă ca un om). Justificare: programul nu trebuie să imite modul de gândire uman, ci să joace optim - să facă cele mai bune mutări posibile. Utilizează algoritmi precum MINIMAX cu Alpha-Beta pruning, care calculează rațional cea mai bună decizie, nu intuiție umană.",
+          "answer_normalized": "pentru un program de sah este potrivita o ia de tip 2 se comporta rational nu de tip 1 se comporta ca un om justificare programul nu trebuie sa imite modul de gandire uman ci sa joace optim sa faca cele mai bune mutari posibile utilizeaza algoritmi precum minimax cu alpha beta pruning care calculeaza rational cea mai buna decizie nu intuitie umana",
+          "key_concepts": [
+            "tip 2",
+            "rational",
+            "optim",
+            "minimax",
+            "alpha beta",
+            "nu imita omul"
+          ],
+          "alternative_terms": {
+            "rational": [
+              "calculat",
+              "logic",
+              "optimal",
+              "rationalul"
+            ],
+            "minimax": [
+              "algoritmul minimax",
+              "joc adversarial",
+              "min max",
+              "min-max",
+              "mini-max",
+              "minimaxul",
+              "minmax"
+            ],
+            "tip 2": [
+              "al doilea tip",
+              "tip 2ul",
+              "tip II",
+              "tip doi",
+              "tip ii",
+              "tip-2",
+              "tip2",
+              "tip_2",
+              "tipul 2",
+              "tipul doi",
+              "tipul ii",
+              "type 2"
+            ],
+            "optim": [
+              "best",
+              "cea mai buna",
+              "cel mai bun",
+              "optima",
+              "optimal",
+              "optimi",
+              "optimul"
+            ],
+            "alpha beta": [
+              "ab pruning",
+              "alfa beta",
+              "alfa-beta",
+              "alpha betaa",
+              "alpha-beta",
+              "alpha_beta",
+              "alphabeta",
+              "pruning",
+              "taiere alpha beta",
+              "taierea alpha beta",
+              "αβ"
+            ],
+            "nu imita omul": [
+              "nu imita om",
+              "nu-imita-omul",
+              "nu_imita_omul",
+              "nuimitaomul"
+            ]
+          },
+          "wrong_indicators": [
+            "tip 1",
+            "imita omul",
+            "intuitie",
+            "emotie"
+          ],
+          "source": "Examen 4_01_25_A Q1",
+          "key_concepts_display": [
+            "Tip 2",
+            "rațional",
+            "optim",
+            "minimax",
+            "alpha-beta",
+            "nu imită omul"
+          ]
+        },
+        {
+          "id": "intro_004",
+          "type": "application",
+          "difficulty": "mediu",
+          "topic": "tipuri de ai",
+          "question_display": "Care este tipul de Inteligență Artificială potrivit pentru un sistem de dialog precum ChatGPT?",
+          "question_variations": [
+            "ce tip ai pentru chatgpt",
+            "tip ia sistem dialog",
+            "ce fel de ai pentru chat bot",
+            "inteligenta artificiala chatgpt tip",
+            "tip ai asistent conversational",
+            "care este tipul de inteligenta artificiala potrivit pentru un sistem de dialog precum chatgpt",
+            "care e tipul de inteligenta artificiala potrivit pentru un sistem de dialog precum chatgpt",
+            "tipul de inteligenta artificiala potrivit pentru un sistem de dialog precum chatgpt care este",
+            "spune tipul de inteligenta artificiala potrivit pentru un sistem de dialog precum chatgpt",
+            "care este tipul de"
+          ],
+          "answer_display": "Pentru un sistem de dialog precum ChatGPT este potrivită o IA de tip 1 (se comportă ca un om). Justificare: scopul este să converseze natural, să înțeleagă limbajul uman, să răspundă coerent și empatic - să imite comportamentul conversațional uman. Utilizează modele de limbaj antrenate pe conversații umane pentru a genera răspunsuri naturale.",
+          "answer_normalized": "pentru un sistem de dialog precum chatgpt este potrivita o ia de tip 1 se comporta ca un om justificare scopul este sa converseze natural sa inteleaga limbajul uman sa raspunda coerent si empatic sa imite comportamentul conversational uman utilizeaza modele de limbaj antrenate pe conversatii umane pentru a genera raspunsuri naturale",
+          "key_concepts": [
+            "tip 1",
+            "comporta ca om",
+            "conversatie",
+            "limbaj natural",
+            "imita"
+          ],
+          "alternative_terms": {
+            "conversatie": [
+              "chat",
+              "comunicare",
+              "conversatieul",
+              "conversatii",
+              "convorbire",
+              "dialog",
+              "dialogul",
+              "discutie",
+              "interactiune",
+              "schimb de mesaje"
+            ],
+            "natural": [
+              "uman",
+              "firesc"
+            ],
+            "tip 1": [
+              "primul tip",
+              "tip 1ul",
+              "tip I",
+              "tip i",
+              "tip unu",
+              "tip-1",
+              "tip1",
+              "tip_1",
+              "tipul 1",
+              "tipul i",
+              "tipul intai",
+              "tipul unu",
+              "type 1"
+            ],
+            "comporta ca om": [
+              "comporta ca omul",
+              "comporta-ca-om",
+              "comporta_ca_om",
+              "comportacaom"
+            ],
+            "limbaj natural": [
+              "limbaj naturalul",
+              "limbaj-natural",
+              "limbaj_natural",
+              "limbajnatural",
+              "natural language",
+              "nlp",
+              "procesare text",
+              "text"
+            ],
+            "imita": [
+              "imitaa",
+              "imite"
+            ]
+          },
+          "wrong_indicators": [
+            "tip 2",
+            "rational pur",
+            "optimal matematic"
+          ],
+          "source": "Examen 4_01_25_B Q1",
+          "key_concepts_display": [
+            "Tip 1",
+            "comportă ca om",
+            "conversație",
+            "limbaj natural",
+            "imită"
+          ]
+        },
+        {
+          "id": "intro_005",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "modelare",
+          "question_display": "Ce este procesul de modelare în rezolvarea problemelor de IA?",
+          "question_variations": [
+            "ce este modelarea in ia",
+            "proces modelare inteligenta artificiala",
+            "cum se modeleaza o problema ia",
+            "defineste modelarea ia",
+            "ce inseamna modelare problema ia",
+            "etapele modelarii ia",
+            "ce este procesul de modelare in rezolvarea problemelor de ia",
+            "ce e procesul de modelare in rezolvarea problemelor de ia",
+            "procesul de modelare in rezolvarea problemelor de ia ce este",
+            "procesul de modelare in rezolvarea problemelor de ia ce inseamna",
+            "explica procesul de modelare in rezolvarea problemelor de ia",
+            "defineste procesul de modelare in rezolvarea problemelor de ia"
+          ],
+          "answer_display": "Procesul de modelare în IA constă în transformarea unei probleme din lumea reală într-o reprezentare formală pe care un algoritm o poate procesa. Include: (1) alegerea unei reprezentări pentru stări, (2) identificarea stărilor speciale (inițială, finală), (3) definirea tranzițiilor valide între stări, (4) specificarea unei strategii de căutare. Scopul este reducerea complexității problemei păstrând informațiile esențiale.",
+          "answer_normalized": "procesul de modelare in ia consta in transformarea unei probleme din lumea reala intr o reprezentare formala pe care un algoritm o poate procesa include 1 alegerea unei reprezentari pentru stari 2 identificarea starilor speciale initiala finala 3 definirea tranzitiilor valide intre stari 4 specificarea unei strategii de cautare scopul este reducerea complexitatii problemei pastrand informatiile esentiale",
+          "key_concepts": [
+            "reprezentare",
+            "stari",
+            "tranzitii",
+            "strategie cautare",
+            "stare initiala",
+            "stare finala"
+          ],
+          "alternative_terms": {
+            "reprezentare": [
+              "formalizare",
+              "model",
+              "reprezenta",
+              "reprezentand",
+              "reprezentareul",
+              "reprezentari",
+              "reprezentat",
+              "reprezenteaza"
+            ],
+            "tranzitii": [
+              "actiuni",
+              "mutari",
+              "operatori",
+              "schimbari stare",
+              "transitions",
+              "tranziti",
+              "tranzitie",
+              "tranzitiiul",
+              "treceri"
+            ],
+            "stari": [
+              "configuratii",
+              "situatii",
+              "star",
+              "stare",
+              "stariul",
+              "states"
+            ],
+            "strategie cautare": [
+              "strategie cauta",
+              "strategie cautand",
+              "strategie cautareul",
+              "strategie cautari",
+              "strategie cautat",
+              "strategie cauteaza",
+              "strategie-cautare",
+              "strategie_cautare",
+              "strategiecautare"
+            ],
+            "stare initiala": [
+              "initial state",
+              "stare de pornire",
+              "stare initialaa",
+              "stare initiale",
+              "stare-initiala",
+              "stare_initiala",
+              "stareinitiala",
+              "start"
+            ],
+            "stare finala": [
+              "goal state",
+              "scop",
+              "stare finalaa",
+              "stare finale",
+              "stare obiectiv",
+              "stare-finala",
+              "stare_finala",
+              "starefinala"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Examen 31_01_24_A Q1, Curs 2",
+          "key_concepts_display": [
+            "reprezentare",
+            "stări",
+            "tranziții",
+            "strategie căutare",
+            "stare inițială",
+            "stare finală"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "IA_2_SBM_I",
+      "course_name": "State-Based Models I - Căutare Neinformată",
+      "topics": [
+        "BFS",
+        "DFS",
+        "Backtracking",
+        "IDS",
+        "Reprezentare stări"
+      ],
+      "questions": [
+        {
+          "id": "sbm1_001",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "bfs",
+          "question_display": "Ce este algoritmul BFS (Breadth-First Search)?",
+          "question_variations": [
+            "ce este bfs",
+            "ce este breadth first search",
+            "explica bfs",
+            "cum functioneaza bfs",
+            "ce inseamna cautare in latime",
+            "descrie algoritmul bfs",
+            "breadth first search explicatie",
+            "bfs algoritm ce este",
+            "ce este algoritmul bfs breadth first search",
+            "ce e algoritmul bfs breadth first search",
+            "algoritmul bfs breadth first search ce este",
+            "algoritmul bfs breadth first search ce inseamna"
+          ],
+          "answer_display": "BFS (Breadth-First Search) este un algoritm de căutare neinformată care explorează toate stările vecine ale nodului curent înainte de a trece la nivelul următor. Folosește o coadă (FIFO) pentru a gestiona nodurile de explorat. Proprietăți: (1) este complet - găsește soluția dacă există, (2) este optim - găsește cea mai scurtă cale când costurile sunt egale, (3) complexitate spațială și temporală O(b^d).",
+          "answer_normalized": "bfs breadth first search este un algoritm de cautare neinformata care exploreaza toate starile vecine ale nodului curent inainte de a trece la nivelul urmator foloseste o coada fifo pentru a gestiona nodurile de explorat proprietati 1 este complet gaseste solutia daca exista 2 este optim gaseste cea mai scurta cale cand costurile sunt egale 3 complexitate spatiala si temporala o b^d",
+          "key_concepts": [
+            "cautare neinformata",
+            "coada",
+            "fifo",
+            "nivel",
+            "complet",
+            "optim",
+            "vecini"
+          ],
+          "alternative_terms": {
+            "coada": [
+              "coadaa",
+              "coade",
+              "fifo",
+              "queue"
+            ],
+            "nivel": [
+              "adancime",
+              "layer",
+              "nivelul",
+              "strat"
+            ],
+            "vecini": [
+              "stari adiacente",
+              "succesori",
+              "vecin",
+              "veciniul"
+            ],
+            "cautare neinformata": [
+              "blind search",
+              "cautare neinformataa",
+              "cautare neinformate",
+              "cautare oarba",
+              "cautare-neinformata",
+              "cautare_neinformata",
+              "cautareneinformata",
+              "fara euristica",
+              "neinformata"
+            ],
+            "fifo": [
+              "bfs",
+              "breadth first",
+              "coada",
+              "fifoul",
+              "primul intrat",
+              "queue"
+            ],
+            "complet": [
+              "completa",
+              "complete",
+              "completitudine",
+              "completul",
+              "gaseste solutia"
+            ],
+            "optim": [
+              "best",
+              "cea mai buna",
+              "cel mai bun",
+              "optima",
+              "optimal",
+              "optimi",
+              "optimul"
+            ]
+          },
+          "wrong_indicators": [
+            "stiva",
+            "lifo",
+            "dfs",
+            "recursiv",
+            "adancime first"
+          ],
+          "source": "Curs 2",
+          "key_concepts_display": [
+            "căutare neinformată",
+            "coadă",
+            "FIFO",
+            "nivel",
+            "complet",
+            "optim",
+            "vecini"
+          ]
+        },
+        {
+          "id": "sbm1_002",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "dfs",
+          "question_display": "Ce este algoritmul DFS (Depth-First Search)?",
+          "question_variations": [
+            "ce este dfs",
+            "ce este depth first search",
+            "explica dfs",
+            "cum functioneaza dfs",
+            "cautare in adancime ce este",
+            "descrie algoritmul dfs",
+            "depth first search explicatie",
+            "ce este algoritmul dfs depth first search",
+            "ce e algoritmul dfs depth first search",
+            "algoritmul dfs depth first search ce este",
+            "algoritmul dfs depth first search ce inseamna",
+            "explica algoritmul dfs depth first search"
+          ],
+          "answer_display": "DFS (Depth-First Search) este un algoritm de căutare neinformată care explorează cât mai adânc posibil pe o ramură înainte de a se întoarce (backtrack). Folosește o stivă (LIFO) sau recursivitate. Proprietăți: (1) nu este complet în grafuri infinite sau cu cicluri, (2) nu este optim - poate găsi o soluție mai lungă, (3) complexitate spațială O(bm) - mai eficient decât BFS.",
+          "answer_normalized": "dfs depth first search este un algoritm de cautare neinformata care exploreaza cat mai adanc posibil pe o ramura inainte de a se intoarce backtrack foloseste o stiva lifo sau recursivitate proprietati 1 nu este complet in grafuri infinite sau cu cicluri 2 nu este optim poate gasi o solutie mai lunga 3 complexitate spatiala o bm mai eficient decat bfs",
+          "key_concepts": [
+            "cautare neinformata",
+            "stiva",
+            "lifo",
+            "adancime",
+            "recursiv",
+            "backtrack"
+          ],
+          "alternative_terms": {
+            "stiva": [
+              "lifo",
+              "stack",
+              "stivaa",
+              "stive"
+            ],
+            "backtrack": [
+              "back-track",
+              "backtracking",
+              "backtrackul",
+              "bt",
+              "intoarcere",
+              "revenire"
+            ],
+            "cautare neinformata": [
+              "blind search",
+              "cautare neinformataa",
+              "cautare neinformate",
+              "cautare oarba",
+              "cautare-neinformata",
+              "cautare_neinformata",
+              "cautareneinformata",
+              "fara euristica",
+              "neinformata"
+            ],
+            "lifo": [
+              "dfs",
+              "lifoul",
+              "stack",
+              "stiva",
+              "ultimul intrat"
+            ],
+            "adancime": [
+              "adancimea",
+              "adancimeul",
+              "adancimi",
+              "depth",
+              "nivel",
+              "nivel adancime",
+              "profunzime"
+            ],
+            "recursiv": [
+              "auto-apel",
+              "recursie",
+              "recursiva",
+              "recursive",
+              "recursivul"
+            ]
+          },
+          "wrong_indicators": [
+            "coada",
+            "fifo",
+            "bfs",
+            "nivel cu nivel",
+            "latime"
+          ],
+          "source": "Curs 2",
+          "key_concepts_display": [
+            "căutare neinformată",
+            "stivă",
+            "LIFO",
+            "adâncime",
+            "recursiv",
+            "backtrack"
+          ]
+        },
+        {
+          "id": "sbm1_003",
+          "type": "comparison",
+          "difficulty": "greu",
+          "topic": "bfs vs dfs",
+          "question_display": "Care sunt diferențele dintre BFS și DFS?",
+          "question_variations": [
+            "diferenta bfs dfs",
+            "bfs vs dfs",
+            "compara bfs cu dfs",
+            "bfs si dfs diferente",
+            "ce diferentiaza bfs de dfs",
+            "comparatie bfs dfs",
+            "breadth first vs depth first",
+            "care sunt diferentele dintre bfs si dfs",
+            "care s diferentele dintre bfs si dfs",
+            "diferentele dintre bfs si dfs care sunt",
+            "enumera diferentele dintre bfs si dfs",
+            "listeaza diferentele dintre bfs si dfs"
+          ],
+          "answer_display": "Diferențe BFS vs DFS: (1) Structură: BFS folosește coadă (FIFO), DFS folosește stivă (LIFO); (2) Explorare: BFS explorează nivel cu nivel, DFS explorează în adâncime; (3) Completitudine: BFS este complet, DFS nu (în grafuri infinite); (4) Optimalitate: BFS găsește calea optimă (costuri egale), DFS nu garantează; (5) Memorie: DFS folosește mai puțină memorie O(bm) vs O(b^d).",
+          "answer_normalized": "diferente bfs vs dfs 1 structura bfs foloseste coada fifo dfs foloseste stiva lifo 2 explorare bfs exploreaza nivel cu nivel dfs exploreaza in adancime 3 completitudine bfs este complet dfs nu in grafuri infinite 4 optimalitate bfs gaseste calea optima costuri egale dfs nu garanteaza 5 memorie dfs foloseste mai putina memorie o bm vs o b^d",
+          "key_concepts": [
+            "coada",
+            "stiva",
+            "nivel",
+            "adancime",
+            "complet",
+            "optim",
+            "memorie"
+          ],
+          "alternative_terms": {
+            "coada": [
+              "coadaa",
+              "coade"
+            ],
+            "stiva": [
+              "stivaa",
+              "stive"
+            ],
+            "nivel": [
+              "nivelul"
+            ],
+            "adancime": [
+              "adancimea",
+              "adancimeul",
+              "adancimi",
+              "depth",
+              "nivel",
+              "nivel adancime",
+              "profunzime"
+            ],
+            "complet": [
+              "completa",
+              "complete",
+              "completitudine",
+              "completul",
+              "gaseste solutia"
+            ],
+            "optim": [
+              "best",
+              "cea mai buna",
+              "cel mai bun",
+              "optima",
+              "optimal",
+              "optimi",
+              "optimul"
+            ],
+            "memorie": [
+              "memorieul",
+              "memorii",
+              "memory",
+              "ram",
+              "spatiu",
+              "stocare"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 2",
+          "key_concepts_display": [
+            "coadă",
+            "stivă",
+            "nivel",
+            "adâncime",
+            "complet",
+            "optim",
+            "memorie"
+          ]
+        },
+        {
+          "id": "sbm1_004",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "backtracking",
+          "question_display": "Ce este algoritmul Backtracking?",
+          "question_variations": [
+            "ce este backtracking",
+            "explica backtracking",
+            "cum functioneaza backtracking",
+            "algoritm backtracking ce este",
+            "descrie backtracking",
+            "ce inseamna backtracking",
+            "ce este algoritmul backtracking",
+            "ce e algoritmul backtracking",
+            "algoritmul backtracking ce este",
+            "algoritmul backtracking ce inseamna",
+            "explica algoritmul backtracking",
+            "defineste algoritmul backtracking"
+          ],
+          "answer_display": "Backtracking este o strategie de căutare care explorează spațiul soluțiilor încercând opțiuni și revenind (backtrack) când ajunge într-o stare fără soluție. Diferă de DFS: stabilește o ordine pentru stările vecine, nu trebuie să memoreze toate stările vizitate, poate evita buclele fără stocare, poate tăia ramurile invalide mai devreme.",
+          "answer_normalized": "backtracking este o strategie de cautare care exploreaza spatiul solutiilor incercand optiuni si revenind backtrack cand ajunge intr o stare fara solutie difera de dfs stabileste o ordine pentru starile vecine nu trebuie sa memoreze toate starile vizitate poate evita buclele fara stocare poate taia ramurile invalide mai devreme",
+          "key_concepts": [
+            "revenire",
+            "incercare",
+            "taiere ramuri",
+            "ordine",
+            "fara stocare"
+          ],
+          "alternative_terms": {
+            "revenire": [
+              "backtrack",
+              "intoarcere",
+              "reveneste",
+              "revenind",
+              "revenireul",
+              "reveniri",
+              "revenit"
+            ],
+            "taiere": [
+              "pruning",
+              "eliminare"
+            ],
+            "incercare": [
+              "incerca",
+              "incercand",
+              "incercareul",
+              "incercari",
+              "incercat",
+              "incerceaza"
+            ],
+            "taiere ramuri": [
+              "branch cutting",
+              "eliminare ramuri",
+              "pruning",
+              "taiere",
+              "taiere ramur",
+              "taiere ramuriul",
+              "taiere-ramuri",
+              "taiere_ramuri",
+              "taiereramuri"
+            ],
+            "ordine": [
+              "ordineul",
+              "ordini"
+            ],
+            "fara stocare": [
+              "fara stoca",
+              "fara stocand",
+              "fara stocareul",
+              "fara stocari",
+              "fara stocat",
+              "fara stoceaza",
+              "fara-stocare",
+              "fara_stocare",
+              "farastocare"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 2",
+          "key_concepts_display": [
+            "revenire",
+            "încercare",
+            "tăiere ramuri",
+            "ordine",
+            "fara stocare"
+          ]
+        },
+        {
+          "id": "sbm1_005",
+          "type": "comparison",
+          "difficulty": "mediu",
+          "topic": "backtracking vs dfs",
+          "question_display": "Care este diferența dintre Backtracking și DFS?",
+          "question_variations": [
+            "diferenta backtracking dfs",
+            "backtracking vs dfs",
+            "backtracking si dfs diferente",
+            "ce diferentiaza backtracking de dfs",
+            "backtracking nu e acelasi lucru cu dfs",
+            "care este diferenta dintre backtracking si dfs",
+            "care e diferenta dintre backtracking si dfs",
+            "diferenta dintre backtracking si dfs care este",
+            "spune diferenta dintre backtracking si dfs",
+            "diferenta dintre backtracking si dfs",
+            "dintre backtracking si dfs diferente",
+            "compara dintre backtracking si dfs"
+          ],
+          "answer_display": "Backtracking NU este același lucru cu DFS. Diferențe: (1) Backtracking stabilește o ordine pentru stările vecine, DFS nu; (2) Backtracking nu trebuie să memoreze stările vizitate, DFS da; (3) Backtracking poate evita buclele fără a stoca stările; (4) Backtracking poate tăia ramurile invalide mai devreme datorită ordinii și selecției optime a vecinilor.",
+          "answer_normalized": "backtracking nu este acelasi lucru cu dfs diferente 1 backtracking stabileste o ordine pentru starile vecine dfs nu 2 backtracking nu trebuie sa memoreze starile vizitate dfs da 3 backtracking poate evita buclele fara a stoca starile 4 backtracking poate taia ramurile invalide mai devreme datorita ordinii si selectiei optime a vecinilor",
+          "key_concepts": [
+            "ordine vecini",
+            "memorare stari",
+            "evitare bucle",
+            "taiere ramuri"
+          ],
+          "alternative_terms": {
+            "ordine vecini": [
+              "ordine vecin",
+              "ordine veciniul",
+              "ordine-vecini",
+              "ordine_vecini",
+              "ordinevecini"
+            ],
+            "memorare stari": [
+              "memorare star",
+              "memorare stariul",
+              "memorare-stari",
+              "memorare_stari",
+              "memorarestari"
+            ],
+            "evitare bucle": [
+              "evitare bucleul",
+              "evitare bucli",
+              "evitare-bucle",
+              "evitare_bucle",
+              "evitarebucle"
+            ],
+            "taiere ramuri": [
+              "branch cutting",
+              "eliminare ramuri",
+              "pruning",
+              "taiere",
+              "taiere ramur",
+              "taiere ramuriul",
+              "taiere-ramuri",
+              "taiere_ramuri",
+              "taiereramuri"
+            ]
+          },
+          "wrong_indicators": [
+            "identic",
+            "acelasi lucru",
+            "sinonim"
+          ],
+          "source": "Curs 2",
+          "key_concepts_display": [
+            "ordine vecini",
+            "memorare stări",
+            "evitare bucle",
+            "tăiere ramuri"
+          ]
+        },
+        {
+          "id": "sbm1_006",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "ids",
+          "question_display": "Ce este Iterative Deepening Search (IDS)?",
+          "question_variations": [
+            "ce este ids",
+            "iterative deepening search ce este",
+            "explica ids",
+            "ce inseamna iterative deepening",
+            "cum functioneaza ids",
+            "cautare cu adancire iterativa",
+            "ce este iterative deepening search ids",
+            "ce e iterative deepening search ids",
+            "iterative deepening search ids ce este",
+            "iterative deepening search ids ce inseamna",
+            "explica iterative deepening search ids",
+            "defineste iterative deepening search ids"
+          ],
+          "answer_display": "Iterative Deepening Search (IDS) combină avantajele BFS și DFS. Execută DFS repetat cu limite de adâncime crescătoare (1, 2, 3, ...). Proprietăți: (1) complet ca BFS, (2) optim ca BFS (costuri egale), (3) memorie eficientă ca DFS O(bd), (4) overhead de re-explorare minim în practică.",
+          "answer_normalized": "iterative deepening search ids combina avantajele bfs si dfs executa dfs repetat cu limite de adancime crescatoare 1 2 3 proprietati 1 complet ca bfs 2 optim ca bfs costuri egale 3 memorie eficienta ca dfs o bd 4 overhead de re explorare minim in practica",
+          "key_concepts": [
+            "dfs repetat",
+            "limite adancime",
+            "complet",
+            "optim",
+            "memorie eficienta"
+          ],
+          "alternative_terms": {
+            "limite adancime": [
+              "depth limit",
+              "limite adancimeul",
+              "limite adancimi",
+              "limite-adancime",
+              "limite_adancime",
+              "limiteadancime",
+              "prag adancime"
+            ],
+            "dfs repetat": [
+              "cautare in adancime",
+              "depth first",
+              "depth-first",
+              "dfs",
+              "dfs repetatul",
+              "dfs-repetat",
+              "dfs_repetat",
+              "dfsrepetat"
+            ],
+            "complet": [
+              "completa",
+              "complete",
+              "completitudine",
+              "completul",
+              "gaseste solutia"
+            ],
+            "optim": [
+              "best",
+              "cea mai buna",
+              "cel mai bun",
+              "optima",
+              "optimal",
+              "optimi",
+              "optimul"
+            ],
+            "memorie eficienta": [
+              "memorie eficientaa",
+              "memorie eficiente",
+              "memorie-eficienta",
+              "memorie_eficienta",
+              "memorieeficienta"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 2",
+          "key_concepts_display": [
+            "DFS repetat",
+            "limite adancime",
+            "complet",
+            "optim",
+            "memorie eficientă"
+          ]
+        },
+        {
+          "id": "sbm1_007",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "bidirectional search",
+          "question_display": "Ce este căutarea bidirecțională?",
+          "question_variations": [
+            "ce este bidirectional search",
+            "cautare bidirectionala ce este",
+            "explica cautarea bidirectionala",
+            "cum functioneaza bidirectional search",
+            "ce este cautarea bidirectionala",
+            "ce e cautarea bidirectionala",
+            "cautarea bidirectionala ce este",
+            "cautarea bidirectionala ce inseamna",
+            "defineste cautarea bidirectionala",
+            "descrie cautarea bidirectionala"
+          ],
+          "answer_display": "Căutarea bidirecțională pornește explorarea simultan din starea inițială și din starea finală, întâlnindu-se la mijloc. Avantaje: (1) reduce dramatic spațiul de căutare de la O(b^d) la O(2·b^(d/2)), (2) găsește soluția optimă. Dezavantaj: necesită cunoașterea stării finale și a tranzițiilor inverse.",
+          "answer_normalized": "cautarea bidirectionala porneste explorarea simultan din starea initiala si din starea finala intalnindu se la mijloc avantaje 1 reduce dramatic spatiul de cautare de la o b^d la o 2·b^ d/2 2 gaseste solutia optima dezavantaj necesita cunoasterea starii finale si a tranzitiilor inverse",
+          "key_concepts": [
+            "simultan",
+            "stare initiala",
+            "stare finala",
+            "intalnire mijloc",
+            "tranzitii inverse"
+          ],
+          "alternative_terms": {
+            "simultan": [
+              "simultanul"
+            ],
+            "stare initiala": [
+              "initial state",
+              "stare de pornire",
+              "stare initialaa",
+              "stare initiale",
+              "stare-initiala",
+              "stare_initiala",
+              "stareinitiala",
+              "start"
+            ],
+            "stare finala": [
+              "goal state",
+              "scop",
+              "stare finalaa",
+              "stare finale",
+              "stare obiectiv",
+              "stare-finala",
+              "stare_finala",
+              "starefinala"
+            ],
+            "intalnire mijloc": [
+              "intalnire mijlocul",
+              "intalnire-mijloc",
+              "intalnire_mijloc",
+              "intalniremijloc"
+            ],
+            "tranzitii inverse": [
+              "tranzitii inverseul",
+              "tranzitii inversi",
+              "tranzitii-inverse",
+              "tranzitii_inverse",
+              "tranzitiiinverse"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 2",
+          "key_concepts_display": [
+            "simultan",
+            "stare inițială",
+            "stare finală",
+            "intalnire mijloc",
+            "tranziții inverse"
+          ]
+        },
+        {
+          "id": "sbm1_008",
+          "type": "explanation",
+          "difficulty": "mediu",
+          "topic": "reprezentare stari",
+          "question_display": "Ce criterii trebuie să îndeplinească o bună reprezentare a stărilor?",
+          "question_variations": [
+            "cum alegi reprezentarea starilor",
+            "criterii reprezentare stari",
+            "ce face o reprezentare buna",
+            "proprietati reprezentare stari",
+            "cum reprezinti o stare in ia",
+            "ce criterii trebuie sa indeplineasca o buna reprezentare a starilor",
+            "ce criterii trebuie sa"
+          ],
+          "answer_display": "O bună reprezentare a stărilor trebuie să fie: (1) fără ambiguitate - fiecare stare e unică, (2) compactă - folosește minim de memorie, (3) expresivă - captează toate aspectele relevante, (4) completă - include toate datele necesare pentru rezolvare. Nu există o reprezentare general optimă - depinde de problemă.",
+          "answer_normalized": "o buna reprezentare a starilor trebuie sa fie 1 fara ambiguitate fiecare stare e unica 2 compacta foloseste minim de memorie 3 expresiva capteaza toate aspectele relevante 4 completa include toate datele necesare pentru rezolvare nu exista o reprezentare general optima depinde de problema",
+          "key_concepts": [
+            "fara ambiguitate",
+            "compacta",
+            "expresiva",
+            "completa"
+          ],
+          "alternative_terms": {
+            "fara ambiguitate": [
+              "fara ambiguitateul",
+              "fara ambiguitati",
+              "fara-ambiguitate",
+              "fara_ambiguitate",
+              "faraambiguitate"
+            ],
+            "compacta": [
+              "compactaa",
+              "compacte"
+            ],
+            "expresiva": [
+              "expresivaa",
+              "expresive"
+            ],
+            "completa": [
+              "completaa",
+              "complete"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 2",
+          "key_concepts_display": [
+            "fără ambiguitate",
+            "compactă",
+            "expresivă",
+            "completă"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "IA_3_SBM_II",
+      "course_name": "State-Based Models II - Căutare Informată",
+      "topics": [
+        "Euristici",
+        "Greedy",
+        "A*",
+        "IDA*",
+        "Hillclimbing",
+        "Simulated Annealing"
+      ],
+      "questions": [
+        {
+          "id": "sbm2_001",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "euristici",
+          "question_display": "Ce este o euristică în contextul căutării?",
+          "question_variations": [
+            "ce este o euristica",
+            "ce inseamna euristica",
+            "defineste euristica",
+            "explica euristica cautare",
+            "rol euristica ia",
+            "la ce foloseste euristica",
+            "ce este o euristica in contextul cautarii",
+            "ce e o euristica in contextul cautarii",
+            "o euristica in contextul cautarii ce este",
+            "o euristica in contextul cautarii ce inseamna",
+            "explica o euristica in contextul cautarii",
+            "defineste o euristica in contextul cautarii"
+          ],
+          "answer_display": "O euristică este o funcție h(s) care estimează distanța de la o stare s până la starea obiectiv. Rolul ei este de a ghida căutarea către soluție, evitând explorarea inutilă. O euristică bună returnează valori extreme pentru stările inițiale și finale: h(stare_inițială) = max/min, h(stare_finală) = min/max.",
+          "answer_normalized": "o euristica este o functie h s care estimeaza distanta de la o stare s pana la starea obiectiv rolul ei este de a ghida cautarea catre solutie evitand explorarea inutila o euristica buna returneaza valori extreme pentru starile initiale si finale h stare_initiala = max/min h stare_finala = min/max",
+          "key_concepts": [
+            "functie",
+            "estimeaza distanta",
+            "ghideaza cautarea",
+            "stare obiectiv"
+          ],
+          "alternative_terms": {
+            "distanta": [
+              "costul",
+              "drumul"
+            ],
+            "ghideaza": [
+              "directioneaza",
+              "orienteaza"
+            ],
+            "functie": [
+              "functieul",
+              "functii"
+            ],
+            "estimeaza distanta": [
+              "estimeaza distantaa",
+              "estimeaza distante",
+              "estimeaza-distanta",
+              "estimeaza_distanta",
+              "estimeazadistanta",
+              "euristica",
+              "h",
+              "h(n)",
+              "heuristic"
+            ],
+            "ghideaza cautarea": [
+              "ghideaza cautareaa",
+              "ghideaza cautaree",
+              "ghideaza-cautarea",
+              "ghideaza_cautarea",
+              "ghideazacautarea"
+            ],
+            "stare obiectiv": [
+              "stare obiectivul",
+              "stare-obiectiv",
+              "stare_obiectiv",
+              "stareobiectiv"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 3",
+          "key_concepts_display": [
+            "funcție",
+            "estimează distanța",
+            "ghideaza cautarea",
+            "stare obiectiv"
+          ]
+        },
+        {
+          "id": "sbm2_002",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "euristici",
+          "question_display": "Ce înseamnă că o euristică este admisibilă?",
+          "question_variations": [
+            "euristica admisibila ce este",
+            "ce inseamna admisibilitate euristica",
+            "cand e o euristica admisibila",
+            "defineste euristica admisibila",
+            "conditie admisibilitate euristica",
+            "ce inseamna ca o euristica este admisibila",
+            "ce e ca o euristica este admisibila",
+            "ca o euristica este admisibila ce inseamna",
+            "defineste ca o euristica este admisibila",
+            "explica ca o euristica este admisibila",
+            "ce inseamna ca o"
+          ],
+          "answer_display": "O euristică h este admisibilă dacă nu supraestimează niciodată costul real până la obiectiv: h(s) ≤ cost_real(s, obiectiv) pentru orice stare s. Cu alte cuvinte, euristica este optimistă - întotdeauna crede că obiectivul e cel puțin la fel de aproape pe cât e în realitate. Importanță: A* cu euristică admisibilă găsește soluția optimă.",
+          "answer_normalized": "o euristica h este admisibila daca nu supraestimeaza niciodata costul real pana la obiectiv h s ≤ cost_real s obiectiv pentru orice stare s cu alte cuvinte euristica este optimista intotdeauna crede ca obiectivul e cel putin la fel de aproape pe cat e in realitate importanta a* cu euristica admisibila gaseste solutia optima",
+          "key_concepts": [
+            "nu supraestimeaza",
+            "cost real",
+            "optimista",
+            "a* optim"
+          ],
+          "alternative_terms": {
+            "supraestimeaza": [
+              "exagereaza",
+              "mareste"
+            ],
+            "nu supraestimeaza": [
+              "admisibila",
+              "never overestimates",
+              "nu supraestimeazaa",
+              "nu supraestimeaze",
+              "nu-supraestimeaza",
+              "nu_supraestimeaza",
+              "nusupraestimeaza",
+              "optimista"
+            ],
+            "cost real": [
+              "actual cost",
+              "cost pana acum",
+              "cost realul",
+              "cost-real",
+              "cost_real",
+              "costreal",
+              "g",
+              "g(n)"
+            ],
+            "optimista": [
+              "optimistaa",
+              "optimiste"
+            ],
+            "a* optim": [
+              "a* optimul",
+              "a*-optim",
+              "a*_optim",
+              "a*optim"
+            ]
+          },
+          "wrong_indicators": [
+            "supraestimeaza",
+            "pesimista"
+          ],
+          "source": "Curs 3",
+          "key_concepts_display": [
+            "nu supraestimeaza",
+            "cost real",
+            "optimista",
+            "A* optim"
+          ]
+        },
+        {
+          "id": "sbm2_003",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "euristici",
+          "question_display": "Ce înseamnă că o euristică este consistentă (monotonă)?",
+          "question_variations": [
+            "euristica consistenta ce este",
+            "ce inseamna euristica monotona",
+            "cand e o euristica consistenta",
+            "defineste euristica consistenta",
+            "conditie consistenta euristica",
+            "ce inseamna ca o euristica este consistenta monotona",
+            "ce e ca o euristica este consistenta monotona",
+            "ca o euristica este consistenta monotona ce inseamna",
+            "defineste ca o euristica este consistenta monotona",
+            "explica ca o euristica este consistenta monotona",
+            "ce inseamna ca o"
+          ],
+          "answer_display": "O euristică h este consistentă (monotonă) dacă respectă inegalitatea triunghiului: h(A) ≤ cost(A,B) + h(B) pentru orice stări A și B adiacente. Aceasta înseamnă că estimarea nu crește mai mult decât costul real al pasului. Orice euristică consistentă este și admisibilă, dar nu invers.",
+          "answer_normalized": "o euristica h este consistenta monotona daca respecta inegalitatea triunghiului h a ≤ cost a b + h b pentru orice stari a si b adiacente aceasta inseamna ca estimarea nu creste mai mult decat costul real al pasului orice euristica consistenta este si admisibila dar nu invers",
+          "key_concepts": [
+            "inegalitatea triunghiului",
+            "stari adiacente",
+            "implica admisibila"
+          ],
+          "alternative_terms": {
+            "consistenta": [
+              "monotona"
+            ],
+            "inegalitatea triunghiului": [
+              "inegalitatea triunghiulu",
+              "inegalitatea triunghiuluiul",
+              "inegalitatea-triunghiului",
+              "inegalitatea_triunghiului",
+              "inegalitateatriunghiului"
+            ],
+            "stari adiacente": [
+              "stari adiacenteul",
+              "stari adiacenti",
+              "stari-adiacente",
+              "stari_adiacente",
+              "stariadiacente"
+            ],
+            "implica admisibila": [
+              "implica admisibilaa",
+              "implica admisibile",
+              "implica-admisibila",
+              "implica_admisibila",
+              "implicaadmisibila"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 3",
+          "key_concepts_display": [
+            "inegalitatea triunghiului",
+            "stări adiacente",
+            "implica admisibila"
+          ]
+        },
+        {
+          "id": "sbm2_004",
+          "type": "explanation",
+          "difficulty": "mediu",
+          "topic": "euristici",
+          "question_display": "Dacă g(s) și h(s) sunt euristici admisibile, este g(s)×0.5 + h(s)×0.5 admisibilă?",
+          "question_variations": [
+            "combinatie euristici admisibile",
+            "media euristici admisibile",
+            "suma euristici admisibile e admisibila",
+            "combinare doua euristici admisibile",
+            "daca g s si h s sunt euristici admisibile este g s ×05 + h s ×05 admisibila",
+            "daca g s si h s",
+            "daca g s si h s sunt euristici admisibile este g s ×0 5 + h s ×0 5 admisibila",
+            "daca g s si"
+          ],
+          "answer_display": "Da, dacă g(s) și h(s) sunt euristici admisibile, atunci f(s) = 0.5·g(s) + 0.5·h(s) este și ea admisibilă. Demonstrație: g(s) ≤ cost_real și h(s) ≤ cost_real. Atunci 0.5·g(s) + 0.5·h(s) ≤ 0.5·cost_real + 0.5·cost_real = cost_real. Orice combinație liniară convexă (coeficienți pozitivi cu sumă 1) de euristici admisibile este admisibilă.",
+          "answer_normalized": "da daca g s si h s sunt euristici admisibile atunci f s = 0 5·g s + 0 5·h s este si ea admisibila demonstratie g s ≤ cost_real si h s ≤ cost_real atunci 0 5·g s + 0 5·h s ≤ 0 5·cost_real + 0 5·cost_real = cost_real orice combinatie liniara convexa coeficienti pozitivi cu suma 1 de euristici admisibile este admisibila",
+          "key_concepts": [
+            "combinatie convexa",
+            "ambele ≤ cost_real",
+            "suma ponderata"
+          ],
+          "alternative_terms": {
+            "combinatie convexa": [
+              "combinatie convexaa",
+              "combinatie convexe",
+              "combinatie-convexa",
+              "combinatie_convexa",
+              "combinatieconvexa"
+            ],
+            "ambele ≤ cost_real": [
+              "ambele ≤ cost_realul",
+              "ambele-≤-cost_real",
+              "ambele_≤_cost_real",
+              "ambele≤cost_real"
+            ],
+            "suma ponderata": [
+              "suma ponderataa",
+              "suma ponderate",
+              "suma-ponderata",
+              "suma_ponderata",
+              "sumaponderata"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Examen 4_01_25_A Q2b",
+          "key_concepts_display": [
+            "combinație convexă",
+            "ambele ≤ cost_real",
+            "sumă ponderată"
+          ]
+        },
+        {
+          "id": "sbm2_005",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "a*",
+          "question_display": "Ce este algoritmul A*?",
+          "question_variations": [
+            "ce este a star",
+            "explica algoritmul a star",
+            "cum functioneaza a star",
+            "a star ce este",
+            "descrie a star",
+            "ce este algoritmul a*",
+            "ce e algoritmul a*",
+            "algoritmul a* ce este",
+            "algoritmul a* ce inseamna",
+            "explica algoritmul a*",
+            "defineste algoritmul a*",
+            "descrie algoritmul a*"
+          ],
+          "answer_display": "A* este un algoritm de căutare informată care combină Dijkstra cu Greedy. Evaluează nodurile după f(s) = g(s) + h(s), unde g(s) = costul de la start la s, și h(s) = estimarea până la obiectiv. Alege mereu nodul cu f minim. Cu euristică admisibilă și consistentă, A* găsește soluția optimă. Nu te opri la prima soluție - continuă până toate nodurile cu f mai mic sunt explorate.",
+          "answer_normalized": "a* este un algoritm de cautare informata care combina dijkstra cu greedy evalueaza nodurile dupa f s = g s + h s unde g s = costul de la start la s si h s = estimarea pana la obiectiv alege mereu nodul cu f minim cu euristica admisibila si consistenta a* gaseste solutia optima nu te opri la prima solutie continua pana toate nodurile cu f mai mic sunt explorate",
+          "key_concepts": [
+            "f = g + h",
+            "cost real + estimare",
+            "euristica admisibila",
+            "solutie optima"
+          ],
+          "alternative_terms": {
+            "a*": [
+              "a star",
+              "a star",
+              "a star"
+            ],
+            "f = g + h": [
+              "cost total",
+              "f = g + hul",
+              "f equals g plus h",
+              "f(n) = g(n) + h(n)",
+              "f-=-g-+-h",
+              "f=g+h",
+              "f_=_g_+_h"
+            ],
+            "cost real + estimare": [
+              "cost real + estima",
+              "cost real + estimand",
+              "cost real + estimareul",
+              "cost real + estimari",
+              "cost real + estimat",
+              "cost real + estimeaza",
+              "cost-real-+-estimare",
+              "cost_real_+_estimare",
+              "costreal+estimare"
+            ],
+            "euristica admisibila": [
+              "admisibila",
+              "euristica",
+              "euristica admisibilaa",
+              "euristica admisibile",
+              "euristica optimista",
+              "euristica-admisibila",
+              "euristica_admisibila",
+              "euristicaadmisibila",
+              "h admisibil",
+              "heuristic admissible",
+              "nu supraestimeaza"
+            ],
+            "solutie optima": [
+              "best solution",
+              "cea mai buna solutie",
+              "optimal solution",
+              "solutie optimaa",
+              "solutie optime",
+              "solutie-optima",
+              "solutie_optima",
+              "solutieoptima"
+            ]
+          },
+          "wrong_indicators": [
+            "doar g",
+            "doar h",
+            "greedy pur"
+          ],
+          "source": "Curs 3",
+          "key_concepts_display": [
+            "f = g + h",
+            "cost real + estimare",
+            "euristică admisibilă",
+            "soluție optimă"
+          ]
+        },
+        {
+          "id": "sbm2_006",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "ida*",
+          "question_display": "Ce este algoritmul IDA*?",
+          "question_variations": [
+            "ce este ida star",
+            "explica ida star",
+            "cum functioneaza ida star",
+            "diferenta a star ida star",
+            "ce este algoritmul ida*",
+            "ce e algoritmul ida*",
+            "algoritmul ida* ce este",
+            "algoritmul ida* ce inseamna",
+            "explica algoritmul ida*",
+            "defineste algoritmul ida*",
+            "descrie algoritmul ida*"
+          ],
+          "answer_display": "IDA* (Iterative Deepening A*) este varianta cu adâncire iterativă a lui A*. În loc să exploreze după distanță ca IDDFS, explorează după f(s) = g(s) + h(s). La fiecare iterație, crește limita f. Avantaje față de A*: memorie liniară O(bd) vs exponențială, potrivit pentru spații mari. Dezavantaj: poate re-explora noduri.",
+          "answer_normalized": "ida* iterative deepening a* este varianta cu adancire iterativa a lui a* in loc sa exploreze dupa distanta ca iddfs exploreaza dupa f s = g s + h s la fiecare iteratie creste limita f avantaje fata de a* memorie liniara o bd vs exponentiala potrivit pentru spatii mari dezavantaj poate re explora noduri",
+          "key_concepts": [
+            "adancire iterativa",
+            "limita f",
+            "memorie liniara",
+            "re explorare"
+          ],
+          "alternative_terms": {
+            "adancire iterativa": [
+              "adancire iterativaa",
+              "adancire iterative",
+              "adancire progresiva",
+              "adancire-iterativa",
+              "adancire_iterativa",
+              "adancireiterativa",
+              "iddfs",
+              "ids",
+              "iterative deepening"
+            ],
+            "limita f": [
+              "limita ful",
+              "limita-f",
+              "limita_f",
+              "limitaf"
+            ],
+            "memorie liniara": [
+              "eficient memoria",
+              "liniar",
+              "memorie liniaraa",
+              "memorie liniare",
+              "memorie mica",
+              "memorie-liniara",
+              "memorie_liniara",
+              "memorieliniara",
+              "o(n)"
+            ],
+            "re explorare": [
+              "re explora",
+              "re explorand",
+              "re explorareul",
+              "re explorari",
+              "re explorat",
+              "re exploreaza",
+              "re-explorare",
+              "re_explorare",
+              "reexplorare"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 3",
+          "key_concepts_display": [
+            "adâncire iterativă",
+            "limita f",
+            "memorie liniară",
+            "re explorare"
+          ]
+        },
+        {
+          "id": "sbm2_007",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "greedy",
+          "question_display": "Ce este algoritmul Greedy Best-First Search?",
+          "question_variations": [
+            "ce este greedy search",
+            "explica greedy best first",
+            "cum functioneaza greedy",
+            "cautare greedy ce este",
+            "ce este algoritmul greedy best first search",
+            "ce e algoritmul greedy best first search",
+            "algoritmul greedy best first search ce este",
+            "algoritmul greedy best first search ce inseamna",
+            "explica algoritmul greedy best first search",
+            "defineste algoritmul greedy best first search",
+            "descrie algoritmul greedy best first search",
+            "ce este algoritmul greedy"
+          ],
+          "answer_display": "Greedy Best-First Search este un algoritm de căutare informată care alege mereu starea care pare cea mai aproape de obiectiv conform euristicii h(s). Nu ține cont de costul deja parcurs g(s). Cel mai bun caz: găsește soluția foarte rapid. Cel mai rău caz: comportament ca DFS cu alegeri proaste. NU garantează soluția optimă.",
+          "answer_normalized": "greedy best first search este un algoritm de cautare informata care alege mereu starea care pare cea mai aproape de obiectiv conform euristicii h s nu tine cont de costul deja parcurs g s cel mai bun caz gaseste solutia foarte rapid cel mai rau caz comportament ca dfs cu alegeri proaste nu garanteaza solutia optima",
+          "key_concepts": [
+            "doar h s",
+            "nu g s",
+            "rapid dar nu optim",
+            "poate fi gresit"
+          ],
+          "alternative_terms": {
+            "doar h s": [
+              "doar h sul",
+              "doar-h-s",
+              "doar_h_s",
+              "doarhs"
+            ],
+            "nu g s": [
+              "nu g sul",
+              "nu-g-s",
+              "nu_g_s",
+              "nugs"
+            ],
+            "rapid dar nu optim": [
+              "rapid dar nu optimul",
+              "rapid-dar-nu-optim",
+              "rapid_dar_nu_optim",
+              "rapiddarnuoptim"
+            ],
+            "poate fi gresit": [
+              "poate fi gresitul",
+              "poate-fi-gresit",
+              "poate_fi_gresit",
+              "poatefigresit"
+            ]
+          },
+          "wrong_indicators": [
+            "optim",
+            "garanteaza"
+          ],
+          "source": "Curs 3",
+          "key_concepts_display": [
+            "doar h(s)",
+            "nu g(s)",
+            "rapid dar nu optim",
+            "poate fi gresit"
+          ]
+        },
+        {
+          "id": "sbm2_008",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "hillclimbing",
+          "question_display": "Ce este algoritmul Hillclimbing?",
+          "question_variations": [
+            "ce este hillclimbing",
+            "explica hillclimbing",
+            "cum functioneaza hillclimbing",
+            "cautare hill climbing",
+            "ce este algoritmul hillclimbing",
+            "ce e algoritmul hillclimbing",
+            "algoritmul hillclimbing ce este",
+            "algoritmul hillclimbing ce inseamna",
+            "explica algoritmul hillclimbing",
+            "defineste algoritmul hillclimbing",
+            "descrie algoritmul hillclimbing"
+          ],
+          "answer_display": "Hillclimbing este o strategie de căutare locală care selectează mereu o stare vecină cel puțin la fel de bună ca cea curentă (h crește sau rămâne constantă). Cel mai bun caz: cea mai rapidă strategie. Cel mai rău caz: se blochează în optime locale și nu găsește soluția globală.",
+          "answer_normalized": "hillclimbing este o strategie de cautare locala care selecteaza mereu o stare vecina cel putin la fel de buna ca cea curenta h creste sau ramane constanta cel mai bun caz cea mai rapida strategie cel mai rau caz se blocheaza in optime locale si nu gaseste solutia globala",
+          "key_concepts": [
+            "cautare locala",
+            "vecin mai bun",
+            "optim local",
+            "blocare"
+          ],
+          "alternative_terms": {
+            "optim local": [
+              "maximum local",
+              "minim local",
+              "optim localul",
+              "optim-local",
+              "optim_local",
+              "optimlocal"
+            ],
+            "cautare locala": [
+              "cautare localaa",
+              "cautare locale",
+              "cautare-locala",
+              "cautare_locala",
+              "cautarelocala",
+              "cautari locale",
+              "hill climbing",
+              "local search"
+            ],
+            "vecin mai bun": [
+              "vecin mai bunul",
+              "vecin-mai-bun",
+              "vecin_mai_bun",
+              "vecinmaibun"
+            ],
+            "blocare": [
+              "bloca",
+              "blocand",
+              "blocareul",
+              "blocari",
+              "blocat",
+              "bloceaza"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 3",
+          "key_concepts_display": [
+            "căutare locală",
+            "vecin mai bun",
+            "optim local",
+            "blocare"
+          ]
+        },
+        {
+          "id": "sbm2_009",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "simulated annealing",
+          "question_display": "Ce este algoritmul Simulated Annealing?",
+          "question_variations": [
+            "ce este simulated annealing",
+            "explica simulated annealing",
+            "cum functioneaza simulated annealing",
+            "recoacere simulata ce este",
+            "ce este algoritmul simulated annealing",
+            "ce e algoritmul simulated annealing",
+            "algoritmul simulated annealing ce este",
+            "algoritmul simulated annealing ce inseamna",
+            "explica algoritmul simulated annealing",
+            "defineste algoritmul simulated annealing",
+            "descrie algoritmul simulated annealing",
+            "ce este algoritmul simulated"
+          ],
+          "answer_display": "Simulated Annealing este o variantă a Hillclimbing care permite ocazional alegerea unei stări mai rele, cu o probabilitate care scade în timp (temperatura). La început acceptă mișcări proaste frecvent (explorare), apoi din ce în ce mai rar (exploatare). Avantaj: evită optimele locale. Dezavantaj: mai lent decât Hillclimbing.",
+          "answer_normalized": "simulated annealing este o varianta a hillclimbing care permite ocazional alegerea unei stari mai rele cu o probabilitate care scade in timp temperatura la inceput accepta miscari proaste frecvent explorare apoi din ce in ce mai rar exploatare avantaj evita optimele locale dezavantaj mai lent decat hillclimbing",
+          "key_concepts": [
+            "permite stari rele",
+            "probabilitate scade",
+            "temperatura",
+            "evita optime locale"
+          ],
+          "alternative_terms": {
+            "simulated annealing": [
+              "recoacere simulata",
+              "calire simulata"
+            ],
+            "permite stari rele": [
+              "permite stari releul",
+              "permite stari reli",
+              "permite-stari-rele",
+              "permite_stari_rele",
+              "permitestarirele"
+            ],
+            "probabilitate scade": [
+              "probabilitate scadeul",
+              "probabilitate scadi",
+              "probabilitate-scade",
+              "probabilitate_scade",
+              "probabilitatescade"
+            ],
+            "temperatura": [
+              "temperaturaa",
+              "temperature"
+            ],
+            "evita optime locale": [
+              "evita optime localeul",
+              "evita optime locali",
+              "evita-optime-locale",
+              "evita_optime_locale",
+              "evitaoptimelocale"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 3",
+          "key_concepts_display": [
+            "permite stări rele",
+            "probabilitate scade",
+            "temperatură",
+            "evita optime locale"
+          ]
+        },
+        {
+          "id": "sbm2_010",
+          "type": "conditions",
+          "difficulty": "mediu",
+          "topic": "a*",
+          "question_display": "În ce condiții A* găsește soluția optimă?",
+          "question_variations": [
+            "cand a star e optim",
+            "conditii optimalitate a star",
+            "cand gaseste a star solutia optima",
+            "garantii a star",
+            "in ce conditii a* gaseste solutia optima",
+            "in ce conditii a*"
+          ],
+          "answer_display": "A* găsește soluția optimă când: (1) euristica h este admisibilă (nu supraestimează), și (2) ideal, euristica este și consistentă (monotonă). Cu euristică admisibilă dar nu consistentă, A* tot găsește soluția optimă dar poate re-explora noduri. Importante: nu te opri la prima soluție găsită - continuă până toate nodurile cu f mai mic sunt explorate.",
+          "answer_normalized": "a* gaseste solutia optima cand 1 euristica h este admisibila nu supraestimeaza si 2 ideal euristica este si consistenta monotona cu euristica admisibila dar nu consistenta a* tot gaseste solutia optima dar poate re explora noduri importante nu te opri la prima solutie gasita continua pana toate nodurile cu f mai mic sunt explorate",
+          "key_concepts": [
+            "euristica admisibila",
+            "euristica consistenta",
+            "nu te opri prima solutie"
+          ],
+          "alternative_terms": {
+            "euristica admisibila": [
+              "admisibila",
+              "euristica",
+              "euristica admisibilaa",
+              "euristica admisibile",
+              "euristica optimista",
+              "euristica-admisibila",
+              "euristica_admisibila",
+              "euristicaadmisibila",
+              "h admisibil",
+              "heuristic admissible",
+              "nu supraestimeaza"
+            ],
+            "euristica consistenta": [
+              "consistent heuristic",
+              "consistenta",
+              "euristica consistentaa",
+              "euristica consistente",
+              "euristica monotona",
+              "euristica-consistenta",
+              "euristica_consistenta",
+              "euristicaconsistenta"
+            ],
+            "nu te opri prima solutie": [
+              "nu te opri prima solutieul",
+              "nu te opri prima solutii",
+              "nu-te-opri-prima-solutie",
+              "nu_te_opri_prima_solutie",
+              "nuteopriprimasolutie"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 3",
+          "key_concepts_display": [
+            "euristică admisibilă",
+            "euristică consistentă",
+            "nu te opri prima solutie"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "IA_4_CSP",
+      "course_name": "Probleme de Satisfacere a Restricțiilor (CSP)",
+      "topics": [
+        "CSP",
+        "Backtracking",
+        "Forward Checking",
+        "MRV",
+        "Arc Consistency",
+        "Min-conflicts"
+      ],
+      "questions": [
+        {
+          "id": "csp_001",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "csp",
+          "question_display": "Ce este o problemă CSP (Constraint Satisfaction Problem)?",
+          "question_variations": [
+            "ce este csp",
+            "ce inseamna constraint satisfaction problem",
+            "explica csp",
+            "defineste problema csp",
+            "ce e o problema de satisfacere a restrictiilor",
+            "ce este o problema csp constraint satisfaction problem",
+            "ce e o problema csp constraint satisfaction problem",
+            "o problema csp constraint satisfaction problem ce este",
+            "o problema csp constraint satisfaction problem ce inseamna",
+            "explica o problema csp constraint satisfaction problem",
+            "defineste o problema csp constraint satisfaction problem",
+            "descrie o problema csp constraint satisfaction problem"
+          ],
+          "answer_display": "O problemă CSP (Constraint Satisfaction Problem) este definită prin: (1) variabile X₁, X₂, ..., Xₙ, (2) domenii D₁, D₂, ..., Dₙ cu valorile posibile pentru fiecare variabilă, (3) constrângeri care specifică combinațiile permise de valori. Soluția: o asignare completă de valori variabilelor astfel încât toate constrângerile sunt satisfăcute.",
+          "answer_normalized": "o problema csp constraint satisfaction problem este definita prin 1 variabile x₁ x₂ xₙ 2 domenii d₁ d₂ dₙ cu valorile posibile pentru fiecare variabila 3 constrangeri care specifica combinatiile permise de valori solutia o asignare completa de valori variabilelor astfel incat toate constrangerile sunt satisfacute",
+          "key_concepts": [
+            "variabile",
+            "domenii",
+            "constrangeri",
+            "asignare completa",
+            "satisfacute"
+          ],
+          "alternative_terms": {
+            "constrangeri": [
+              "conditii",
+              "constraints",
+              "constranger",
+              "constrangere",
+              "constrangeriul",
+              "limitari",
+              "restrictii"
+            ],
+            "domenii": [
+              "domain",
+              "domains",
+              "domeni",
+              "domeniiul",
+              "domeniu",
+              "multimea valorilor",
+              "valori posibile"
+            ],
+            "variabile": [
+              "necunoscute",
+              "var",
+              "variabila",
+              "variabileul",
+              "variabili",
+              "variables"
+            ],
+            "asignare completa": [
+              "asignare completaa",
+              "asignare complete",
+              "asignare-completa",
+              "asignare_completa",
+              "asignarecompleta",
+              "complete assignment",
+              "solutie completa",
+              "toate variabilele asignate"
+            ],
+            "satisfacute": [
+              "satisfacuteul",
+              "satisfacuti"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 4",
+          "key_concepts_display": [
+            "variabile",
+            "domenii",
+            "constrângeri",
+            "asignare completă",
+            "satisfăcute"
+          ]
+        },
+        {
+          "id": "csp_002",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "forward checking",
+          "question_display": "Ce este Forward Checking în CSP?",
+          "question_variations": [
+            "ce este forward checking",
+            "explica forward checking",
+            "cum functioneaza forward checking",
+            "fc csp ce este",
+            "ce este forward checking in csp",
+            "ce e forward checking in csp",
+            "forward checking in csp ce este",
+            "forward checking in csp ce inseamna",
+            "explica forward checking in csp",
+            "defineste forward checking in csp",
+            "descrie forward checking in csp"
+          ],
+          "answer_display": "Forward Checking este o tehnică de îmbunătățire a backtracking-ului în CSP. Când selectăm o valoare pentru o variabilă, eliminăm imediat valorile inconsistente din domeniile variabilelor neasignate conectate. Avantaj: detectează eșecul mai devreme (când un domeniu devine gol). Se aplică doar variabilelor direct conectate cu cea curentă.",
+          "answer_normalized": "forward checking este o tehnica de imbunatatire a backtracking ului in csp cand selectam o valoare pentru o variabila eliminam imediat valorile inconsistente din domeniile variabilelor neasignate conectate avantaj detecteaza esecul mai devreme cand un domeniu devine gol se aplica doar variabilelor direct conectate cu cea curenta",
+          "key_concepts": [
+            "elimina valori inconsistente",
+            "domenii neasignate",
+            "detecteaza esec devreme",
+            "domeniu gol"
+          ],
+          "alternative_terms": {
+            "forward checking": [
+              "fc",
+              "verificare inainte"
+            ],
+            "elimina valori inconsistente": [
+              "elimina valori inconsistenteul",
+              "elimina valori inconsistenti",
+              "elimina-valori-inconsistente",
+              "elimina_valori_inconsistente",
+              "eliminavaloriinconsistente"
+            ],
+            "domenii neasignate": [
+              "domenii neasignateul",
+              "domenii neasignati",
+              "domenii-neasignate",
+              "domenii_neasignate",
+              "domeniineasignate"
+            ],
+            "detecteaza esec devreme": [
+              "detecteaza esec devremeul",
+              "detecteaza esec devremi",
+              "detecteaza-esec-devreme",
+              "detecteaza_esec_devreme",
+              "detecteazaesecdevreme"
+            ],
+            "domeniu gol": [
+              "domain wipeout",
+              "domeniu golul",
+              "domeniu-gol",
+              "domeniu_gol",
+              "domeniugol",
+              "dwo",
+              "empty domain",
+              "fara valori"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 4",
+          "key_concepts_display": [
+            "elimina valori inconsistente",
+            "domenii neasignate",
+            "detectează eșec devreme",
+            "domeniu gol"
+          ]
+        },
+        {
+          "id": "csp_003",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "arc consistency",
+          "question_display": "Ce este Arc Consistency (consistența arcelor)?",
+          "question_variations": [
+            "ce este arc consistency",
+            "explica arc consistency",
+            "consistenta arcelor ce este",
+            "ac 3 ce este",
+            "cum functioneaza arc consistency",
+            "ce este arc consistency consistenta arcelor",
+            "ce e arc consistency consistenta arcelor",
+            "arc consistency consistenta arcelor ce este",
+            "arc consistency consistenta arcelor ce inseamna",
+            "explica arc consistency consistenta arcelor",
+            "defineste arc consistency consistenta arcelor",
+            "descrie arc consistency consistenta arcelor"
+          ],
+          "answer_display": "Arc Consistency este o formă de propagare a constrângerilor în CSP. Un arc X→Y este consistent dacă pentru fiecare valoare x din domeniul lui X există cel puțin o valoare y în domeniul lui Y care satisface constrângerea. Algoritmul AC-3 face toate arcele consistente, eliminând valori fără suport. Detectează eșecul mai devreme decât Forward Checking.",
+          "answer_normalized": "arc consistency este o forma de propagare a constrangerilor in csp un arc x→y este consistent daca pentru fiecare valoare x din domeniul lui x exista cel putin o valoare y in domeniul lui y care satisface constrangerea algoritmul ac 3 face toate arcele consistente eliminand valori fara suport detecteaza esecul mai devreme decat forward checking",
+          "key_concepts": [
+            "arc consistent",
+            "suport",
+            "propagare",
+            "elimina valori",
+            "ac 3"
+          ],
+          "alternative_terms": {
+            "arc consistency": [
+              "ac",
+              "consistenta arcelor"
+            ],
+            "arc consistent": [
+              "ac",
+              "arc consistency",
+              "arc consistentul",
+              "arc-consistent",
+              "arc_consistent",
+              "arcconsistent",
+              "consistenta arc"
+            ],
+            "suport": [
+              "suportul"
+            ],
+            "propagare": [
+              "propaga",
+              "propagand",
+              "propagarea",
+              "propagareul",
+              "propagari",
+              "propagat",
+              "propagation",
+              "propageaza",
+              "raspandire",
+              "transmitere"
+            ],
+            "elimina valori": [
+              "elimina valor",
+              "elimina valoriul",
+              "elimina-valori",
+              "elimina_valori",
+              "eliminavalori"
+            ],
+            "ac 3": [
+              "ac 3ul",
+              "ac-3",
+              "ac3",
+              "ac_3",
+              "algoritm ac3",
+              "arc consistency 3"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 4",
+          "key_concepts_display": [
+            "arc consistent",
+            "suport",
+            "propagare",
+            "elimină valori",
+            "AC-3"
+          ]
+        },
+        {
+          "id": "csp_004",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "mrv",
+          "question_display": "Ce este euristica MRV (Minimum Remaining Values)?",
+          "question_variations": [
+            "ce este mrv",
+            "minimum remaining values ce este",
+            "explica euristica mrv",
+            "cum functioneaza mrv",
+            "fail first heuristic",
+            "ce este euristica mrv minimum remaining values",
+            "ce e euristica mrv minimum remaining values",
+            "euristica mrv minimum remaining values ce este",
+            "euristica mrv minimum remaining values ce inseamna",
+            "explica euristica mrv minimum remaining values",
+            "defineste euristica mrv minimum remaining values",
+            "descrie euristica mrv minimum remaining values"
+          ],
+          "answer_display": "MRV (Minimum Remaining Values) este o euristică pentru alegerea variabilei de asignat în CSP. Alege variabila cu cele mai puține valori rămase în domeniu - cea mai constrânsă. Se numește și euristica \"fail-first\": dacă o variabilă va cauza eșec, mai bine să o descoperi devreme. Combinată cu Forward Checking, permite rezolvarea problemei 1000-regine.",
+          "answer_normalized": "mrv minimum remaining values este o euristica pentru alegerea variabilei de asignat in csp alege variabila cu cele mai putine valori ramase in domeniu cea mai constransa se numeste si euristica fail first daca o variabila va cauza esec mai bine sa o descoperi devreme combinata cu forward checking permite rezolvarea problemei 1000 regine",
+          "key_concepts": [
+            "cele mai putine valori",
+            "fail first",
+            "variabila constransa",
+            "1000 regine"
+          ],
+          "alternative_terms": {
+            "mrv": [
+              "minimum remaining values",
+              "fail first"
+            ],
+            "cele mai putine valori": [
+              "cele mai putine valor",
+              "cele mai putine valoriul",
+              "cele-mai-putine-valori",
+              "cele_mai_putine_valori",
+              "celemaiputinevalori"
+            ],
+            "fail first": [
+              "fail firstul",
+              "fail-first",
+              "fail_first",
+              "failfirst",
+              "minimum remaining values",
+              "mrv",
+              "variabila cea mai constransa"
+            ],
+            "variabila constransa": [
+              "cea mai constransa variabila",
+              "most constrained",
+              "mrv",
+              "variabila constransaa",
+              "variabila constranse",
+              "variabila-constransa",
+              "variabila_constransa",
+              "variabilaconstransa"
+            ],
+            "1000 regine": [
+              "1000 regineul",
+              "1000 regini",
+              "1000-regine",
+              "1000_regine",
+              "1000regine"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 4",
+          "key_concepts_display": [
+            "cele mai puține valori",
+            "fail first",
+            "variabilă constrânsă",
+            "1000 regine"
+          ]
+        },
+        {
+          "id": "csp_005",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "lcv",
+          "question_display": "Ce este euristica Least Constraining Value?",
+          "question_variations": [
+            "ce este lcv",
+            "least constraining value ce este",
+            "explica lcv",
+            "cum alegi valoarea in csp",
+            "ce este euristica least constraining value",
+            "ce e euristica least constraining value",
+            "euristica least constraining value ce este",
+            "euristica least constraining value ce inseamna",
+            "explica euristica least constraining value",
+            "defineste euristica least constraining value",
+            "descrie euristica least constraining value",
+            "ce este euristica least"
+          ],
+          "answer_display": "Least Constraining Value (LCV) este o euristică pentru alegerea valorii de atribuit în CSP. Alege valoarea care elimină cele mai puține opțiuni din domeniile variabilelor vecine - cea mai puțin constrângătoare. Ideea: lasă maximă flexibilitate pentru variabilele rămase. Opusă lui MRV care e pentru variabile.",
+          "answer_normalized": "least constraining value lcv este o euristica pentru alegerea valorii de atribuit in csp alege valoarea care elimina cele mai putine optiuni din domeniile variabilelor vecine cea mai putin constrangatoare ideea lasa maxima flexibilitate pentru variabilele ramase opusa lui mrv care e pentru variabile",
+          "key_concepts": [
+            "elimina putine optiuni",
+            "flexibilitate",
+            "alegere valoare",
+            "opusa mrv"
+          ],
+          "alternative_terms": {
+            "lcv": [
+              "least constraining value",
+              "valoare minimconstrangatoare"
+            ],
+            "elimina putine optiuni": [
+              "elimina putine optiun",
+              "elimina putine optiuniul",
+              "elimina-putine-optiuni",
+              "elimina_putine_optiuni",
+              "eliminaputineoptiuni"
+            ],
+            "flexibilitate": [
+              "flexibilitateul",
+              "flexibilitati"
+            ],
+            "alegere valoare": [
+              "alegere valoa",
+              "alegere valoand",
+              "alegere valoareul",
+              "alegere valoari",
+              "alegere valoat",
+              "alegere valoeaza",
+              "alegere-valoare",
+              "alegere_valoare",
+              "alegerevaloare"
+            ],
+            "opusa mrv": [
+              "opusa mrvul",
+              "opusa-mrv",
+              "opusa_mrv",
+              "opusamrv"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 4",
+          "key_concepts_display": [
+            "elimină puține opțiuni",
+            "flexibilitate",
+            "alegere valoare",
+            "opusă MRV"
+          ]
+        },
+        {
+          "id": "csp_006",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "min conflicts",
+          "question_display": "Ce este euristica Min-Conflicts?",
+          "question_variations": [
+            "ce este min conflicts",
+            "explica min conflicts",
+            "cum functioneaza min conflicts",
+            "cautare locala csp",
+            "ce este euristica min conflicts",
+            "ce e euristica min conflicts",
+            "euristica min conflicts ce este",
+            "euristica min conflicts ce inseamna",
+            "explica euristica min conflicts",
+            "defineste euristica min conflicts",
+            "descrie euristica min conflicts",
+            "ce este euristica min"
+          ],
+          "answer_display": "Min-Conflicts este o euristică de căutare locală pentru CSP. Pornește cu o asignare completă (posibil invalidă), apoi iterativ: (1) alege aleatoriu o variabilă conflictuală, (2) schimbă valoarea cu cea care minimizează numărul de conflicte. Foarte eficientă pentru probleme mari (ex: n-regine cu n mare). Poate rămâne blocat în optime locale.",
+          "answer_normalized": "min conflicts este o euristica de cautare locala pentru csp porneste cu o asignare completa posibil invalida apoi iterativ 1 alege aleatoriu o variabila conflictuala 2 schimba valoarea cu cea care minimizeaza numarul de conflicte foarte eficienta pentru probleme mari ex n regine cu n mare poate ramane blocat in optime locale",
+          "key_concepts": [
+            "cautare locala",
+            "asignare completa",
+            "variabila conflictuala",
+            "minimizeaza conflicte"
+          ],
+          "alternative_terms": {
+            "cautare locala": [
+              "cautare localaa",
+              "cautare locale",
+              "cautare-locala",
+              "cautare_locala",
+              "cautarelocala",
+              "cautari locale",
+              "hill climbing",
+              "local search"
+            ],
+            "asignare completa": [
+              "asignare completaa",
+              "asignare complete",
+              "asignare-completa",
+              "asignare_completa",
+              "asignarecompleta",
+              "complete assignment",
+              "solutie completa",
+              "toate variabilele asignate"
+            ],
+            "variabila conflictuala": [
+              "variabila conflictualaa",
+              "variabila conflictuale",
+              "variabila-conflictuala",
+              "variabila_conflictuala",
+              "variabilaconflictuala"
+            ],
+            "minimizeaza conflicte": [
+              "conflicte minime",
+              "min conflicts",
+              "min-conflicts",
+              "minimizeaza conflicteul",
+              "minimizeaza conflicti",
+              "minimizeaza-conflicte",
+              "minimizeaza_conflicte",
+              "minimizeazaconflicte"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 4",
+          "key_concepts_display": [
+            "căutare locală",
+            "asignare completă",
+            "variabilă conflictuală",
+            "minimizează conflicte"
+          ]
+        },
+        {
+          "id": "csp_007",
+          "type": "comparison",
+          "difficulty": "greu",
+          "topic": "fc vs ac",
+          "question_display": "Care este diferența dintre Forward Checking și Arc Consistency?",
+          "question_variations": [
+            "diferenta fc ac",
+            "forward checking vs arc consistency",
+            "fc sau ac care e mai bun",
+            "compara fc cu ac",
+            "care este diferenta dintre forward checking si arc consistency",
+            "care e diferenta dintre forward checking si arc consistency",
+            "diferenta dintre forward checking si arc consistency care este",
+            "spune diferenta dintre forward checking si arc consistency",
+            "diferenta dintre forward checking si arc consistency",
+            "dintre forward checking si arc consistency diferente",
+            "compara dintre forward checking si arc consistency",
+            "care este diferenta dintre"
+          ],
+          "answer_display": "Diferențe FC vs AC: (1) Scopul propagării: FC propagă doar de la variabila curentă la vecini, AC propagă între toate perechile; (2) Când detectează inconsistența: AC detectează mai devreme; (3) Complexitate: AC e O(n²d³) sau O(n²d²), FC e mai rapid per pas; (4) Completitudine: AC elimină mai multe valori. AC detectează eșecul mai devreme dar e mai costisitor.",
+          "answer_normalized": "diferente fc vs ac 1 scopul propagarii fc propaga doar de la variabila curenta la vecini ac propaga intre toate perechile 2 cand detecteaza inconsistenta ac detecteaza mai devreme 3 complexitate ac e o n²d³ sau o n²d² fc e mai rapid per pas 4 completitudine ac elimina mai multe valori ac detecteaza esecul mai devreme dar e mai costisitor",
+          "key_concepts": [
+            "propagare locala vs globala",
+            "detectare esec",
+            "complexitate",
+            "completitudine"
+          ],
+          "alternative_terms": {
+            "propagare locala vs globala": [
+              "propagare locala vs globalaa",
+              "propagare locala vs globale",
+              "propagare-locala-vs-globala",
+              "propagare_locala_vs_globala",
+              "propagarelocalavsglobala"
+            ],
+            "detectare esec": [
+              "detectare esecul",
+              "detectare-esec",
+              "detectare_esec",
+              "detectareesec"
+            ],
+            "complexitate": [
+              "complexitateul",
+              "complexitati",
+              "complexity",
+              "cost computational",
+              "eficienta"
+            ],
+            "completitudine": [
+              "completitudineul",
+              "completitudini"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 4",
+          "key_concepts_display": [
+            "propagare locala vs globala",
+            "detectare eșec",
+            "complexitate",
+            "completitudine"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "IA_5_GameTheory",
+      "course_name": "Teoria Jocurilor",
+      "topics": [
+        "MINIMAX",
+        "Alpha-Beta",
+        "Nash",
+        "Strategii dominante",
+        "Monte Carlo"
+      ],
+      "questions": [
+        {
+          "id": "gt_001",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "jocuri",
+          "question_display": "Ce este un joc în contextul Inteligenței Artificiale?",
+          "question_variations": [
+            "ce este un joc in ia",
+            "defineste joc ia",
+            "ce caracteristici are un joc",
+            "cum definim un joc ai",
+            "ce este un joc in contextul inteligentei artificiale",
+            "ce e un joc in contextul inteligentei artificiale",
+            "un joc in contextul inteligentei artificiale ce este",
+            "un joc in contextul inteligentei artificiale ce inseamna",
+            "explica un joc in contextul inteligentei artificiale",
+            "defineste un joc in contextul inteligentei artificiale",
+            "descrie un joc in contextul inteligentei artificiale",
+            "ce este un joc"
+          ],
+          "answer_display": "Un joc în AI este o problemă de căutare adversarială - o problemă de decizie interactivă unde: soluția nu este construită exclusiv de o singură strategie, nu toate stările finale sunt dezirabile. Un joc are: stare de pornire, cel puțin o stare finală, obiective pentru fiecare jucător, reguli, cel puțin două surse care determină schimbări de stare.",
+          "answer_normalized": "un joc in ai este o problema de cautare adversariala o problema de decizie interactiva unde solutia nu este construita exclusiv de o singura strategie nu toate starile finale sunt dezirabile un joc are stare de pornire cel putin o stare finala obiective pentru fiecare jucator reguli cel putin doua surse care determina schimbari de stare",
+          "key_concepts": [
+            "adversarial",
+            "decizie interactiva",
+            "stare initiala",
+            "stare finala",
+            "obiective",
+            "reguli"
+          ],
+          "alternative_terms": {
+            "adversarial": [
+              "adversar",
+              "adversarialul",
+              "competitiv",
+              "joc cu doi jucatori",
+              "oponent"
+            ],
+            "decizie interactiva": [
+              "decizie interactivaa",
+              "decizie interactive",
+              "decizie-interactiva",
+              "decizie_interactiva",
+              "decizieinteractiva"
+            ],
+            "stare initiala": [
+              "initial state",
+              "stare de pornire",
+              "stare initialaa",
+              "stare initiale",
+              "stare-initiala",
+              "stare_initiala",
+              "stareinitiala",
+              "start"
+            ],
+            "stare finala": [
+              "goal state",
+              "scop",
+              "stare finalaa",
+              "stare finale",
+              "stare obiectiv",
+              "stare-finala",
+              "stare_finala",
+              "starefinala"
+            ],
+            "obiective": [
+              "obiectiveul",
+              "obiectivi"
+            ],
+            "reguli": [
+              "regul",
+              "reguliul"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 5",
+          "key_concepts_display": [
+            "adversarial",
+            "decizie interactivă",
+            "stare inițială",
+            "stare finală",
+            "obiective",
+            "reguli"
+          ]
+        },
+        {
+          "id": "gt_002",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "minimax",
+          "question_display": "Ce este strategia MINIMAX?",
+          "question_variations": [
+            "ce este minimax",
+            "explica minimax",
+            "cum functioneaza minimax",
+            "strategia minimax ce este",
+            "algoritm minimax",
+            "ce este strategia minimax",
+            "ce e strategia minimax",
+            "strategia minimax ce inseamna",
+            "explica strategia minimax",
+            "defineste strategia minimax",
+            "descrie strategia minimax"
+          ],
+          "answer_display": "MINIMAX este o strategie pentru jocuri cu sumă zero cu doi jucători. Presupune că oponentul joacă optim și alege mutarea care minimizează pierderea maximă posibilă. Algoritm: (1) construiește arborele de joc până la o adâncime, (2) evaluează frunzele cu o euristică, (3) propagă valorile în sus: MAX alege maximul, MIN alege minimul. Complexitate: O(b^d).",
+          "answer_normalized": "minimax este o strategie pentru jocuri cu suma zero cu doi jucatori presupune ca oponentul joaca optim si alege mutarea care minimizeaza pierderea maxima posibila algoritm 1 construieste arborele de joc pana la o adancime 2 evalueaza frunzele cu o euristica 3 propaga valorile in sus max alege maximul min alege minimul complexitate o b^d",
+          "key_concepts": [
+            "suma zero",
+            "oponent optim",
+            "max",
+            "min",
+            "propagare",
+            "adancime"
+          ],
+          "alternative_terms": {
+            "minimax": [
+              "minimax",
+              "min max"
+            ],
+            "suma zero": [
+              "ceea ce castiga unul pierde celalalt",
+              "suma nula",
+              "suma zeroul",
+              "suma-zero",
+              "suma_zero",
+              "sumazero",
+              "zero sum"
+            ],
+            "oponent optim": [
+              "adversar perfect",
+              "jucator rational",
+              "oponent optimul",
+              "oponent-optim",
+              "oponent_optim",
+              "oponentoptim",
+              "optimal opponent"
+            ],
+            "max": [
+              "jucatorul max",
+              "maximizator",
+              "maximizeaza",
+              "maxul"
+            ],
+            "min": [
+              "jucatorul min",
+              "minimizator",
+              "minimizeaza",
+              "minul"
+            ],
+            "propagare": [
+              "propaga",
+              "propagand",
+              "propagarea",
+              "propagareul",
+              "propagari",
+              "propagat",
+              "propagation",
+              "propageaza",
+              "raspandire",
+              "transmitere"
+            ],
+            "adancime": [
+              "adancimea",
+              "adancimeul",
+              "adancimi",
+              "depth",
+              "nivel",
+              "nivel adancime",
+              "profunzime"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 5",
+          "key_concepts_display": [
+            "sumă zero",
+            "oponent optim",
+            "MAX",
+            "MIN",
+            "propagare",
+            "adâncime"
+          ]
+        },
+        {
+          "id": "gt_003",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "alpha beta",
+          "question_display": "Ce este optimizarea Alpha-Beta?",
+          "question_variations": [
+            "ce este alpha beta",
+            "explica alpha beta pruning",
+            "cum functioneaza alpha beta",
+            "alpha beta ce este",
+            "optimizare minimax alpha beta",
+            "ce este optimizarea alpha beta",
+            "ce e optimizarea alpha beta",
+            "optimizarea alpha beta ce este",
+            "optimizarea alpha beta ce inseamna",
+            "explica optimizarea alpha beta",
+            "defineste optimizarea alpha beta",
+            "descrie optimizarea alpha beta"
+          ],
+          "answer_display": "Alpha-Beta este o optimizare a MINIMAX care elimină ramuri care nu pot influența decizia finală. Păstrează două valori: alpha (cel mai bun scor garantat pentru MAX) și beta (cel mai bun pentru MIN). Dacă alpha ≥ beta, oprește explorarea (tăiere). Nu afectează rezultatul, doar reduce nodurile evaluate. Complexitate optimă: O(b^(d/2)).",
+          "answer_normalized": "alpha beta este o optimizare a minimax care elimina ramuri care nu pot influenta decizia finala pastreaza doua valori alpha cel mai bun scor garantat pentru max si beta cel mai bun pentru min daca alpha ≥ beta opreste explorarea taiere nu afecteaza rezultatul doar reduce nodurile evaluate complexitate optima o b^ d/2",
+          "key_concepts": [
+            "taiere ramuri",
+            "alpha",
+            "beta",
+            "α ≥ β",
+            "nu afecteaza rezultatul"
+          ],
+          "alternative_terms": {
+            "alpha beta": [
+              "alpha beta pruning",
+              "α β"
+            ],
+            "taiere ramuri": [
+              "branch cutting",
+              "eliminare ramuri",
+              "pruning",
+              "taiere",
+              "taiere ramur",
+              "taiere ramuriul",
+              "taiere-ramuri",
+              "taiere_ramuri",
+              "taiereramuri"
+            ],
+            "alpha": [
+              "alfa",
+              "alphaa",
+              "alphe",
+              "cea mai buna pentru max",
+              "α"
+            ],
+            "beta": [
+              "betaa",
+              "bete",
+              "cea mai buna pentru min",
+              "β"
+            ],
+            "α ≥ β": [
+              "α ≥ βul",
+              "α-≥-β",
+              "α_≥_β",
+              "α≥β"
+            ],
+            "nu afecteaza rezultatul": [
+              "nu afecteaza rezultat",
+              "nu-afecteaza-rezultatul",
+              "nu_afecteaza_rezultatul",
+              "nuafecteazarezultatul"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 5",
+          "key_concepts_display": [
+            "tăiere ramuri",
+            "α (alpha)",
+            "β (beta)",
+            "α ≥ β",
+            "nu afecteaza rezultatul"
+          ]
+        },
+        {
+          "id": "gt_004",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "nash",
+          "question_display": "Ce este un echilibru Nash?",
+          "question_variations": [
+            "ce este echilibru nash",
+            "explica echilibrul nash",
+            "defineste nash equilibrium",
+            "ce inseamna echilibru nash",
+            "nash equilibrium ce este",
+            "ce este un echilibru nash",
+            "ce e un echilibru nash",
+            "un echilibru nash ce este",
+            "un echilibru nash ce inseamna",
+            "explica un echilibru nash",
+            "defineste un echilibru nash",
+            "descrie un echilibru nash"
+          ],
+          "answer_display": "Un echilibru Nash este o combinație de strategii (una pentru fiecare jucător) din care niciun jucător nu are motivație să devieze unilateral. La echilibru, fiecare jucător face cel mai bine posibil dat fiind ce fac ceilalți. Teorema Nash: orice joc finit are cel puțin un echilibru Nash (posibil în strategii mixte).",
+          "answer_normalized": "un echilibru nash este o combinatie de strategii una pentru fiecare jucator din care niciun jucator nu are motivatie sa devieze unilateral la echilibru fiecare jucator face cel mai bine posibil dat fiind ce fac ceilalti teorema nash orice joc finit are cel putin un echilibru nash posibil in strategii mixte",
+          "key_concepts": [
+            "niciun jucator nu deviaza",
+            "cel mai bine posibil",
+            "strategii mixte",
+            "exista mereu"
+          ],
+          "alternative_terms": {
+            "echilibru": [
+              "equilibrium",
+              "optim"
+            ],
+            "niciun jucator nu deviaza": [
+              "niciun jucator nu deviazaa",
+              "niciun jucator nu deviaze",
+              "niciun-jucator-nu-deviaza",
+              "niciun_jucator_nu_deviaza",
+              "niciunjucatornudeviaza"
+            ],
+            "cel mai bine posibil": [
+              "cel mai bine posibilul",
+              "cel-mai-bine-posibil",
+              "cel_mai_bine_posibil",
+              "celmaibineposibil"
+            ],
+            "strategii mixte": [
+              "strategii mixteul",
+              "strategii mixti",
+              "strategii-mixte",
+              "strategii_mixte",
+              "strategiimixte"
+            ],
+            "exista mereu": [
+              "exista mereul",
+              "exista mereuul",
+              "exista-mereu",
+              "exista_mereu",
+              "existamereu"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 5",
+          "key_concepts_display": [
+            "niciun jucator nu deviaza",
+            "cel mai bine posibil",
+            "strategii mixte",
+            "există mereu"
+          ]
+        },
+        {
+          "id": "gt_005",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "strategii dominante",
+          "question_display": "Ce este o strategie dominantă?",
+          "question_variations": [
+            "ce este strategie dominanta",
+            "explica strategie dominanta",
+            "strategie strict dominanta ce este",
+            "diferenta dominanta strict dominanta",
+            "ce este o strategie dominanta",
+            "ce e o strategie dominanta",
+            "o strategie dominanta ce este",
+            "o strategie dominanta ce inseamna",
+            "explica o strategie dominanta",
+            "defineste o strategie dominanta",
+            "descrie o strategie dominanta",
+            "ce este o strategie"
+          ],
+          "answer_display": "O strategie este dominantă dacă oferă întotdeauna câștiguri cel puțin la fel de bune ca orice altă strategie, indiferent ce face oponentul. Strict dominantă: câștigurile sunt întotdeauna mai bune (nu doar egale). Slab dominantă: există cazuri cu câștiguri egale. O strategie strict dominantă este întotdeauna un echilibru Nash.",
+          "answer_normalized": "o strategie este dominanta daca ofera intotdeauna castiguri cel putin la fel de bune ca orice alta strategie indiferent ce face oponentul strict dominanta castigurile sunt intotdeauna mai bune nu doar egale slab dominanta exista cazuri cu castiguri egale o strategie strict dominanta este intotdeauna un echilibru nash",
+          "key_concepts": [
+            "intotdeauna mai buna",
+            "indiferent de oponent",
+            "strict vs slab",
+            "echilibru nash"
+          ],
+          "alternative_terms": {
+            "dominanta": [
+              "dominata",
+              "dominant"
+            ],
+            "intotdeauna mai buna": [
+              "intotdeauna mai bunaa",
+              "intotdeauna mai bune",
+              "intotdeauna-mai-buna",
+              "intotdeauna_mai_buna",
+              "intotdeaunamaibuna"
+            ],
+            "indiferent de oponent": [
+              "indiferent de oponentul",
+              "indiferent-de-oponent",
+              "indiferent_de_oponent",
+              "indiferentdeoponent"
+            ],
+            "strict vs slab": [
+              "strict vs slabul",
+              "strict-vs-slab",
+              "strict_vs_slab",
+              "strictvsslab"
+            ],
+            "echilibru nash": [
+              "echilibru nashul",
+              "echilibru-nash",
+              "echilibru_nash",
+              "echilibrul nash",
+              "echilibrunash",
+              "equilibru",
+              "nash",
+              "nash equilibrium"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 5",
+          "key_concepts_display": [
+            "intotdeauna mai buna",
+            "indiferent de oponent",
+            "strict vs slab",
+            "echilibru Nash"
+          ]
+        },
+        {
+          "id": "gt_006",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "pareto",
+          "question_display": "Ce înseamnă optimalitate Pareto?",
+          "question_variations": [
+            "ce este pareto optimal",
+            "explica optimalitate pareto",
+            "pareto ce inseamna",
+            "eficienta pareto",
+            "ce inseamna optimalitate pareto",
+            "ce e optimalitate pareto",
+            "optimalitate pareto ce inseamna",
+            "defineste optimalitate pareto"
+          ],
+          "answer_display": "O situație este Pareto optimală dacă nu se poate îmbunătăți câștigul unui jucător fără a diminua câștigul altui jucător. Cu alte cuvinte, nu există o alternativă strict mai bună pentru toți. Atenție: un echilibru Nash nu este neapărat Pareto optimal (exemplu: Dilema Prizonierului).",
+          "answer_normalized": "o situatie este pareto optimala daca nu se poate imbunatati castigul unui jucator fara a diminua castigul altui jucator cu alte cuvinte nu exista o alternativa strict mai buna pentru toti atentie un echilibru nash nu este neaparat pareto optimal exemplu dilema prizonierului",
+          "key_concepts": [
+            "nu se poate imbunatati fara a diminua",
+            "strict mai buna pentru toti",
+            "nash ≠ pareto"
+          ],
+          "alternative_terms": {
+            "nu se poate imbunatati fara a diminua": [
+              "nu se poate imbunatati fara a diminuaa",
+              "nu se poate imbunatati fara a diminue",
+              "nu-se-poate-imbunatati-fara-a-diminua",
+              "nu_se_poate_imbunatati_fara_a_diminua",
+              "nusepoateimbunatatifaraadiminua"
+            ],
+            "strict mai buna pentru toti": [
+              "strict mai buna pentru tot",
+              "strict mai buna pentru totiul",
+              "strict-mai-buna-pentru-toti",
+              "strict_mai_buna_pentru_toti",
+              "strictmaibunapentrutoti"
+            ],
+            "nash ≠ pareto": [
+              "nash ≠ paretoul",
+              "nash-≠-pareto",
+              "nash_≠_pareto",
+              "nash≠pareto"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs 5",
+          "key_concepts_display": [
+            "nu se poate imbunatati fara a diminua",
+            "strict mai bună pentru toți",
+            "Nash ≠ Pareto"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "IA_6_MDP_RL",
+      "course_name": "Procese de Decizie Markov și Reinforcement Learning",
+      "topics": [
+        "MDP",
+        "Value Iteration",
+        "Policy Iteration",
+        "Q-Learning",
+        "TD Learning"
+      ],
+      "questions": [
+        {
+          "id": "mdp_001",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "mdp",
+          "question_display": "Ce este un Proces de Decizie Markov (MDP)?",
+          "question_variations": [
+            "ce este mdp",
+            "explica mdp",
+            "ce inseamna proces decizie markov",
+            "markov decision process ce este",
+            "defineste mdp",
+            "ce este un proces de decizie markov mdp",
+            "ce e un proces de decizie markov mdp",
+            "un proces de decizie markov mdp ce este",
+            "un proces de decizie markov mdp ce inseamna",
+            "explica un proces de decizie markov mdp",
+            "defineste un proces de decizie markov mdp",
+            "descrie un proces de decizie markov mdp"
+          ],
+          "answer_display": "Un MDP (Markov Decision Process) este un model matematic pentru decizii secvențiale într-un mediu stochastic. Componente: (1) mulțime de stări S, (2) mulțime de acțiuni A, (3) model de tranziții P(s'|s,a), (4) funcție de recompensă R(s). Proprietatea Markov: starea viitoare depinde doar de starea curentă și acțiune, nu de istoric. Soluția: o politică π(s) care spune ce acțiune să faci în fiecare stare.",
+          "answer_normalized": "un mdp markov decision process este un model matematic pentru decizii secventiale intr un mediu stochastic componente 1 multime de stari s 2 multime de actiuni a 3 model de tranzitii p s |s a 4 functie de recompensa r s proprietatea markov starea viitoare depinde doar de starea curenta si actiune nu de istoric solutia o politica π s care spune ce actiune sa faci in fiecare stare",
+          "key_concepts": [
+            "stari",
+            "actiuni",
+            "tranzitii",
+            "recompensa",
+            "proprietatea markov",
+            "politica"
+          ],
+          "alternative_terms": {
+            "mdp": [
+              "markov decision process",
+              "proces decizie markov"
+            ],
+            "stari": [
+              "configuratii",
+              "situatii",
+              "star",
+              "stare",
+              "stariul",
+              "states"
+            ],
+            "actiuni": [
+              "actions",
+              "actiun",
+              "actiune",
+              "actiuniul",
+              "decizii",
+              "miscari"
+            ],
+            "tranzitii": [
+              "schimbari stare",
+              "transitions",
+              "tranziti",
+              "tranzitie",
+              "tranzitiiul",
+              "treceri"
+            ],
+            "recompensa": [
+              "bonus",
+              "premiu",
+              "r",
+              "rasplata",
+              "recompensaa",
+              "recompensand",
+              "recompensare",
+              "recompense",
+              "recompenseaza",
+              "reward"
+            ],
+            "proprietatea markov": [
+              "proprietatea markovul",
+              "proprietatea-markov",
+              "proprietatea_markov",
+              "proprietateamarkov"
+            ],
+            "politica": [
+              "pi",
+              "plan",
+              "plan actiuni",
+              "planul",
+              "policy",
+              "politicaa",
+              "strategia",
+              "strategie",
+              "π"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs MDP",
+          "key_concepts_display": [
+            "stări",
+            "acțiuni",
+            "tranziții",
+            "recompensă",
+            "proprietatea Markov",
+            "politică"
+          ]
+        },
+        {
+          "id": "mdp_002",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "utilitate",
+          "question_display": "Ce este utilitatea unei stări în MDP?",
+          "question_variations": [
+            "ce este utilitatea starii",
+            "explica utilitate mdp",
+            "diferenta recompensa utilitate",
+            "utility vs reward",
+            "ce este utilitatea unei stari in mdp",
+            "ce e utilitatea unei stari in mdp",
+            "utilitatea unei stari in mdp ce este",
+            "utilitatea unei stari in mdp ce inseamna",
+            "explica utilitatea unei stari in mdp",
+            "defineste utilitatea unei stari in mdp",
+            "descrie utilitatea unei stari in mdp",
+            "ce este utilitatea unei"
+          ],
+          "answer_display": "Utilitatea U(s) este câștigul total așteptat pornind din starea s și urmând politica optimă. Diferă de recompensă: recompensa R(s) e câștigul imediat, utilitatea e câștigul pe termen lung. Formula cu discount: U(s) = R(s) + γ·R(s₁) + γ²·R(s₂) + ... unde γ ∈ [0,1] este factorul de discount care face recompensele viitoare să conteze mai puțin.",
+          "answer_normalized": "utilitatea u s este castigul total asteptat pornind din starea s si urmand politica optima difera de recompensa recompensa r s e castigul imediat utilitatea e castigul pe termen lung formula cu discount u s = r s + γ·r s₁ + γ²·r s₂ + unde γ ∈ 0 1 este factorul de discount care face recompensele viitoare sa conteze mai putin",
+          "key_concepts": [
+            "castig total",
+            "termen lung",
+            "discount",
+            "γ",
+            "recompensa vs utilitate"
+          ],
+          "alternative_terms": {
+            "utilitate": [
+              "utility",
+              "valoare"
+            ],
+            "discount": [
+              "actualizare",
+              "atenuare",
+              "discountare",
+              "discountul",
+              "factor discount",
+              "g",
+              "gamma",
+              "reducere viitor",
+              "γ"
+            ],
+            "castig total": [
+              "castig totalul",
+              "castig-total",
+              "castig_total",
+              "castigtotal"
+            ],
+            "termen lung": [
+              "long term",
+              "pe termen lung",
+              "termen lungul",
+              "termen-lung",
+              "termen_lung",
+              "termenlung",
+              "viitor"
+            ],
+            "γ": [
+              "discount factor",
+              "factor discount",
+              "gama",
+              "gamma",
+              "γul"
+            ],
+            "recompensa vs utilitate": [
+              "recompensa vs utilitateul",
+              "recompensa vs utilitati",
+              "recompensa-vs-utilitate",
+              "recompensa_vs_utilitate",
+              "recompensavsutilitate"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs MDP",
+          "key_concepts_display": [
+            "câștig total",
+            "termen lung",
+            "discount (γ)",
+            "γ (gamma)",
+            "recompensa vs utilitate"
+          ]
+        },
+        {
+          "id": "mdp_003",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "bellman",
+          "question_display": "Ce este ecuația Bellman?",
+          "question_variations": [
+            "ce este ecuatia bellman",
+            "explica bellman equation",
+            "formula bellman",
+            "bellman ce este",
+            "ce e ecuatia bellman",
+            "ecuatia bellman ce este",
+            "ecuatia bellman ce inseamna",
+            "explica ecuatia bellman",
+            "defineste ecuatia bellman",
+            "descrie ecuatia bellman"
+          ],
+          "answer_display": "Ecuația Bellman exprimă relația recursivă între utilitatea unei stări și utilitățile stărilor succesoare: U(s) = R(s) + γ · max_a Σ P(s'|s,a) · U(s'). Interpretare: utilitatea = recompensa imediată + utilitatea viitoare așteptată maximizată. Stă la baza algoritmilor Value Iteration și Policy Iteration.",
+          "answer_normalized": "ecuatia bellman exprima relatia recursiva intre utilitatea unei stari si utilitatile starilor succesoare u s = r s + γ · max_a σ p s |s a · u s interpretare utilitatea = recompensa imediata + utilitatea viitoare asteptata maximizata sta la baza algoritmilor value iteration si policy iteration",
+          "key_concepts": [
+            "recursiva",
+            "recompensa + utilitate viitoare",
+            "maximizare",
+            "baza vi si pi"
+          ],
+          "alternative_terms": {
+            "bellman": [
+              "bellman equation",
+              "ecuatia optimalitatii"
+            ],
+            "recursiva": [
+              "recursivaa",
+              "recursive"
+            ],
+            "recompensa + utilitate viitoare": [
+              "recompensa + utilitate viitoa",
+              "recompensa + utilitate viitoand",
+              "recompensa + utilitate viitoareul",
+              "recompensa + utilitate viitoari",
+              "recompensa + utilitate viitoat",
+              "recompensa + utilitate viitoeaza",
+              "recompensa+utilitateviitoare",
+              "recompensa-+-utilitate-viitoare",
+              "recompensa_+_utilitate_viitoare"
+            ],
+            "maximizare": [
+              "maximiza",
+              "maximizand",
+              "maximizareul",
+              "maximizari",
+              "maximizat",
+              "maximizeaza"
+            ],
+            "baza vi si pi": [
+              "baza vi si p",
+              "baza vi si piul",
+              "baza-vi-si-pi",
+              "baza_vi_si_pi",
+              "bazavisipi"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs MDP",
+          "key_concepts_display": [
+            "recursivă",
+            "recompensa + utilitate viitoare",
+            "maximizare",
+            "baza VI și PI"
+          ]
+        },
+        {
+          "id": "mdp_004",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "value iteration",
+          "question_display": "Ce este algoritmul Value Iteration?",
+          "question_variations": [
+            "ce este value iteration",
+            "explica value iteration",
+            "cum functioneaza value iteration",
+            "iterarea valorilor ce este",
+            "ce este algoritmul value iteration",
+            "ce e algoritmul value iteration",
+            "algoritmul value iteration ce este",
+            "algoritmul value iteration ce inseamna",
+            "explica algoritmul value iteration",
+            "defineste algoritmul value iteration",
+            "descrie algoritmul value iteration",
+            "ce este algoritmul value"
+          ],
+          "answer_display": "Value Iteration calculează utilitățile optime iterativ folosind ecuația Bellman. Algoritm: (1) inițializează U(s) arbitrar, (2) repetă pentru fiecare stare: U(s) ← R(s) + γ·max_a Σ P(s'|s,a)·U(s'), (3) continuă până la convergență. La final, extrage politica: π(s) = argmax_a Σ P(s'|s,a)·U(s'). Complexitate: O(S²A) per iterație.",
+          "answer_normalized": "value iteration calculeaza utilitatile optime iterativ folosind ecuatia bellman algoritm 1 initializeaza u s arbitrar 2 repeta pentru fiecare stare u s ← r s + γ·max_a σ p s |s a ·u s 3 continua pana la convergenta la final extrage politica π s = argmax_a σ p s |s a ·u s complexitate o s²a per iteratie",
+          "key_concepts": [
+            "iterativ",
+            "ecuatia bellman",
+            "convergenta",
+            "extrage politica la final"
+          ],
+          "alternative_terms": {
+            "value iteration": [
+              "vi",
+              "iterarea valorilor"
+            ],
+            "iterativ": [
+              "iteratie",
+              "iteratii",
+              "iterativul",
+              "pas cu pas",
+              "repetitiv"
+            ],
+            "ecuatia bellman": [
+              "bellman",
+              "bellman equation",
+              "ecuatia bellmanul",
+              "ecuatia-bellman",
+              "ecuatia_bellman",
+              "ecuatiabellman",
+              "ecuatie recurenta"
+            ],
+            "convergenta": [
+              "ajunge la optim",
+              "converge",
+              "convergentaa",
+              "convergente",
+              "convergere",
+              "stabilizare"
+            ],
+            "extrage politica la final": [
+              "extrage politica la finalul",
+              "extrage-politica-la-final",
+              "extrage_politica_la_final",
+              "extragepoliticalafinal"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs MDP",
+          "key_concepts_display": [
+            "iterativ",
+            "ecuația Bellman",
+            "convergență",
+            "extrage politică la final"
+          ]
+        },
+        {
+          "id": "mdp_005",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "policy iteration",
+          "question_display": "Ce este algoritmul Policy Iteration?",
+          "question_variations": [
+            "ce este policy iteration",
+            "explica policy iteration",
+            "cum functioneaza policy iteration",
+            "iterarea politicii ce este",
+            "ce este algoritmul policy iteration",
+            "ce e algoritmul policy iteration",
+            "algoritmul policy iteration ce este",
+            "algoritmul policy iteration ce inseamna",
+            "explica algoritmul policy iteration",
+            "defineste algoritmul policy iteration",
+            "descrie algoritmul policy iteration",
+            "ce este algoritmul policy"
+          ],
+          "answer_display": "Policy Iteration alternează două etape: (1) Policy Evaluation - calculează U^π pentru politica curentă rezolvând un sistem liniar, (2) Policy Improvement - actualizează politica alegând acțiunea optimă pentru fiecare stare. Repetă până când politica nu se mai schimbă. Convergere mai rapidă decât VI în practică, dar fiecare iterație e mai costisitoare.",
+          "answer_normalized": "policy iteration alterneaza doua etape 1 policy evaluation calculeaza u^π pentru politica curenta rezolvand un sistem liniar 2 policy improvement actualizeaza politica alegand actiunea optima pentru fiecare stare repeta pana cand politica nu se mai schimba convergere mai rapida decat vi in practica dar fiecare iteratie e mai costisitoare",
+          "key_concepts": [
+            "evaluare politica",
+            "imbunatatire politica",
+            "sistem liniar",
+            "convergere rapida"
+          ],
+          "alternative_terms": {
+            "policy iteration": [
+              "pi",
+              "iterarea politicii"
+            ],
+            "evaluare politica": [
+              "evaluare politicaa",
+              "evaluare politice",
+              "evaluare-politica",
+              "evaluare_politica",
+              "evaluarepolitica"
+            ],
+            "imbunatatire politica": [
+              "imbunatatire politicaa",
+              "imbunatatire politice",
+              "imbunatatire-politica",
+              "imbunatatire_politica",
+              "imbunatatirepolitica"
+            ],
+            "sistem liniar": [
+              "sistem liniarul",
+              "sistem-liniar",
+              "sistem_liniar",
+              "sistemliniar"
+            ],
+            "convergere rapida": [
+              "converge rapid",
+              "convergere rapidaa",
+              "convergere rapide",
+              "convergere-rapida",
+              "convergere_rapida",
+              "convergererapida",
+              "fast convergence"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs MDP",
+          "key_concepts_display": [
+            "evaluare politica",
+            "imbunatatire politica",
+            "sistem liniar",
+            "convergere rapidă"
+          ]
+        },
+        {
+          "id": "mdp_006",
+          "type": "comparison",
+          "difficulty": "greu",
+          "topic": "vi vs pi",
+          "question_display": "Care sunt diferențele dintre Value Iteration și Policy Iteration?",
+          "question_variations": [
+            "diferenta value iteration policy iteration",
+            "vi vs pi",
+            "compara value iteration cu policy iteration",
+            "care converge mai rapid vi sau pi",
+            "care sunt diferentele dintre value iteration si policy iteration",
+            "care s diferentele dintre value iteration si policy iteration",
+            "diferentele dintre value iteration si policy iteration care sunt",
+            "enumera diferentele dintre value iteration si policy iteration",
+            "listeaza diferentele dintre value iteration si policy iteration",
+            "care sunt diferentele dintre"
+          ],
+          "answer_display": "Diferențe VI vs PI: (1) VI actualizează valorile, PI actualizează politica; (2) VI face o singură actualizare per iterație, PI rezolvă un sistem liniar; (3) PI converge în mai puține iterații dar fiecare e mai costisitoare; (4) VI converge când valorile se stabilizează, PI când politica nu se schimbă. În practică, PI converge mai rapid pentru MDP-uri mari.",
+          "answer_normalized": "diferente vi vs pi 1 vi actualizeaza valorile pi actualizeaza politica 2 vi face o singura actualizare per iteratie pi rezolva un sistem liniar 3 pi converge in mai putine iteratii dar fiecare e mai costisitoare 4 vi converge cand valorile se stabilizeaza pi cand politica nu se schimba in practica pi converge mai rapid pentru mdp uri mari",
+          "key_concepts": [
+            "valori vs politica",
+            "sistem liniar",
+            "numar iteratii",
+            "cost per iteratie"
+          ],
+          "alternative_terms": {
+            "valori vs politica": [
+              "valori vs politicaa",
+              "valori vs politice",
+              "valori-vs-politica",
+              "valori_vs_politica",
+              "valorivspolitica"
+            ],
+            "sistem liniar": [
+              "sistem liniarul",
+              "sistem-liniar",
+              "sistem_liniar",
+              "sistemliniar"
+            ],
+            "numar iteratii": [
+              "iteratii",
+              "numar de pasi",
+              "numar iterati",
+              "numar iteratiiul",
+              "numar-iteratii",
+              "numar_iteratii",
+              "numariteratii",
+              "rounds"
+            ],
+            "cost per iteratie": [
+              "cost per iteratieul",
+              "cost per iteratii",
+              "cost-per-iteratie",
+              "cost_per_iteratie",
+              "costperiteratie"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs MDP",
+          "key_concepts_display": [
+            "valori vs politică",
+            "sistem liniar",
+            "număr iterații",
+            "cost per iterație"
+          ]
+        },
+        {
+          "id": "mdp_007",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "q learning",
+          "question_display": "Ce este algoritmul Q-Learning?",
+          "question_variations": [
+            "ce este q learning",
+            "explica q learning",
+            "cum functioneaza q learning",
+            "algoritm q learning",
+            "ce este algoritmul q learning",
+            "ce e algoritmul q learning",
+            "algoritmul q learning ce este",
+            "algoritmul q learning ce inseamna",
+            "explica algoritmul q learning",
+            "defineste algoritmul q learning",
+            "descrie algoritmul q learning",
+            "ce este algoritmul q"
+          ],
+          "answer_display": "Q-Learning este un algoritm de învățare prin întărire care învață valorile Q(s,a) fără a cunoaște modelul de tranziții. Formula de actualizare: Q(s,a) ← Q(s,a) + α[R + γ·max_a' Q(s',a') - Q(s,a)]. Proprietăți: (1) model-free - nu necesită P(s'|s,a), (2) off-policy - învață politica optimă chiar dacă acționează suboptim, (3) converge la Q* cu explorare suficientă.",
+          "answer_normalized": "q learning este un algoritm de invatare prin intarire care invata valorile q s a fara a cunoaste modelul de tranzitii formula de actualizare q s a ← q s a + α r + γ·max_a q s a q s a proprietati 1 model free nu necesita p s |s a 2 off policy invata politica optima chiar daca actioneaza suboptim 3 converge la q* cu explorare suficienta",
+          "key_concepts": [
+            "q s a",
+            "model free",
+            "off policy",
+            "α",
+            "γ",
+            "max q"
+          ],
+          "alternative_terms": {
+            "q s a": [
+              "action value",
+              "q s aa",
+              "q s e",
+              "q value",
+              "q(s,a)",
+              "q-s-a",
+              "q-value",
+              "q_s_a",
+              "qsa",
+              "valoare q"
+            ],
+            "model free": [
+              "fara model",
+              "model freeul",
+              "model frei",
+              "model-free",
+              "model_free",
+              "modelfree",
+              "nu necesita model"
+            ],
+            "off policy": [
+              "invatare off policy",
+              "off policyul",
+              "off-policy",
+              "off_policy",
+              "offpolicy"
+            ],
+            "α": [
+              "alfa",
+              "alpha",
+              "learning rate",
+              "rata invatare",
+              "αul"
+            ],
+            "γ": [
+              "discount factor",
+              "factor discount",
+              "gama",
+              "gamma",
+              "γul"
+            ],
+            "max q": [
+              "max qul",
+              "max-q",
+              "max_q",
+              "maxq"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs RL",
+          "key_concepts_display": [
+            "Q(s,a)",
+            "model-free",
+            "off-policy",
+            "α (alpha)",
+            "γ (gamma)",
+            "max Q"
+          ]
+        },
+        {
+          "id": "mdp_008",
+          "type": "explanation",
+          "difficulty": "mediu",
+          "topic": "q learning params",
+          "question_display": "Care este rolul parametrilor α, γ și ε în Q-Learning?",
+          "question_variations": [
+            "parametri q learning",
+            "ce este alpha gamma epsilon",
+            "rol alpha q learning",
+            "ce face gamma in q learning",
+            "care este rolul parametrilor α γ si ε in q learning",
+            "care e rolul parametrilor α γ si ε in q learning",
+            "rolul parametrilor α γ si ε in q learning care este",
+            "spune rolul parametrilor α γ si ε in q learning",
+            "care este rolul parametrilor"
+          ],
+          "answer_display": "Parametrii Q-Learning: (1) α (rata de învățare): controlează cât de mult se actualizează Q; α=0 → nu învață nimic, α=1 → ignoră complet istoricul; (2) γ (factor discount): importanța recompenselor viitoare; γ=0 → doar recompensa imediată, γ=1 → viitorul contează la fel; (3) ε (explorare): în ε-greedy, probabilitatea de a alege acțiune aleatorie; ε=0 → doar exploatare, ε=1 → doar explorare.",
+          "answer_normalized": "parametrii q learning 1 α rata de invatare controleaza cat de mult se actualizeaza q α=0 → nu invata nimic α=1 → ignora complet istoricul 2 γ factor discount importanta recompenselor viitoare γ=0 → doar recompensa imediata γ=1 → viitorul conteaza la fel 3 ε explorare in ε greedy probabilitatea de a alege actiune aleatorie ε=0 → doar exploatare ε=1 → doar explorare",
+          "key_concepts": [
+            "α rata invatare",
+            "γ discount viitor",
+            "ε explorare vs exploatare"
+          ],
+          "alternative_terms": {
+            "α": [
+              "alpha",
+              "learning rate"
+            ],
+            "γ": [
+              "gamma",
+              "discount factor"
+            ],
+            "ε": [
+              "epsilon",
+              "exploration rate"
+            ],
+            "α rata invatare": [
+              "alpha learning",
+              "learning rate",
+              "rata de invatare",
+              "α rata invata",
+              "α rata invatand",
+              "α rata invatareul",
+              "α rata invatari",
+              "α rata invatat",
+              "α rata invateaza",
+              "α-rata-invatare",
+              "α_rata_invatare",
+              "αratainvatare"
+            ],
+            "γ discount viitor": [
+              "discount factor",
+              "gamma discount",
+              "reducere viitor",
+              "γ discount viitorul",
+              "γ-discount-viitor",
+              "γ_discount_viitor",
+              "γdiscountviitor"
+            ],
+            "ε explorare vs exploatare": [
+              "ε explorare vs exploata",
+              "ε explorare vs exploatand",
+              "ε explorare vs exploatareul",
+              "ε explorare vs exploatari",
+              "ε explorare vs exploatat",
+              "ε explorare vs exploateaza",
+              "ε-explorare-vs-exploatare",
+              "ε_explorare_vs_exploatare",
+              "εexplorarevsexploatare"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs RL, Examen 4_01_25_A",
+          "key_concepts_display": [
+            "α (rata învățare)",
+            "γ (discount viitor)",
+            "ε (explorare vs exploatare)"
+          ]
+        },
+        {
+          "id": "mdp_009",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "td learning",
+          "question_display": "Ce este TD Learning (Temporal Difference)?",
+          "question_variations": [
+            "ce este td learning",
+            "explica temporal difference",
+            "diferente temporale ce este",
+            "cum functioneaza td learning",
+            "ce este td learning temporal difference",
+            "ce e td learning temporal difference",
+            "td learning temporal difference ce este",
+            "td learning temporal difference ce inseamna",
+            "explica td learning temporal difference",
+            "defineste td learning temporal difference",
+            "descrie td learning temporal difference"
+          ],
+          "answer_display": "TD Learning (Temporal Difference) este o metodă de învățare a funcției de valoare V(s) din experiență. Formula: V(s) ← V(s) + α[R + γV(s') - V(s)]. Combină avantajele programării dinamice (folosește estimările curente) și Monte Carlo (învață din experiență). Nu necesită model de tranziții. Diferență față de Q-Learning: TD învață V(s), Q-Learning învață Q(s,a).",
+          "answer_normalized": "td learning temporal difference este o metoda de invatare a functiei de valoare v s din experienta formula v s ← v s + α r + γv s v s combina avantajele programarii dinamice foloseste estimarile curente si monte carlo invata din experienta nu necesita model de tranzitii diferenta fata de q learning td invata v s q learning invata q s a",
+          "key_concepts": [
+            "v s",
+            "experienta",
+            "combina dp si mc",
+            "nu necesita model",
+            "v vs q"
+          ],
+          "alternative_terms": {
+            "td": [
+              "temporal difference",
+              "diferente temporale"
+            ],
+            "v s": [
+              "state value",
+              "v sul",
+              "v value",
+              "v(s)",
+              "v-s",
+              "v-value",
+              "v_s",
+              "valoare stare",
+              "vs"
+            ],
+            "experienta": [
+              "experientaa",
+              "experiente"
+            ],
+            "combina dp si mc": [
+              "combina dp si mcul",
+              "combina-dp-si-mc",
+              "combina_dp_si_mc",
+              "combinadpsimc"
+            ],
+            "nu necesita model": [
+              "nu necesita modelul",
+              "nu-necesita-model",
+              "nu_necesita_model",
+              "nunecesitamodel"
+            ],
+            "v vs q": [
+              "v vs qul",
+              "v-vs-q",
+              "v_vs_q",
+              "vvsq"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs RL",
+          "key_concepts_display": [
+            "V(s)",
+            "experiență",
+            "combină DP și MC",
+            "nu necesită model",
+            "V vs Q"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "IA_7_Bayes",
+      "course_name": "Rețele Bayesiene",
+      "topics": [
+        "Probabilități",
+        "Rețele Bayesiene",
+        "Independență",
+        "Inferență"
+      ],
+      "questions": [
+        {
+          "id": "bayes_001",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "retele bayesiene",
+          "question_display": "Ce este o rețea bayesiană?",
+          "question_variations": [
+            "ce este retea bayesiana",
+            "explica retele bayesiene",
+            "defineste retea bayesiana",
+            "bayesian network ce este",
+            "ce este o retea bayesiana",
+            "ce e o retea bayesiana",
+            "o retea bayesiana ce este",
+            "o retea bayesiana ce inseamna",
+            "explica o retea bayesiana",
+            "defineste o retea bayesiana",
+            "descrie o retea bayesiana",
+            "ce este o retea"
+          ],
+          "answer_display": "O rețea bayesiană este un model grafic probabilistic care reprezintă dependențele dintre variabile aleatorii. Componentele: (1) un graf aciclic direcționat (DAG) unde nodurile sunt variabile, (2) tabele de probabilități condiționate (CPT) pentru fiecare nod dat părinții săi. Permite calcul eficient de probabilități și inferență în condiții de incertitudine.",
+          "answer_normalized": "o retea bayesiana este un model grafic probabilistic care reprezinta dependentele dintre variabile aleatorii componentele 1 un graf aciclic directionat dag unde nodurile sunt variabile 2 tabele de probabilitati conditionate cpt pentru fiecare nod dat parintii sai permite calcul eficient de probabilitati si inferenta in conditii de incertitudine",
+          "key_concepts": [
+            "graf aciclic",
+            "dag",
+            "cpt",
+            "probabilitati conditionate",
+            "dependente"
+          ],
+          "alternative_terms": {
+            "retea bayesiana": [
+              "bayesian network",
+              "belief network"
+            ],
+            "graf aciclic": [
+              "graf aciclicul",
+              "graf-aciclic",
+              "graf_aciclic",
+              "grafaciclic"
+            ],
+            "dag": [
+              "dagul",
+              "directed acyclic graph",
+              "graf fara cicluri",
+              "graf orientat aciclic"
+            ],
+            "cpt": [
+              "conditional probability table",
+              "cptul",
+              "tabel probabilitati conditionate"
+            ],
+            "probabilitati conditionate": [
+              "conditional probability",
+              "p(x|y)",
+              "probabilitate conditionala",
+              "probabilitati conditionateul",
+              "probabilitati conditionati",
+              "probabilitati-conditionate",
+              "probabilitati_conditionate",
+              "probabilitaticonditionate"
+            ],
+            "dependente": [
+              "dependenteul",
+              "dependenti"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs Bayes",
+          "key_concepts_display": [
+            "graf aciclic",
+            "DAG",
+            "CPT",
+            "probabilități condiționate",
+            "dependențe"
+          ]
+        },
+        {
+          "id": "bayes_002",
+          "type": "explanation",
+          "difficulty": "mediu",
+          "topic": "independenta",
+          "question_display": "Ce este independența condițională în rețele bayesiene?",
+          "question_variations": [
+            "independenta conditionala retele bayesiene",
+            "ce inseamna independenta conditionala",
+            "cand sunt variabile independent conditionate",
+            "d separare ce este",
+            "ce este independenta conditionala in retele bayesiene",
+            "ce e independenta conditionala in retele bayesiene",
+            "independenta conditionala in retele bayesiene ce este",
+            "independenta conditionala in retele bayesiene ce inseamna",
+            "explica independenta conditionala in retele bayesiene",
+            "defineste independenta conditionala in retele bayesiene",
+            "descrie independenta conditionala in retele bayesiene",
+            "ce este independenta conditionala"
+          ],
+          "answer_display": "Două variabile X și Y sunt condiționat independente dat fiind Z dacă P(X|Y,Z) = P(X|Z). În rețele bayesiene, independența e determinată de structura grafului (d-separare). Tipuri: (1) lanț A→B→C: A⊥C|B, (2) cauză comună A←B→C: A⊥C|B, (3) efect comun A→B←C: A⊥C dar A⊥̸C|B (explaining away).",
+          "answer_normalized": "doua variabile x si y sunt conditionat independente dat fiind z daca p x|y z = p x|z in retele bayesiene independenta e determinata de structura grafului d separare tipuri 1 lant a→b→c a⊥c|b 2 cauza comuna a←b→c a⊥c|b 3 efect comun a→b←c a⊥c dar a⊥̸c|b explaining away",
+          "key_concepts": [
+            "p x|y z = p x|z",
+            "d separare",
+            "lant",
+            "cauza comuna",
+            "efect comun"
+          ],
+          "alternative_terms": {
+            "p x|y z = p x|z": [
+              "p x|y z = p x|zul",
+              "p-x|y-z-=-p-x|z",
+              "p_x|y_z_=_p_x|z",
+              "px|yz=px|z"
+            ],
+            "d separare": [
+              "d separa",
+              "d separand",
+              "d separareul",
+              "d separari",
+              "d separat",
+              "d separeaza",
+              "d-sep",
+              "d-separare",
+              "d-separation",
+              "d_separare",
+              "dseparare",
+              "separare directionala"
+            ],
+            "lant": [
+              "lantul"
+            ],
+            "cauza comuna": [
+              "cauza comunaa",
+              "cauza comune",
+              "cauza partajata",
+              "cauza-comuna",
+              "cauza_comuna",
+              "cauzacomuna",
+              "common cause",
+              "parinte comun"
+            ],
+            "efect comun": [
+              "collider",
+              "common effect",
+              "efect comunul",
+              "efect-comun",
+              "efect_comun",
+              "efectcomun",
+              "v-structure"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs Bayes",
+          "key_concepts_display": [
+            "P(X|Y,Z) = P(X|Z)",
+            "d-separare",
+            "lanț",
+            "cauză comună",
+            "efect comun"
+          ]
+        },
+        {
+          "id": "bayes_003",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "inferenta",
+          "question_display": "Ce este inferența prin enumerare în rețele bayesiene?",
+          "question_variations": [
+            "inferenta enumerare retele bayesiene",
+            "cum se calculeaza probabilitati retea bayesiana",
+            "inference by enumeration",
+            "calcul probabilitate retea bayesiana",
+            "ce este inferenta prin enumerare in retele bayesiene",
+            "ce e inferenta prin enumerare in retele bayesiene",
+            "inferenta prin enumerare in retele bayesiene ce este",
+            "inferenta prin enumerare in retele bayesiene ce inseamna",
+            "explica inferenta prin enumerare in retele bayesiene",
+            "defineste inferenta prin enumerare in retele bayesiene",
+            "descrie inferenta prin enumerare in retele bayesiene",
+            "ce este inferenta prin"
+          ],
+          "answer_display": "Inferența prin enumerare calculează P(Query|Evidence) sumând peste toate combinațiile de variabile ascunse: P(Q|E) = α · Σ_h P(Q,E,h) unde α e constanta de normalizare. Pași: (1) identifică variabilele ascunse, (2) pentru fiecare combinație, calculează probabilitatea joint folosind CPT-urile, (3) sumează și normalizează. Complexitate: exponențială în numărul de variabile ascunse.",
+          "answer_normalized": "inferenta prin enumerare calculeaza p query|evidence sumand peste toate combinatiile de variabile ascunse p q|e = α · σ_h p q e h unde α e constanta de normalizare pasi 1 identifica variabilele ascunse 2 pentru fiecare combinatie calculeaza probabilitatea joint folosind cpt urile 3 sumeaza si normalizeaza complexitate exponentiala in numarul de variabile ascunse",
+          "key_concepts": [
+            "suma variabile ascunse",
+            "normalizare",
+            "probabilitate joint",
+            "cpt",
+            "exponential"
+          ],
+          "alternative_terms": {
+            "suma variabile ascunse": [
+              "suma variabile ascunseul",
+              "suma variabile ascunsi",
+              "suma-variabile-ascunse",
+              "suma_variabile_ascunse",
+              "sumavariabileascunse"
+            ],
+            "normalizare": [
+              "normaliza",
+              "normalizand",
+              "normalizareul",
+              "normalizari",
+              "normalizat",
+              "normalizeaza"
+            ],
+            "probabilitate joint": [
+              "joint probability",
+              "p(x,y)",
+              "probabilitate comuna",
+              "probabilitate jointul",
+              "probabilitate-joint",
+              "probabilitate_joint",
+              "probabilitatejoint"
+            ],
+            "cpt": [
+              "conditional probability table",
+              "cptul",
+              "tabel probabilitati conditionate"
+            ],
+            "exponential": [
+              "crestere rapida",
+              "exponentiala",
+              "exponentialul",
+              "o(2^n)"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs Bayes",
+          "key_concepts_display": [
+            "sumă variabile ascunse",
+            "normalizare",
+            "probabilitate joint",
+            "CPT",
+            "exponențial"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "IA_8_Planning",
+      "course_name": "Planificare",
+      "topics": [
+        "STRIPS",
+        "PDDL",
+        "Planificare cu ordine parțială"
+      ],
+      "questions": [
+        {
+          "id": "plan_001",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "strips",
+          "question_display": "Ce este limbajul STRIPS pentru planificare?",
+          "question_variations": [
+            "ce este strips",
+            "explica strips",
+            "strips planning ce este",
+            "limbaj strips planificare",
+            "ce este limbajul strips pentru planificare",
+            "ce e limbajul strips pentru planificare",
+            "limbajul strips pentru planificare ce este",
+            "limbajul strips pentru planificare ce inseamna",
+            "explica limbajul strips pentru planificare",
+            "defineste limbajul strips pentru planificare",
+            "descrie limbajul strips pentru planificare",
+            "ce este limbajul strips"
+          ],
+          "answer_display": "STRIPS (Stanford Research Institute Problem Solver) este un limbaj pentru reprezentarea problemelor de planificare. O acțiune în STRIPS are: (1) PRECOND - precondiții care trebuie satisfăcute, (2) EFFECT - efecte care modifică starea (adaugă sau șterge predicate). Starea e reprezentată ca o mulțime de predicate adevărate. Planul: secvență de acțiuni care transformă starea inițială în starea obiectiv.",
+          "answer_normalized": "strips stanford research institute problem solver este un limbaj pentru reprezentarea problemelor de planificare o actiune in strips are 1 precond preconditii care trebuie satisfacute 2 effect efecte care modifica starea adauga sau sterge predicate starea e reprezentata ca o multime de predicate adevarate planul secventa de actiuni care transforma starea initiala in starea obiectiv",
+          "key_concepts": [
+            "precond",
+            "effect",
+            "predicate",
+            "stare initiala",
+            "obiectiv"
+          ],
+          "alternative_terms": {
+            "precond": [
+              "precondul"
+            ],
+            "effect": [
+              "effectul"
+            ],
+            "predicate": [
+              "predicates",
+              "predicateul",
+              "predicati",
+              "proprietati",
+              "relatii"
+            ],
+            "stare initiala": [
+              "initial state",
+              "stare de pornire",
+              "stare initialaa",
+              "stare initiale",
+              "stare-initiala",
+              "stare_initiala",
+              "stareinitiala",
+              "start"
+            ],
+            "obiectiv": [
+              "obiectivul"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs Planning",
+          "key_concepts_display": [
+            "precondiții",
+            "EFFECT",
+            "predicate",
+            "stare inițială",
+            "obiectiv"
+          ]
+        },
+        {
+          "id": "plan_002",
+          "type": "definition",
+          "difficulty": "mediu",
+          "topic": "planificare ordine partiala",
+          "question_display": "Ce este planificarea cu ordine parțială?",
+          "question_variations": [
+            "partial order planning ce este",
+            "planificare ordine partiala",
+            "pop planning",
+            "ce inseamna ordine partiala planificare",
+            "ce este planificarea cu ordine partiala",
+            "ce e planificarea cu ordine partiala",
+            "planificarea cu ordine partiala ce este",
+            "planificarea cu ordine partiala ce inseamna",
+            "explica planificarea cu ordine partiala",
+            "defineste planificarea cu ordine partiala",
+            "descrie planificarea cu ordine partiala",
+            "ce este planificarea cu"
+          ],
+          "answer_display": "Planificarea cu ordine parțială construiește un plan specificând doar constrângerile de ordine necesare între acțiuni, nu o secvență totală. Componentele planului: (1) acțiuni (inclusiv Start și Finish), (2) constrângeri de ordine (A < B), (3) legături cauzale (A --p--> B: A produce p necesar lui B), (4) precondiții deschise. Avantaj: flexibilitate în execuție.",
+          "answer_normalized": "planificarea cu ordine partiala construieste un plan specificand doar constrangerile de ordine necesare intre actiuni nu o secventa totala componentele planului 1 actiuni inclusiv start si finish 2 constrangeri de ordine a b 3 legaturi cauzale a p b a produce p necesar lui b 4 preconditii deschise avantaj flexibilitate in executie",
+          "key_concepts": [
+            "constrangeri ordine",
+            "legaturi cauzale",
+            "preconditii deschise",
+            "start",
+            "finish"
+          ],
+          "alternative_terms": {
+            "constrangeri ordine": [
+              "constrangeri ordineul",
+              "constrangeri ordini",
+              "constrangeri-ordine",
+              "constrangeri_ordine",
+              "constrangeriordine"
+            ],
+            "legaturi cauzale": [
+              "causal links",
+              "legaturi cauza-efect",
+              "legaturi cauzaleul",
+              "legaturi cauzali",
+              "legaturi-cauzale",
+              "legaturi_cauzale",
+              "legaturicauzale"
+            ],
+            "preconditii deschise": [
+              "open preconditions",
+              "preconditii deschiseul",
+              "preconditii deschisi",
+              "preconditii nesatisfacute",
+              "preconditii-deschise",
+              "preconditii_deschise",
+              "preconditiideschise"
+            ],
+            "start": [
+              "startul"
+            ],
+            "finish": [
+              "finishul"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs Planning",
+          "key_concepts_display": [
+            "constrângeri ordine",
+            "legături cauzale",
+            "precondiții deschise",
+            "START",
+            "FINISH"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "IA_9_Ontologii",
+      "course_name": "Ontologii și Reprezentarea Cunoștințelor",
+      "topics": [
+        "Ontologii",
+        "Instanțe",
+        "Inferențe",
+        "Relații semantice"
+      ],
+      "questions": [
+        {
+          "id": "onto_001",
+          "type": "explanation",
+          "difficulty": "mediu",
+          "topic": "instante",
+          "question_display": "Care este rolul instanțelor într-o ontologie?",
+          "question_variations": [
+            "rol instante ontologie",
+            "ce sunt instantele in ontologie",
+            "instante ontologie la ce folosesc",
+            "exemple instante ontologie",
+            "care este rolul instantelor intr o ontologie",
+            "care e rolul instantelor intr o ontologie",
+            "rolul instantelor intr o ontologie care este",
+            "spune rolul instantelor intr o ontologie",
+            "care este rolul instantelor"
+          ],
+          "answer_display": "Instanțele într-o ontologie reprezintă obiecte concrete din lumea reală care aparțin claselor definite. Roluri: (1) populează ontologia cu date reale, (2) permit raționament asupra cazurilor specifice, (3) conectează conceptele abstracte cu realitatea. Exemplu: în ontologia universității, 'Ion Popescu' e o instanță a clasei 'Student', 'Informatică' e instanță a clasei 'Facultate'.",
+          "answer_normalized": "instantele intr o ontologie reprezinta obiecte concrete din lumea reala care apartin claselor definite roluri 1 populeaza ontologia cu date reale 2 permit rationament asupra cazurilor specifice 3 conecteaza conceptele abstracte cu realitatea exemplu in ontologia universitatii ion popescu e o instanta a clasei student informatica e instanta a clasei facultate",
+          "key_concepts": [
+            "obiecte concrete",
+            "apartin claselor",
+            "date reale",
+            "rationament specific"
+          ],
+          "alternative_terms": {
+            "instante": [
+              "indivizi",
+              "instances",
+              "obiecte"
+            ],
+            "obiecte concrete": [
+              "obiecte concreteul",
+              "obiecte concreti",
+              "obiecte-concrete",
+              "obiecte_concrete",
+              "obiecteconcrete"
+            ],
+            "apartin claselor": [
+              "apartin claselorul",
+              "apartin-claselor",
+              "apartin_claselor",
+              "apartinclaselor"
+            ],
+            "date reale": [
+              "date realeul",
+              "date reali",
+              "date-reale",
+              "date_reale",
+              "datereale"
+            ],
+            "rationament specific": [
+              "rationament specificul",
+              "rationament-specific",
+              "rationament_specific",
+              "rationamentspecific"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Examen 30_01_23_A Q6",
+          "key_concepts_display": [
+            "obiecte concrete",
+            "aparțin claselor",
+            "date reale",
+            "rationament specific"
+          ]
+        },
+        {
+          "id": "onto_002",
+          "type": "explanation",
+          "difficulty": "mediu",
+          "topic": "inferente",
+          "question_display": "Care este rolul inferențelor într-o ontologie?",
+          "question_variations": [
+            "rol inferente ontologie",
+            "ce sunt inferentele in ontologie",
+            "inferente ontologie la ce folosesc",
+            "rationament ontologie",
+            "care este rolul inferentelor intr o ontologie",
+            "care e rolul inferentelor intr o ontologie",
+            "rolul inferentelor intr o ontologie care este",
+            "spune rolul inferentelor intr o ontologie",
+            "care este rolul inferentelor"
+          ],
+          "answer_display": "Inferențele în ontologii permit derivarea de cunoștințe noi din cele existente folosind reguli logice. Roluri: (1) completează automat relații implicite, (2) verifică consistența ontologiei, (3) clasifică automat instanțe în clase. Exemplu: dacă 'Student' e subclasă a 'Persoană' și 'Ion' e Student, se inferă că 'Ion' e Persoană. Reasoner-ele (ex: Pellet, HermiT) execută inferențele.",
+          "answer_normalized": "inferentele in ontologii permit derivarea de cunostinte noi din cele existente folosind reguli logice roluri 1 completeaza automat relatii implicite 2 verifica consistenta ontologiei 3 clasifica automat instante in clase exemplu daca student e subclasa a persoana si ion e student se infera ca ion e persoana reasoner ele ex pellet hermit executa inferentele",
+          "key_concepts": [
+            "derivare cunostinte noi",
+            "reguli logice",
+            "consistenta",
+            "clasificare automata",
+            "reasoner"
+          ],
+          "alternative_terms": {
+            "derivare cunostinte noi": [
+              "derivare cunostinte no",
+              "derivare cunostinte noiul",
+              "derivare-cunostinte-noi",
+              "derivare_cunostinte_noi",
+              "derivarecunostintenoi"
+            ],
+            "reguli logice": [
+              "implicatii",
+              "inference rules",
+              "logic rules",
+              "reguli",
+              "reguli logiceul",
+              "reguli logici",
+              "reguli-logice",
+              "reguli_logice",
+              "regulilogice"
+            ],
+            "consistenta": [
+              "arc consistency",
+              "arc consistent",
+              "consistent",
+              "consistentaa"
+            ],
+            "clasificare automata": [
+              "clasificare automataa",
+              "clasificare automate",
+              "clasificare-automata",
+              "clasificare_automata",
+              "clasificareautomata"
+            ],
+            "reasoner": [
+              "reasonerul"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Examen 31_01_24_A Q6",
+          "key_concepts_display": [
+            "derivare cunoștințe noi",
+            "reguli logice",
+            "consistență",
+            "clasificare automată",
+            "reasoner"
+          ]
+        },
+        {
+          "id": "onto_003",
+          "type": "explanation",
+          "difficulty": "mediu",
+          "topic": "limitari ontologii",
+          "question_display": "Există cunoștințe care nu pot fi reprezentate într-o ontologie?",
+          "question_variations": [
+            "limitari ontologii",
+            "ce nu poate reprezenta ontologia",
+            "cunostinte imposibil ontologie",
+            "probleme reprezentare ontologie",
+            "exista cunostinte care nu pot fi reprezentate intr o ontologie",
+            "exista cunostinte care nu"
+          ],
+          "answer_display": "Da, există tipuri de cunoștințe greu sau imposibil de reprezentat: (1) cunoștințe procedurale ('cum' să faci ceva), (2) cunoștințe tacite (experiență, intuiție), (3) incertitudine și probabilități (ontologiile clasice sunt deterministe), (4) context și nuanțe temporale complexe, (5) cunoștințe incomplete sau contradictorii, (6) emoții și stări subiective. Ontologiile sunt bune pentru cunoștințe declarative, structurate, faptice.",
+          "answer_normalized": "da exista tipuri de cunostinte greu sau imposibil de reprezentat 1 cunostinte procedurale cum sa faci ceva 2 cunostinte tacite experienta intuitie 3 incertitudine si probabilitati ontologiile clasice sunt deterministe 4 context si nuante temporale complexe 5 cunostinte incomplete sau contradictorii 6 emotii si stari subiective ontologiile sunt bune pentru cunostinte declarative structurate faptice",
+          "key_concepts": [
+            "procedurale",
+            "tacite",
+            "incertitudine",
+            "contradictii",
+            "declarative vs procedurale"
+          ],
+          "alternative_terms": {
+            "procedurale": [
+              "proceduraleul",
+              "procedurali"
+            ],
+            "tacite": [
+              "taciteul",
+              "taciti"
+            ],
+            "incertitudine": [
+              "incertitudineul",
+              "incertitudini"
+            ],
+            "contradictii": [
+              "contradicti",
+              "contradictiiul"
+            ],
+            "declarative vs procedurale": [
+              "ce vs cum",
+              "declarativ",
+              "declarative vs proceduraleul",
+              "declarative vs procedurali",
+              "declarative-vs-procedurale",
+              "declarative_vs_procedurale",
+              "declarativevsprocedurale",
+              "procedural"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Examen 4_01_25_A Q4",
+          "key_concepts_display": [
+            "procedurale",
+            "tacite",
+            "incertitudine",
+            "contradicții",
+            "declarative vs procedurale"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "IA_10_NLP",
+      "course_name": "Natural Language Processing",
+      "topics": [
+        "NLP",
+        "Identificare autor",
+        "Text processing"
+      ],
+      "questions": [
+        {
+          "id": "nlp_001",
+          "type": "application",
+          "difficulty": "mediu",
+          "topic": "identificare autor",
+          "question_display": "Cum putem identifica autorul unui text folosind NLP?",
+          "question_variations": [
+            "identificare autor text nlp",
+            "cum determinam cine a scris un text",
+            "author identification nlp",
+            "stilometrie nlp",
+            "cum putem identifica autorul unui text folosind nlp",
+            "cum putem identifica autorul"
+          ],
+          "answer_display": "Identificarea autorului folosind NLP implică: (1) Extragerea trăsăturilor stilistice: lungime propoziții, frecvență cuvinte, n-grame, punctuație, vocabular; (2) Antrenarea unui clasificator (SVM, Neural Network) pe texte cunoscute; (3) Clasificarea textului nou. Tehnologii: tokenizare, POS tagging, stilometrie, machine learning. Funcționează pentru că fiecare autor are un 'fingerprint' stilistic unic.",
+          "answer_normalized": "identificarea autorului folosind nlp implica 1 extragerea trasaturilor stilistice lungime propozitii frecventa cuvinte n grame punctuatie vocabular 2 antrenarea unui clasificator svm neural network pe texte cunoscute 3 clasificarea textului nou tehnologii tokenizare pos tagging stilometrie machine learning functioneaza pentru ca fiecare autor are un fingerprint stilistic unic",
+          "key_concepts": [
+            "trasaturi stilistice",
+            "clasificator",
+            "tokenizare",
+            "pos tagging",
+            "stilometrie"
+          ],
+          "alternative_terms": {
+            "trasaturi stilistice": [
+              "trasaturi stilisticeul",
+              "trasaturi stilistici",
+              "trasaturi-stilistice",
+              "trasaturi_stilistice",
+              "trasaturistilistice"
+            ],
+            "clasificator": [
+              "clasificatorul"
+            ],
+            "tokenizare": [
+              "impartire in tokeni",
+              "tokeniza",
+              "tokenizand",
+              "tokenizareul",
+              "tokenizari",
+              "tokenizat",
+              "tokenization",
+              "tokenize",
+              "tokenizeaza",
+              "tokens"
+            ],
+            "pos tagging": [
+              "etichetare",
+              "part of speech",
+              "pos taggingul",
+              "pos-tagging",
+              "pos_tagging",
+              "postagging",
+              "tagging gramatical"
+            ],
+            "stilometrie": [
+              "analiza stil",
+              "stil de scriere",
+              "stilometrieul",
+              "stilometrii",
+              "stylometry"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Examen 30_01_23_B Q6",
+          "key_concepts_display": [
+            "trasaturi stilistice",
+            "clasificator",
+            "tokenizare",
+            "POS tagging",
+            "stilometrie"
+          ]
+        }
+      ]
+    },
+    {
+      "course_id": "IA_11_NN",
+      "course_name": "Rețele Neuronale",
+      "topics": [
+        "Perceptron",
+        "MLP",
+        "Backpropagation",
+        "Funcții de activare"
+      ],
+      "questions": [
+        {
+          "id": "nn_001",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "perceptron",
+          "question_display": "Ce este un perceptron?",
+          "question_variations": [
+            "ce este perceptron",
+            "explica perceptron",
+            "perceptron ce este",
+            "defineste perceptron",
+            "ce este un perceptron",
+            "ce e un perceptron",
+            "un perceptron ce este",
+            "un perceptron ce inseamna",
+            "explica un perceptron",
+            "defineste un perceptron",
+            "descrie un perceptron"
+          ],
+          "answer_display": "Perceptronul (Rosenblatt, 1958) este cea mai simplă rețea neuronală. Primește un vector de intrări x, calculează suma ponderată Σwᵢxᵢ + w₀ (bias), și aplică o funcție de activare (prag). Returnează 1 dacă suma > 0, -1 altfel. Poate clasifica doar date separabile liniar. Nu poate învăța funcția XOR.",
+          "answer_normalized": "perceptronul rosenblatt 1958 este cea mai simpla retea neuronala primeste un vector de intrari x calculeaza suma ponderata σwᵢxᵢ + w₀ bias si aplica o functie de activare prag returneaza 1 daca suma 0 1 altfel poate clasifica doar date separabile liniar nu poate invata functia xor",
+          "key_concepts": [
+            "suma ponderata",
+            "bias",
+            "functie activare",
+            "separabil liniar",
+            "xor imposibil"
+          ],
+          "alternative_terms": {
+            "suma ponderata": [
+              "suma ponderataa",
+              "suma ponderate",
+              "suma-ponderata",
+              "suma_ponderata",
+              "sumaponderata"
+            ],
+            "bias": [
+              "b",
+              "biasul",
+              "biasuri",
+              "deplasare",
+              "offset",
+              "prag",
+              "termen liber"
+            ],
+            "functie activare": [
+              "activare",
+              "activation function",
+              "functie activa",
+              "functie activand",
+              "functie activareul",
+              "functie activari",
+              "functie activat",
+              "functie activeaza",
+              "functie neliniara",
+              "functie-activare",
+              "functie_activare",
+              "functieactivare"
+            ],
+            "separabil liniar": [
+              "linearly separable",
+              "separabil liniarul",
+              "separabil-liniar",
+              "separabil_liniar",
+              "separabilliniar",
+              "separare liniara"
+            ],
+            "xor imposibil": [
+              "nu e separabil liniar",
+              "problema xor",
+              "xor imposibilul",
+              "xor problem",
+              "xor-imposibil",
+              "xor_imposibil",
+              "xorimposibil"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs NN",
+          "key_concepts_display": [
+            "sumă ponderată",
+            "bias",
+            "funcție activare",
+            "separabil liniar",
+            "XOR imposibil"
+          ]
+        },
+        {
+          "id": "nn_002",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "backpropagation",
+          "question_display": "Ce este algoritmul Backpropagation?",
+          "question_variations": [
+            "ce este backpropagation",
+            "explica backpropagation",
+            "cum functioneaza backpropagation",
+            "propagare inapoi",
+            "ce este algoritmul backpropagation",
+            "ce e algoritmul backpropagation",
+            "algoritmul backpropagation ce este",
+            "algoritmul backpropagation ce inseamna",
+            "explica algoritmul backpropagation",
+            "defineste algoritmul backpropagation",
+            "descrie algoritmul backpropagation"
+          ],
+          "answer_display": "Backpropagation (Rumelhart, Hinton & Williams, 1986) este algoritmul de antrenare pentru rețele neuronale multi-strat. Faze: (1) Forward pass - propagă inputul și calculează output, (2) Backward pass - calculează eroarea, propagă gradientul înapoi și actualizează ponderile folosind gradient descent. Formula: Δwᵢⱼ = η·δⱼ·xᵢ unde δ e eroarea propagată.",
+          "answer_normalized": "backpropagation rumelhart hinton & williams 1986 este algoritmul de antrenare pentru retele neuronale multi strat faze 1 forward pass propaga inputul si calculeaza output 2 backward pass calculeaza eroarea propaga gradientul inapoi si actualizeaza ponderile folosind gradient descent formula δwᵢⱼ = η·δⱼ·xᵢ unde δ e eroarea propagata",
+          "key_concepts": [
+            "forward pass",
+            "backward pass",
+            "gradient descent",
+            "eroare propagata",
+            "actualizare ponderi"
+          ],
+          "alternative_terms": {
+            "backpropagation": [
+              "backprop",
+              "propagare inapoi"
+            ],
+            "forward pass": [
+              "calcul inainte",
+              "forward",
+              "forward passul",
+              "forward-pass",
+              "forward_pass",
+              "forwardpass",
+              "propagare inainte"
+            ],
+            "backward pass": [
+              "backprop",
+              "backpropagation",
+              "backward",
+              "backward passul",
+              "backward-pass",
+              "backward_pass",
+              "backwardpass",
+              "propagare inapoi"
+            ],
+            "gradient descent": [
+              "coborare gradient",
+              "gd",
+              "gradient",
+              "gradient descentul",
+              "gradient-descent",
+              "gradient_descent",
+              "gradientdescent",
+              "optimizare gradient",
+              "sgd"
+            ],
+            "eroare propagata": [
+              "eroare",
+              "eroare propagataa",
+              "eroare propagate",
+              "eroare-propagata",
+              "eroare_propagata",
+              "eroarepropagata",
+              "error",
+              "loss",
+              "pierdere"
+            ],
+            "actualizare ponderi": [
+              "actualizare ponder",
+              "actualizare ponderiul",
+              "actualizare-ponderi",
+              "actualizare_ponderi",
+              "actualizareponderi",
+              "ajustare ponderi",
+              "modificare weights",
+              "weight update"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs NN",
+          "key_concepts_display": [
+            "forward pass",
+            "backward pass",
+            "gradient descent",
+            "eroare propagată",
+            "actualizare ponderi"
+          ]
+        },
+        {
+          "id": "nn_003",
+          "type": "definition",
+          "difficulty": "greu",
+          "topic": "functii de activare",
+          "question_display": "Ce funcții de activare se folosesc în rețele neuronale?",
+          "question_variations": [
+            "functii activare retele neuronale",
+            "ce este relu sigmoid tanh",
+            "activare neuroni",
+            "sigmoid relu ce sunt",
+            "ce functii de activare se folosesc in retele neuronale",
+            "ce functii de activare"
+          ],
+          "answer_display": "Funcții de activare comune: (1) Sigmoid: f(x) = 1/(1+e⁻ˣ), output în (0,1), pentru probabilități; (2) Tanh: f(x) = (eˣ-e⁻ˣ)/(eˣ+e⁻ˣ), output în (-1,1), zero-centered; (3) ReLU: f(x) = max(0,x), simplă și eficientă, evită vanishing gradient; (4) Softmax: pentru clasificare multi-clasă, normalizează la probabilități. ReLU e cea mai folosită în rețele profunde.",
+          "answer_normalized": "functii de activare comune 1 sigmoid f x = 1/ 1+e⁻ˣ output in 0 1 pentru probabilitati 2 tanh f x = eˣ e⁻ˣ / eˣ+e⁻ˣ output in 1 1 zero centered 3 relu f x = max 0 x simpla si eficienta evita vanishing gradient 4 softmax pentru clasificare multi clasa normalizeaza la probabilitati relu e cea mai folosita in retele profunde",
+          "key_concepts": [
+            "sigmoid",
+            "tanh",
+            "relu",
+            "softmax",
+            "vanishing gradient"
+          ],
+          "alternative_terms": {
+            "sigmoid": [
+              "functia sigmoid",
+              "functie sigmoid",
+              "logistic",
+              "logistica",
+              "sigmoida",
+              "sigmoidul"
+            ],
+            "tanh": [
+              "hyperbolic tangent",
+              "tangenta hiperbolica",
+              "tanhul"
+            ],
+            "relu": [
+              "max(0,x)",
+              "rectified",
+              "rectified linear",
+              "rectifier",
+              "reluul",
+              "unitate liniara rectificata"
+            ],
+            "softmax": [
+              "normalizare exponentiala",
+              "normalizare probabilitati",
+              "soft max",
+              "soft-max",
+              "softmaxul"
+            ],
+            "vanishing gradient": [
+              "disparitie gradient",
+              "gradient care dispare",
+              "vanishing gradientul",
+              "vanishing-gradient",
+              "vanishing_gradient",
+              "vanishinggradient"
+            ]
+          },
+          "wrong_indicators": [],
+          "source": "Curs NN",
+          "key_concepts_display": [
+            "sigmoid",
+            "tanh",
+            "ReLU",
+            "softmax",
+            "vanishing gradient"
+          ]
+        }
+      ]
+    }
+  ]
+}

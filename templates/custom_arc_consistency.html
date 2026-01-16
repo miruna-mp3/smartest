@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <title>Arc Consistency (AC-3) Solver - Problemă personalizată</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 0; padding: 0; background: #f5f5f7; }
+    .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+    .card { background: white; border: 1px solid #e0e0e0; padding: 1.5rem 2rem; margin-bottom: 1.5rem; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.03); }
+    h1, h2, h3 { margin-top: 0; }
+    .btn { padding: 0.6rem 1.4rem; border-radius: 6px; border: 1px solid #333; cursor: pointer; font-size: 1rem; margin-right: 0.5rem; }
+    .btn-primary { background: #333; color: white; }
+    .btn-secondary { background: white; color: #333; }
+    .btn-small { padding: 0.4rem 0.8rem; font-size: 0.9rem; }
+    .btn-danger { background: #dc3545; color: white; border-color: #dc3545; }
+    .btn:hover { opacity: 0.85; }
+
+    .section { margin-bottom: 1.5rem; padding-bottom: 1rem; border-bottom: 1px solid #e0e0e0; }
+    .section h3 { color: #555; margin-bottom: 0.5rem; }
+
+    .form-row { display: flex; flex-wrap: wrap; gap: 1rem; align-items: center; margin-bottom: 0.75rem; }
+    .form-row label { min-width: 120px; font-weight: bold; }
+    select, input[type="number"], input[type="text"] { padding: 0.4rem 0.6rem; border: 1px solid #ccc; border-radius: 4px; font-size: 1rem; }
+    select { min-width: 80px; }
+
+    .var-table, .constraint-table { width: 100%; border-collapse: collapse; margin: 0.5rem 0; }
+    .var-table th, .var-table td, .constraint-table th, .constraint-table td {
+      border: 1px solid #ddd; padding: 0.5rem; text-align: center;
+    }
+    .var-table th, .constraint-table th { background: #f0f0f0; }
+    .var-table input, .constraint-table input, .constraint-table select {
+      width: 100%; box-sizing: border-box;
+    }
+
+    #result_section { display: none; }
+    .back-link { display: inline-block; margin-top: 1rem; color: #333; }
+
+    .svg-container { margin: 1rem 0; }
+    .svg-container svg { border: 1px solid #ddd; background: #fafafa; border-radius: 4px; }
+
+    .formula-box {
+      padding: 0.75rem;
+      background: #f8f9fa;
+      border-radius: 6px;
+      border-left: 3px solid #333;
+      margin: 0.5rem 0;
+    }
+    .formula-box p { margin: 0; }
+
+    .hint { font-size: 0.85rem; color: #666; margin-top: 0.25rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Arc Consistency (AC-3) Solver</h1>
+
+    <div class="card">
+      <h2>Configurează problema CSP</h2>
+
+      <!-- Variables Section -->
+      <div class="section">
+        <h3>1. Variabile și domenii</h3>
+        <p class="hint">Definește variabilele și domeniile lor inițiale (ex: 1,2,3,4 sau 1-4)</p>
+
+        <table class="var-table" id="var_table">
+          <thead>
+            <tr>
+              <th style="width: 150px;">Variabilă</th>
+              <th>Domeniu</th>
+              <th style="width: 80px;">Șterge</th>
+            </tr>
+          </thead>
+          <tbody id="var_tbody">
+          </tbody>
+        </table>
+
+        <div style="margin-top: 0.75rem;">
+          <button type="button" class="btn btn-secondary btn-small" onclick="addVariable()">+ Adaugă variabilă</button>
+          <button type="button" class="btn btn-small" style="background: #d4edda; border-color: #c3e6cb;" onclick="addPresetVariables()">Preset (X, Y, Z)</button>
+        </div>
+      </div>
+
+      <!-- Constraints Section -->
+      <div class="section">
+        <h3>2. Constrângeri</h3>
+        <p class="hint">Definește constrângerile binare între variabile</p>
+
+        <table class="constraint-table" id="constraint_table">
+          <thead>
+            <tr>
+              <th style="width: 120px;">Variabila 1</th>
+              <th style="width: 100px;">Relație</th>
+              <th style="width: 120px;">Variabila 2</th>
+              <th style="width: 100px;">Constantă</th>
+              <th style="width: 80px;">Șterge</th>
+            </tr>
+          </thead>
+          <tbody id="constraint_tbody">
+          </tbody>
+        </table>
+
+        <div style="margin-top: 0.75rem;">
+          <button type="button" class="btn btn-secondary btn-small" onclick="addConstraint()">+ Adaugă constrângere</button>
+          <button type="button" class="btn btn-small" style="background: #f8d7da; border-color: #f5c6cb; color: #721c24;" onclick="clearConstraints()">Șterge toate</button>
+        </div>
+      </div>
+
+      <!-- Formula -->
+      <div class="section">
+        <h3>3. Algoritmul AC-3</h3>
+        <div class="formula-box">
+          <p style="margin-bottom: 0.5rem;"><strong>Formula:</strong></p>
+          <p style="font-family: serif; font-size: 1.1em; text-align: center;">
+            Arc (X<sub>i</sub>, X<sub>j</sub>) e consistent ⟺ ∀ x ∈ D<sub>i</sub>, ∃ y ∈ D<sub>j</sub> cu C(x,y) satisfăcută
+          </p>
+          <p style="margin-top: 0.5rem; font-size: 0.9rem; color: #555;">
+            REVISE elimină din D(X<sub>i</sub>) valorile care nu au suport în D(X<sub>j</sub>)
+          </p>
+        </div>
+      </div>
+
+      <div style="margin-top: 1rem;">
+        <button type="button" class="btn btn-primary" onclick="solveAC3()">Aplică AC-3</button>
+        <button type="button" class="btn btn-secondary" onclick="resetAll()">Resetează tot</button>
+      </div>
+    </div>
+
+    <div class="card" id="result_section">
+      <h2>Rezultat</h2>
+      <div id="result_content"></div>
+    </div>
+
+    <a href="{{ url_for('index') }}" class="back-link">← Înapoi la meniu principal</a>
+  </div>
+
+  <script>
+    var variables = [];
+    var varCounter = 0;
+
+    var constraintTypes = {
+      'neq': { symbol: '≠', name: 'diferit de', hasConst: false },
+      'lt': { symbol: '<', name: 'mai mic decât', hasConst: false },
+      'gt': { symbol: '>', name: 'mai mare decât', hasConst: false },
+      'leq': { symbol: '≤', name: 'cel mult', hasConst: false },
+      'geq': { symbol: '≥', name: 'cel puțin', hasConst: false },
+      'sum_eq': { symbol: '+', name: 'suma =', hasConst: true },
+      'diff_eq': { symbol: '|−|', name: 'diferența =', hasConst: true },
+      'sum_neq': { symbol: '+≠', name: 'suma ≠', hasConst: true }
+    };
+
+    function getVariables() {
+      var vars = [];
+      var rows = document.querySelectorAll('#var_tbody tr');
+      rows.forEach(function(row) {
+        var nameInput = row.querySelector('.var-name');
+        if (nameInput && nameInput.value.trim()) {
+          vars.push(nameInput.value.trim());
+        }
+      });
+      return vars;
+    }
+
+    function updateVariableSelects() {
+      var vars = getVariables();
+      var selects = document.querySelectorAll('.constraint-var');
+
+      selects.forEach(function(select) {
+        var currentVal = select.value;
+        select.innerHTML = '';
+        vars.forEach(function(v) {
+          var opt = document.createElement('option');
+          opt.value = v;
+          opt.textContent = v;
+          select.appendChild(opt);
+        });
+        if (vars.includes(currentVal)) {
+          select.value = currentVal;
+        }
+      });
+    }
+
+    function addVariable(name, domain) {
+      var tbody = document.getElementById('var_tbody');
+      var row = document.createElement('tr');
+
+      name = name || String.fromCharCode(88 + varCounter); // X, Y, Z, W...
+      domain = domain || '1, 2, 3, 4';
+      varCounter++;
+
+      row.innerHTML =
+        '<td><input type="text" class="var-name" value="' + name + '" onchange="updateVariableSelects()"></td>' +
+        '<td><input type="text" class="var-domain" value="' + domain + '" placeholder="ex: 1,2,3,4 sau 1-4"></td>' +
+        '<td><button type="button" class="btn btn-small btn-danger" onclick="removeVariable(this)">×</button></td>';
+
+      tbody.appendChild(row);
+      updateVariableSelects();
+    }
+
+    function removeVariable(btn) {
+      btn.closest('tr').remove();
+      updateVariableSelects();
+    }
+
+    function addPresetVariables() {
+      document.getElementById('var_tbody').innerHTML = '';
+      varCounter = 0;
+      addVariable('X', '1, 2, 3, 4');
+      addVariable('Y', '1, 2, 3, 4');
+      addVariable('Z', '1, 2, 3, 4');
+
+      // Add some default constraints
+      document.getElementById('constraint_tbody').innerHTML = '';
+      addConstraint('X', 'neq', 'Y');
+      addConstraint('Y', 'lt', 'Z');
+    }
+
+    function addConstraint(v1, type, v2, constant) {
+      var tbody = document.getElementById('constraint_tbody');
+      var vars = getVariables();
+
+      if (vars.length < 2) {
+        alert('Trebuie să ai cel puțin 2 variabile definite!');
+        return;
+      }
+
+      var row = document.createElement('tr');
+
+      var varOptions = vars.map(function(v) {
+        return '<option value="' + v + '">' + v + '</option>';
+      }).join('');
+
+      var typeOptions = '';
+      for (var t in constraintTypes) {
+        var ct = constraintTypes[t];
+        typeOptions += '<option value="' + t + '">' + ct.symbol + ' (' + ct.name + ')</option>';
+      }
+
+      row.innerHTML =
+        '<td><select class="constraint-var constraint-v1">' + varOptions + '</select></td>' +
+        '<td><select class="constraint-type" onchange="toggleConstant(this)">' + typeOptions + '</select></td>' +
+        '<td><select class="constraint-var constraint-v2">' + varOptions + '</select></td>' +
+        '<td><input type="number" class="constraint-const" value="" placeholder="-" disabled style="width: 60px;"></td>' +
+        '<td><button type="button" class="btn btn-small btn-danger" onclick="removeConstraint(this)">×</button></td>';
+
+      tbody.appendChild(row);
+
+      // Set values if provided
+      if (v1) row.querySelector('.constraint-v1').value = v1;
+      if (type) row.querySelector('.constraint-type').value = type;
+      if (v2) row.querySelector('.constraint-v2').value = v2;
+      if (constant !== undefined) {
+        var constInput = row.querySelector('.constraint-const');
+        constInput.value = constant;
+        constInput.disabled = false;
+      }
+
+      toggleConstant(row.querySelector('.constraint-type'));
+    }
+
+    function removeConstraint(btn) {
+      btn.closest('tr').remove();
+    }
+
+    function clearConstraints() {
+      document.getElementById('constraint_tbody').innerHTML = '';
+    }
+
+    function toggleConstant(select) {
+      var row = select.closest('tr');
+      var constInput = row.querySelector('.constraint-const');
+      var type = select.value;
+
+      if (constraintTypes[type].hasConst) {
+        constInput.disabled = false;
+        constInput.placeholder = 'valoare';
+      } else {
+        constInput.disabled = true;
+        constInput.value = '';
+        constInput.placeholder = '-';
+      }
+    }
+
+    function getConstraints() {
+      var constraints = [];
+      var rows = document.querySelectorAll('#constraint_tbody tr');
+
+      rows.forEach(function(row) {
+        var v1 = row.querySelector('.constraint-v1').value;
+        var v2 = row.querySelector('.constraint-v2').value;
+        var type = row.querySelector('.constraint-type').value;
+        var constInput = row.querySelector('.constraint-const');
+        var constant = constInput.disabled ? null : (constInput.value ? parseInt(constInput.value) : null);
+
+        constraints.push({
+          v1: v1,
+          v2: v2,
+          type: type,
+          const: constant
+        });
+      });
+
+      return constraints;
+    }
+
+    function getDomains() {
+      var domains = {};
+      var rows = document.querySelectorAll('#var_tbody tr');
+
+      rows.forEach(function(row) {
+        var name = row.querySelector('.var-name').value.trim();
+        var domainStr = row.querySelector('.var-domain').value.trim();
+
+        if (name) {
+          domains[name] = domainStr;
+        }
+      });
+
+      return domains;
+    }
+
+    function solveAC3() {
+      var vars = getVariables();
+      var domains = getDomains();
+      var constraints = getConstraints();
+
+      if (vars.length < 2) {
+        alert('Trebuie să ai cel puțin 2 variabile!');
+        return;
+      }
+
+      if (constraints.length === 0) {
+        alert('Trebuie să ai cel puțin o constrângere!');
+        return;
+      }
+
+      var data = {
+        variables: vars,
+        domains: domains,
+        constraints: constraints
+      };
+
+      fetch('/solve_arc_consistency', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      })
+      .then(function(response) { return response.json(); })
+      .then(function(result) {
+        if (result.error) {
+          alert('Eroare: ' + result.error);
+          return;
+        }
+
+        document.getElementById('result_section').style.display = 'block';
+
+        var html = '';
+
+        if (result.consistent) {
+          html += '<p style="color: #28a745; font-weight: bold; font-size: 1.1em;">✓ Problema este CONSISTENTĂ</p>';
+          html += '<p><strong>Domeniile finale după AC-3:</strong></p>';
+          html += '<ul>';
+          for (var v in result.domains_final) {
+            html += '<li>D(' + v + ') = {' + result.domains_final[v].join(', ') + '}</li>';
+          }
+          html += '</ul>';
+        } else {
+          html += '<p style="color: #dc3545; font-weight: bold; font-size: 1.1em;">✗ Problema este INCONSISTENTĂ</p>';
+          html += '<p>Variabila <strong>' + result.inconsistent_var + '</strong> a rămas cu domeniul vid (∅).</p>';
+        }
+
+        if (result.svg) {
+          html += '<hr><p><strong>Graful CSP cu domeniile finale:</strong></p>';
+          html += '<div class="svg-container">' + result.svg + '</div>';
+        }
+
+        html += '<hr><p><strong>Explicație detaliată pas cu pas:</strong></p>';
+        html += '<div>' + result.explanation + '</div>';
+
+        document.getElementById('result_content').innerHTML = html;
+
+        document.getElementById('result_section').scrollIntoView({behavior: 'smooth'});
+      })
+      .catch(function(error) {
+        alert('Eroare la rezolvare: ' + error);
+      });
+    }
+
+    function resetAll() {
+      document.getElementById('var_tbody').innerHTML = '';
+      document.getElementById('constraint_tbody').innerHTML = '';
+      varCounter = 0;
+
+      addVariable('X', '1, 2, 3, 4');
+      addVariable('Y', '1, 2, 3, 4');
+
+      document.getElementById('result_section').style.display = 'none';
+    }
+
+    // Initialize
+    addVariable('X', '1, 2, 3, 4');
+    addVariable('Y', '1, 2, 3, 4');
+    addConstraint('X', 'neq', 'Y');
+  </script>
+</body>
+</html>
